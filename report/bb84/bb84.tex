@@ -24,7 +24,7 @@ The provided laser source works at a wavelength of 635 nm and is used to generat
 
 \section{Alice and Bob}
 \subsection{OTP}
-In this first part of the experiment, we only consider the communication between Alice and Bob. To illustrate how a One-Time Pad (OTP) could work in practice, we simulate a message exchange between Alice and Bob. The data to be transmitted is a four-letter word like \textit{ROMA}, which is first converted into a binary string as reported in Table~\ref{tab:roma_encoding}, using 5 bits for each letter. 
+In this first part of the experiment, we only consider the communication between Alice and Bob. So, to illustrate how a One-Time Pad (OTP) could work in practice, we simulate a message exchange between them. The data to be transmitted is a four-letter word like \textit{ROMA}, which is first converted into a binary string as reported in Table~\ref{tab:roma_encoding}, using 5 bits for each letter. 
 \begin{table}[h]
     \centering
     \begin{tabular}{|l|*{5}{c|}*{5}{c|}*{5}{c|}*{5}{c|}}
@@ -35,20 +35,19 @@ In this first part of the experiment, we only consider the communication between
         Data Bit & 1&0&0&0&1 & 0&1&1&1&0 & 0&1&1&0&0 & 0&0&0&0&0 \\
         \hline
     \end{tabular}
-    \caption{Table for the encryption of the message sent by Alice.}
+    \caption{Table for the message that Alice want to send to Bob.}
     \label{tab:roma_encoding}
 \end{table}
 
 The OTP requires a secret key, shared only by Alice and Bob, with the same length as the binary message. Alice applies a bitwise XOR between the message and the key to obtain the ciphertext, and Bob recovers the original word by applying the same XOR operation to the received ciphertext with his copy of the key. The BB84 protocol is used precisely to establish this shared key between the two parties.
 
 \subsection{Random key generation}
-The first step on Alice's side is to create a random key, so we have generated a random sequence of bits 0 and 1, while simultaneously choosing at random, for each
-bit, one of the two polarization bases, $Z$ or $X$. We need at least a 20 bit key, so knowing the 50 $\%$ of succes, we decide to exachage 52 bit to be secure that it's enogh. Each bit is sent using the pulsed laser as the photon source: the polarization of each pulse is set by the Half Wave Plate (HWP), which is rotated to one of four orientations, one for each of the four polarization states of the BB84 protocol, as we have already explained in the experimental setup in table (MANCA).
+The first step on Alice's side is to create a random key, so we have generated a random sequence of bits 0 and 1, while simultaneously choosing at random, for each bit, one of the two polarization bases, $Z$ or $X$. Each bit is sent using the pulsed laser as the photon source: the polarization of each pulse is set by the Half Wave Plate (HWP), which is rotated to one of four orientations, one for each of the four polarization states of the BB84 protocol, as we have already explained in the experimental setup in table (MANCA).
 
 The message \textit{ROMA} is 20 bits long, so we need a shared key of at least 20 bits. Since Alice and Bob choose their bases independently, they use the same basis only with probability $1/2$. To be confident that enough bits would survive, we decided to send 52 bits, which is expected to yield about 26 bits, more than the 20 required.
 
 In our experiment, the random choices of bases and bits are reported in Table~\ref{tab:alice_key}.
-\begin{table}[h]
+\begin{table}[h!]
     \centering
     \footnotesize
     \setlength{\tabcolsep}{3pt}
@@ -97,7 +96,7 @@ In our experiment, the random choices of bases and bits are reported in Table~\r
 \end{table}
 
 \subsection{Bob's Receiver}
-On Bob's side we implemented the receiving part of the BB84 protocol. First, a HWP is used to select the basis in which the polarization of the photon is measured. After the HWP, a PBS splits the incoming photon towards one of two detectors, which identify the bit values 0 and 1 in the chosen basis.
+On Bob's side we have implemented the receiving part of the BB84 protocol. First, a HWP is used to select the basis in which the polarization of the photon is measured. After the HWP, a PBS splits the incoming photon towards one of two detectors, which identify the bit values 0 and 1 in the chosen basis.
 So, we measured the photons sent by Alice, each time choosing the basis at random. The bases used and the bits obtained are reported in Table~\ref{tab:bob_key}.
 
 \begin{table}[h]
@@ -144,14 +143,14 @@ So, we measured the photons sent by Alice, each time choosing the basis at rando
         Bit & 0 & 1 & 1 & 0 & 1 & 0 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 1 & 0 & 0 \\
         \hline
     \end{tabular}}
-    \caption{Bases and bits measured by Bob.}
+    \caption{Bits measured with the Bob's chosen basis.}
     \label{tab:bob_key}
 \end{table}
 
-When Bob's measurement basis coincides with the one used by Alice, the photon is detected in the correct output port of the PBS and the bit is recovered with probability $100\%$. Conversely, when the two bases differ, the photon is projected onto a state belonging to a different basis, and each of the two detectors clicks with probability $50 \%$. The outcome is then completely random and carries no information about Alice's bit.
+When Bob's measurement basis coincides with the one used by Alice, the photon is detected in the correct output port of the PBS and the bit is recovered with probability $100\%$. Conversely, when the two bases differ, the photon is projected onto a state belonging to a different basis, and each of the two detectors can click with probability $50 \%$. The outcome is then completely random and carries no information about Alice's bit.
 
 \subsection{Exchange of basis}
-At this point, Bob and Alice need to exchange trought a public and classic channel the basis chosen. All the bit that were encode with a different basis between Bob an Alice are discarded, the remaiing bit it's our random genarated saherd key between Alice and Bob. So, the bit that are succesfully sent and recived are the following: 
+At this point, Bob and Alice need to exchange trought a public and classic channel the basis chosen. All the bit that were encode with a different basis between Bob an Alice are discarded, from the remaining bit sequence we will select the shared key between Alice and Bob. So, the bit that are succesfully sent and recived are the following: 
 
 \begin{table}[h]
     \centering
@@ -177,7 +176,13 @@ To make sure that no eavesdropper (Eve) interfered with the transmission with th
 
 We chose the last 6 sifted bits, from the 16th to the 21st. Ideally, these bits would be additional to the 20 needed for the key and would be discarded after being disclosed. In our case only 21 sifted bits were available, so the compared bits partially overlap with the key, which is acceptable only for demonstration purposes.
 
-The bits compared by Alice and Bob were identical, so the measured QBER is $0\%$ and no eavesdropping was detected. We can therefore use the first 20 sifted bits as the key, apply the XOR with the binary message \textit{ROMA}, and proceed with the OTP encryption.
+Applying the definition of the QBER, we obtain
+\begin{equation}
+    \mathrm{QBER} = \frac{N_{\mathrm{err}}}{N_{\mathrm{comp}}}
+    = \frac{0}{6} = 0\%,
+\end{equation}
+
+so the measured QBER is $0\%$ and no eavesdropping was detected. We can therefore use the first 20 sifted bits as the key, apply the XOR with the binary message \textit{ROMA}, and proceed with the OTP encryption.
 
 \begin{table}[h]
     \centering
@@ -198,3 +203,52 @@ The bits compared by Alice and Bob were identical, so the measured QBER is $0\%$
 
 
 \subsection{OTP execution}
+Using the first 20 bits of the sifted key, Alice encrypts the binary message by applying a bitwise XOR between the data and the key as show in Table~\ref{tab:otp_alice}. 
+
+\begin{table}[h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|l|ccccc|ccccc|ccccc|ccccc|}
+        \hline
+        Letter & \multicolumn{5}{c|}{R} & \multicolumn{5}{c|}{O} &
+                 \multicolumn{5}{c|}{M} & \multicolumn{5}{c|}{A} \\
+        \hline
+        Data bit & 1&0&0&0&1 & 0&1&1&1&0 & 0&1&1&0&0 & 0&0&0&0&0 \\
+        \hline
+        Key bit & 0&1&1&0&0 & 1&1&0&1&1 & 1&1&0&0&1 & 1&1&1&1&1 \\
+        \hline
+        Ciphertext & 1&1&1&0&1 & 1&0&1&0&1 & 1&0&1&0&1 & 1&1&1&1&1 \\
+        \hline
+    \end{tabular}}
+    \caption{OTP encryption on Alice's side: $C = M \oplus K$.}
+    \label{tab:otp_alice}
+\end{table}
+
+Bob receives the ciphertext, applies the same XOR with his copy of the key, and recovers the original message, which is then converted back into letters, as illustrate in Table~\ref{tab:otp_bob}.
+
+
+\begin{table}[h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|l|ccccc|ccccc|ccccc|ccccc|}
+        \hline
+        Received bit & 1&1&1&0&1 & 1&0&1&0&1 & 1&0&1&0&1 & 1&1&1&1&1 \\
+        \hline
+        Key bit & 0&1&1&0&0 & 1&1&0&1&1 & 1&1&0&0&1 & 1&1&1&1&1 \\
+        \hline
+        Decrypted data & 1&0&0&0&1 & 0&1&1&1&0 & 0&1&1&0&0 & 0&0&0&0&0 \\
+        \hline
+        Letter & \multicolumn{5}{c|}{R} & \multicolumn{5}{c|}{O} &
+                 \multicolumn{5}{c|}{M} & \multicolumn{5}{c|}{A} \\
+        \hline
+    \end{tabular}}
+    \caption{OTP decryption on Bob's side: $M = C \oplus K$.}
+    \label{tab:otp_bob}
+\end{table}
+
+
+\section{Alice and Bob with Eve}
