@@ -45,7 +45,7 @@ RECEIVED BIT: 	11101 10101 10101 11111
 KEY BIT:	00000 10010 01001 11000		RAW BIT: 0 110  /*Truccati*/
 		 XX    X  X X       XXX		   	    x
 DATA BIT: 	11101 00111 11100 00111
-LETTER: 	E     H     D     H
+LETTER: 	E (D?)  H   D (C?)  H
 
 Per il calcolo delle lettere siccome con la chiave sbagliata alcuni gruppi di 5 bit non rientrano nella codifica a 26 lettere, pertanto ci sono 2 possibilità:
 	- Calcoliamo i bit ricevuti in modulo 26 base 2 (quello che abbiamo fatto qua)

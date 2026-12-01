@@ -8,6 +8,7 @@ For addition information look reference to the Thorlabs EDU-QCRY1 manual.
 
 
 \subsection{Half Wave Plate (HWP)}
+\label{sec:hwp}
 The Half Wave Plate (HWP) is a birefringent optical device that rotates the polarization of light by a specific angle. It is used in the experimental setup to manipulate the polarization states of the photons.
 
 \subsubsection{working principle} 
@@ -23,8 +24,11 @@ The provided laser source works at a wavelength of 635 nm and is used to generat
 
 
 \section{Alice and Bob}
+In this first experiment we implement the BB84 protocol between two parties, Alice, the sender, and Bob, the receiver, with no eavesdropper on the channel. The goal is to establish a shared secret key through the quantum channel and to use it to exchange an encrypted message.
+
 \subsection{OTP}
-In this first part of the experiment, we only consider the communication between Alice and Bob. So, to illustrate how a One-Time Pad (OTP) could work in practice, we simulate a message exchange between them. The data to be transmitted is a four-letter word like \textit{ROMA}, which is first converted into a binary string as reported in Table~\ref{tab:roma_encoding}, using 5 bits for each letter. 
+Suppose Alice wants to send a message to Bob using a One-Time Pad (OTP). As an example, we chose the four-letter word \textit{ROMA}, which is first converted into a binary string using 5 bits per letter, as reported in Table~\ref{tab:roma_encoding}. To apply the OTP, Alice and Bob also need a secret key shared only between them, and for this purpose we use the BB84 protocol.
+
 \begin{table}[h]
     \centering
     \begin{tabular}{|l|*{5}{c|}*{5}{c|}*{5}{c|}*{5}{c|}}
@@ -39,11 +43,10 @@ In this first part of the experiment, we only consider the communication between
     \label{tab:roma_encoding}
 \end{table}
 
-The OTP requires a secret key, shared only by Alice and Bob, with the same length as the binary message. Alice applies a bitwise XOR between the message and the key to obtain the ciphertext, and Bob recovers the original word by applying the same XOR operation to the received ciphertext with his copy of the key. The BB84 protocol is used precisely to establish this shared key between the two parties.
+The OTP requires also that the secret key has to have the same length as the binary message. Alice applies a bitwise XOR between the message and the key to obtain the ciphertext, and Bob recovers the original word by applying the same XOR operation to the received ciphertext with his copy of the key. The BB84 protocol is used precisely to establish this shared key between the two parties.
 
 \subsection{Random key generation}
-The first step on Alice's side is to create a random key, so we have generated a random sequence of bits 0 and 1, while simultaneously choosing at random, for each bit, one of the two polarization bases, $Z$ or $X$. Each bit is sent using the pulsed laser as the photon source: the polarization of each pulse is set by the Half Wave Plate (HWP), which is rotated to one of four orientations, one for each of the four polarization states of the BB84 protocol, as we have already explained in the experimental setup in table (MANCA).
-
+The first step on Alice's side is to create a random key, so we generated a random sequence of bits 0 and 1, while simultaneously choosing at random, for each bit, one of the two polarization bases, $Z$ or $X$. Each bit is sent using the pulsed laser as the photon source: the polarization of each pulse is set by the Half Wave Plate (HWP), which is rotated to one of four orientations, one for each of the four polarization states of the BB84 protocol, as already explained in Section~\ref{sec:hwp}.
 The message \textit{ROMA} is 20 bits long, so we need a shared key of at least 20 bits. Since Alice and Bob choose their bases independently, they use the same basis only with probability $1/2$. To be confident that enough bits would survive, we decided to send 52 bits, which is expected to yield about 26 bits, more than the 20 required.
 
 In our experiment, the random choices of bases and bits are reported in Table ~\ref{tab:alice_key}.
@@ -95,9 +98,8 @@ In our experiment, the random choices of bases and bits are reported in Table ~\
     \label{tab:alice_key}
 \end{table}
 
-\subsection{Bob's Receiver}
-On Bob's side we have implemented the receiving part of the BB84 protocol. First, a HWP is used to select the basis in which the polarization of the photon is measured. After the HWP, a PBS splits the incoming photon towards one of two detectors, which identify the bit values 0 and 1 in the chosen basis.
-So, we measured the photons sent by Alice, each time choosing the basis at random. The bases used and the bits obtained are reported in Table~\ref{tab:bob_key}.
+\subsection{Bob's receiver}
+On Bob's side we implemented the receiving part of the BB84 protocol. First, a HWP is used to select the basis in which the polarization of the photon is measured (see Section~\ref{sec:hwp}). After the HWP, a PBS splits the incoming photon towards one of two detectors, which identify the bit values 0 and 1 in the chosen basis (see Section~\ref{sec:pbs}). We then measured the photons sent by Alice, each time choosing the basis at random. The bases used and the bits obtained are reported in Table~\ref{tab:bob_key}.
 
 \begin{table}[h]
     \centering
@@ -147,11 +149,10 @@ So, we measured the photons sent by Alice, each time choosing the basis at rando
     \label{tab:bob_key}
 \end{table}
 
-When Bob's measurement basis coincides with the one used by Alice, the photon is detected in the correct output port of the PBS and the bit is recovered with probability $100\%$. Conversely, when the two bases differ, the photon is projected onto a state belonging to a different basis, and each of the two detectors can click with probability $50 \%$. The outcome is then completely random and carries no information about Alice's bit.
+When Bob's measurement basis coincides with the one used by Alice, the photon is detected in the correct output port of the PBS and the bit is recovered with probability $100\%$. Conversely, when the two bases differ, the photon is projected onto a state belonging to a different basis, and each of the two detectors can click with probability $50 \%$. The outcome is then completely random and carries no information about Alice's bit. 
 
 \subsection{Exchange of basis}
-At this point, Bob and Alice need to exchange trought a public and classic channel the basis chosen. All the bit that were encode with a different basis between Bob an Alice are discarded, from the remaining bit sequence we will select the shared key between Alice and Bob. So, the bit that are succesfully sent and recived are the following: 
-
+At this point, Alice and Bob publicly exchange the bases they used over a classical channel. Only the bases are disclosed, not the bit values. The bits for which the two bases differ are discarded, and the remaining ones form the sifted key shared by Alice and Bob. The bits that were successfully sent and received are reported in Table~\ref{tab:sifted_key}, together with their position in the transmitted sequence.
 \begin{table}[h]
     \centering
     \footnotesize
@@ -168,11 +169,11 @@ At this point, Bob and Alice need to exchange trought a public and classic chann
     \label{tab:sifted_key}
 \end{table}
 
-Out of the 52 photons sent, Alice and Bob used the same basis randomly only for 21 of them, so the efficiency of $21/52 \simeq 40.38\%$. This is slightly below the expected 50\%, but it is still enough to obtain the 20 bits needed for the key.
+Out of the 52 photons sent, Alice and Bob used the same basis for only 21 of them, so the efficiency was $21/52 \simeq 40.38\%$. This is slightly below the expected 50\%, but it is still enough to obtain the 20 bits needed for the key.
 
 \subsection{QBER and establishment of the key}
 
-To make sure that no eavesdropper (Eve) interfered with the transmission with the Man-In-the-Middle attack, Alice and Bob have to estimate the QBER. To do so, they publicly exchange again over the classical channel a subset of the sifted bits, this time the bit values themselves, not the bases, and check that they coincide. 
+To make sure that no eavesdropper (Eve) interfered with the transmission with an intercept-resend attack, Alice and Bob have to estimate the QBER. To do so, they publicly exchange again over the classical channel a subset of the sifted bits, this time the bit values themselves, not the bases, and check that they coincide.
 
 We chose the last 6 sifted bits, from the 16th to the 21st. Ideally, these bits would be additional to the 20 needed for the key and would be discarded after being disclosed. In our case only 21 sifted bits were available, so the compared bits partially overlap with the key, which is acceptable only for demonstration purposes.
 
@@ -182,7 +183,7 @@ Applying the definition of the QBER, we obtain
     = \frac{0}{6} = 0\%,
 \end{equation}
 
-so the measured QBER is $0\%$ and no eavesdropping was detected. We can therefore use the first 20 sifted bits as the key, apply the XOR with the binary message \textit{ROMA}, and proceed with the OTP encryption.
+so, since all the compared bits were identical for Alice and Bob, the measured QBER is $0\%$ and no eavesdropping was detected. We can therefore use the first 20 sifted bits as the key (Table~\ref{tab:used_key}), apply the XOR with the binary message \textit{ROMA}, and proceed with the OTP encryption.
 
 \begin{table}[h]
     \centering
@@ -203,7 +204,7 @@ so the measured QBER is $0\%$ and no eavesdropping was detected. We can therefor
 
 
 \subsection{OTP execution}
-Using the first 20 bits of the sifted key, Alice encrypts the binary message by applying a bitwise XOR between the data and the key as show in Table~\ref{tab:otp_alice}. 
+Using the first 20 bits of the sifted key, Alice encrypts the binary message by applying a bitwise XOR between the data and the key, as shown in Table~\ref{tab:otp_alice}. 
 
 \begin{table}[h]
     \centering
@@ -226,7 +227,7 @@ Using the first 20 bits of the sifted key, Alice encrypts the binary message by 
     \label{tab:otp_alice}
 \end{table}
 
-Bob receives the ciphertext, applies the same XOR with his copy of the key, and recovers the original message, which is then converted back into letters, as illustrate in Table~\ref{tab:otp_bob}.
+Bob receives the ciphertext, applies the same XOR with his copy of the key, and recovers the original message, which is then converted back into letters, as illustrated in Table~\ref{tab:otp_bob}.
 
 
 \begin{table}[h]
@@ -250,6 +251,12 @@ Bob receives the ciphertext, applies the same XOR with his copy of the key, and 
     \label{tab:otp_bob}
 \end{table}
 
+Since Bob recovers exactly the word \textit{ROMA}, the key generated with BB84
+allowed Alice and Bob to complete the OTP exchange without errors, as expected
+in the absence of an eavesdropper. In the next section we repeat the
+experiment with Eve placed in the channel, to see how her intercept-resend
+attack affects the QBER and the decrypted message.
+
 
 \section{Alice and Bob with Eve}
 To exploit the advantage of the BB84 protocol in detecting an intercept-resend attack, we performed a second experiment, this time with an additional station placed between Alice and Bob: Eve. 
@@ -258,7 +265,7 @@ Her goal is to intercept the photons sent by Alice, extract the information they
 \subsection{Eve's side}
 Like Bob's receiver, Eve's station consists of a HWP, a PBS and two photodetectors, which are used to detect the information encoded in the polarization. As for Bob, Eve has to choose her measurement basis randomly. However, by sniffing to the public exchange of bases between Alice and Bob over the classical channel, she also learns which photons are kept after the sifting.
 
-We repeated the experiment with the same bases and bit values for Alice and Bob as the previous one, this time with Eve in the middle. Out of Eve's 52 measurement results, we consider only the 21 corresponding to the photons kept by Alice and Bob, that are those for which they used the same basis. These results are reported in Table~\ref{tab:eve_attack}.
+Threfore, we repeated the experiment with the same bases and bit values for Alice and Bob as the previous one, this time with Eve in the middle. Out of Eve's 52 measurement results, we consider only the 21 corresponding to the photons kept by Alice and Bob, that are those for which they used the same basis. These results are reported in Table~\ref{tab:eve_attack}.
 
 \begin{table}[h]
     \centering
@@ -268,19 +275,105 @@ We repeated the experiment with the same bases and bit values for Alice and Bob 
         \hline
         N$^\circ$ & 5 & 6 & 12 & 16 & 19 & 20 & 21 & 28 & 29 & 31 & 32 & 33 & 34 & 37 & 38 & 39 & 41 & 44 & 45 & 46 & 51 \\
         \hline
-        Alice basis & $\times$ & $+$ & $\times$ & $\times$ & $+$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $+$ & $+$ & $\times$ & $\times$ & $+$ & $\times$ & $+$ & $\times$ & $\times$ & $+$ & $+$ \\
+        Alice basis & \cellcolor{yellow}$\times$ & $+$ & $\times$ & $\times$ & \cellcolor{yellow}$+$ & \cellcolor{yellow}$\times$ & $+$ & $+$ & \cellcolor{yellow}$+$ & $\times$ & $+$ & $+$ & $\times$ & $\times$ & \cellcolor{yellow}$+$ & \cellcolor{yellow}$\times$ & \cellcolor{yellow}$+$ & $\times$ & $\times$ & $+$ & \cellcolor{yellow}$+$ \\
         \hline
-        Alice bit & 0 & 1 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 0 \\
+        Alice bit & \cellcolor{yellow}0 & 1 & 1 & 0 & \cellcolor{yellow}0 & \cellcolor{yellow}1 & 1 & 0 & \cellcolor{yellow}1 & 1 & 1 & 1 & 0 & 0 & \cellcolor{yellow}1 & \cellcolor{yellow}1 & \cellcolor{yellow}1 & 1 & 1 & 1 & \cellcolor{yellow}0 \\
         \hline
-        Eve basis & $\times$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $\times$ & $\times$ & $+$ & $+$ & $\times$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $+$ \\
+        Eve basis & \cellcolor{yellow}$\times$ & $\times$ & $+$ & $+$ & \cellcolor{yellow}$+$ & \cellcolor{yellow}$\times$ & $\times$ & $\times$ & \cellcolor{yellow}$+$ & $+$ & $\times$ & $\times$ & $+$ & $+$ & \cellcolor{yellow}$+$ & \cellcolor{yellow}$\times$ & \cellcolor{yellow}$+$ & $+$ & $+$ & $\times$ & \cellcolor{yellow}$+$ \\
         \hline
-        Eve bit & 0 & 1 & 0 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+        Eve bit & \cellcolor{yellow}0 & 1 & 0 & 1 & \cellcolor{yellow}0 & \cellcolor{yellow}1 & 1 & 1 & \cellcolor{yellow}1 & 1 & 0 & 0 & 1 & 0 & \cellcolor{yellow}1 & \cellcolor{yellow}1 & \cellcolor{yellow}1 & 0 & 0 & 0 & \cellcolor{yellow}0 \\
         \hline
     \end{tabular}
-    \caption{Intercept-resend attack on the 21 sifted bits: bases and bits of Alice and Eve. DA EVIDENZIARE LE COLONNE CON LE BASI UGUALI, LATEK NON ME LO PERMETTEVA ZIOBESS}
+    \caption{Intercept-resend attack on the 21 sifted bits: bases and bits of Alice and Eve.}
     \label{tab:eve_attack}
 \end{table}
 
 Eve used the same basis as Alice and Bob in only 8 of these 21 photons, which are highlighted in Table~\ref{tab:eve_attack}. These are the only bits that she measured correctly with certainty. Eve was therefore able to steal $\frac{8}{21} \simeq 38.1\%$ of the key shared by Alice and Bob.
 
-\subsection{Bob rec}
+\subsection{QBER evaluation}
+Back on Bob's side, he receives the photons from Eve, but he does not know
+a priori whether she is present or not. Immediately after detecting each
+photon sent by Alice, Eve prepares a new photon in the state she has
+measured, using the same basis she used for the measurement, and sends it to
+Bob. Bob's results are reported in Table~\ref{tab:eve_bob}.
+
+\begin{table}[h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{2.5pt}
+    \begin{tabular}{|l|ccccc|ccccc|ccccc|ccccc|c|}
+        \hline
+        N$^\circ$ & 5 & 6 & 12 & 16 & 19 & 20 & 21 & 28 & 29 & 31 & 32 & 33 & 34 & 37 & 38 & 39 & 41 & 44 & 45 & 46 & 51 \\
+        \hline
+        Eve basis & $\times$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $\times$ & $\times$ & $+$ & $+$ & $\times$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $+$ \\
+        \hline
+        Eve bit sent & 0 & 1 & 0 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+        \hline
+        Bob basis & $\times$ & $+$ & $\times$ & $\times$ & $+$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $+$ & $+$ & $\times$ & $\times$ & $+$ & $\times$ & $+$ & $\times$ & $\times$ & $+$ & $+$ \\
+        \hline
+        Bob bit received & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 1 & 0 & 0 & 1 & 0 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+        \hline
+    \end{tabular}
+    \caption{Photons resent by Eve (basis and bit) and results measured by Bob (basis and bit) for the 21 sifted photons.}
+    \label{tab:eve_bob}
+\end{table}
+
+As before, out of the 52 transmitted photons we keep only those for which Alice and Bob used the same basis, since they have already exchanged their bases publicly. When Eve used a different basis from Alice (probability $1/2$ in theory, 13 out of 21 photons in our experiment), the photon she resends is prepared in the wrong basis. Since Bob measures in Alice's basis, which is different from the one in which the photon was prepared, he obtains the original bit with probability $50\%$. 
+Overall, the probability that Bob obtains the correct bit is therefore $\frac{1}{2} + \frac{1}{2}\cdot\frac{1}{2} = 75\%$, which corresponds to a QBER of $25\%$.
+
+This error rate can be detected when Alice and Bob publicly exchange a subset of their sifted bits to check for coincidences. Following the same procedure adopted in Section~2.2.5, we compare the last 6 sifted bits (from the 16th to the 21st) out of the 21 bits for which Alice and Bob selected the same basis. As noted previously, in a real implementation these disclosed bits would be discarded, whereas here they partially overlap with the 20-bit key solely for demonstration purposes.
+
+\begin{table}[h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{2.5pt}
+    \begin{tabular}{|l|ccccc|ccccc|ccccc|ccccc|c|}
+        \hline
+        Alice key & 0 & \cellcolor{yellow}1 & \cellcolor{yellow}1 & 0 & 0 & 1 & \cellcolor{yellow}1 & 0 & 1 & \cellcolor{yellow}1 & \cellcolor{yellow}1 & 1 & 0 & 0 & 1 & 1 & 1 & \cellcolor{yellow}1 & \cellcolor{yellow}1 & \cellcolor{yellow}1 & 0 \\
+        \hline
+        Bob key & 0 & \cellcolor{yellow}0 & \cellcolor{yellow}0 & 0 & 0 & 1 & \cellcolor{yellow}0 & 0 & 1 & \cellcolor{yellow}0 & \cellcolor{yellow}0 & 1 & 0 & 0 & 1 & 1 & 1 & \cellcolor{yellow}0 & \cellcolor{yellow}0 & \cellcolor{yellow}0 & 0 \\
+        \hline
+    \end{tabular}
+    \caption{Comparison between Alice's key and Bob's key.}
+    \label{tab:alice_bob_key}
+\end{table}
+
+
+Comparing Alice's and Bob's sifted strings in Table~\ref{tab:alice_bob_key} (where all 8 mismatched positions are highlighted in yellow), we find 3 errors within the last 6 bits, yielding a measured QBER of
+\begin{equation}
+    \text{QBER} = \frac{N_{\text{err}}}{N_{\text{comp}}} = \frac{3}{6} = 50\%.
+\end{equation}
+Even if the comparison were extended across the entire 21-bit sifted sequence, we would obtain
+\begin{equation}
+    \text{QBER} = \frac{N_{\text{err}}}{N_{\text{comp}}} = \frac{8}{21} \approx 38.1\%.
+\end{equation}
+In both cases, the measured QBER significantly exceeds the $25\%$ threshold expected under an intercept-resend attack, allowing Alice and Bob to detect Eve's eavesdropping.
+
+
+
+
+
+\subsection{Key error lead too data error in OTP}
+To illustrate what happens if Alice and Bob ignore the QBER and still decide to use the key for the OTP scheme, suppose Bob performs the XOR operation between his key and the ciphertext received from Alice, as shown in Table~\ref{tab:otp_bob_eve}.
+
+\begin{table}[h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{2.5pt}
+    \begin{tabular}{|l|ccccc|ccccc|ccccc|ccccc|}
+        \hline
+        Ciphertext received & 1&1&1&0&1 & 1&0&1&0&1 & 1&0&1&0&1 & 1&1&1&1&1 \\
+        \hline
+        Bob key & 0&0&0&0&0 & 1&0&0&1&0 & 0&1&0&0&1 & 1&1&0&0&0 \\
+        \hline
+        Decrypted data & 1&1&1&0&1 & 0&0&1&1&1 & 1&1&1&0&0 & 0&0&1&1&1 \\
+        \hline
+        Letter & \multicolumn{5}{c|}{D} & \multicolumn{5}{c|}{H} &
+                 \multicolumn{5}{c|}{C} & \multicolumn{5}{c|}{H} \\
+        \hline
+    \end{tabular}
+    \caption{Decryption on Bob's side in the presence of Eve: $M' = C \oplus K_B$.}
+    \label{tab:otp_bob_eve}
+\end{table}
+
+As expected, because 8 bits of Bob's key differ from Alice's, the decrypted message is completely different from the original plaintext (``ROMA''). Furthermore, some 5-bit sequences exceed the 26-letter alphabet limit. In the table above, these values were mapped back to letters using a modulo 26 operation; however, they could also be treated as invalid characters, serving as an additional indicator that an error occurred during the communication.
