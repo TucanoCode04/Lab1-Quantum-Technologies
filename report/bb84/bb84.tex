@@ -46,7 +46,7 @@ The first step on Alice's side is to create a random key, so we have generated a
 
 The message \textit{ROMA} is 20 bits long, so we need a shared key of at least 20 bits. Since Alice and Bob choose their bases independently, they use the same basis only with probability $1/2$. To be confident that enough bits would survive, we decided to send 52 bits, which is expected to yield about 26 bits, more than the 20 required.
 
-In our experiment, the random choices of bases and bits are reported in Table~\ref{tab:alice_key}.
+In our experiment, the random choices of bases and bits are reported in Table ~\ref{tab:alice_key}.
 \begin{table}[h!]
     \centering
     \footnotesize
@@ -252,3 +252,35 @@ Bob receives the ciphertext, applies the same XOR with his copy of the key, and 
 
 
 \section{Alice and Bob with Eve}
+To exploit the advantage of the BB84 protocol in detecting an intercept-resend attack, we performed a second experiment, this time with an additional station placed between Alice and Bob: Eve. 
+Her goal is to intercept the photons sent by Alice, extract the information they carry, and resend them to Bob. The difficulty from her point of view is that, because of the No-Cloning Theorem, she cannot make a copy of the photon: she has to measure it, which destroys the original state, and then prepare a new photon to send to Bob.
+
+\subsection{Eve's side}
+Like Bob's receiver, Eve's station consists of a HWP, a PBS and two photodetectors, which are used to detect the information encoded in the polarization. As for Bob, Eve has to choose her measurement basis randomly. However, by sniffing to the public exchange of bases between Alice and Bob over the classical channel, she also learns which photons are kept after the sifting.
+
+We repeated the experiment with the same bases and bit values for Alice and Bob as the previous one, this time with Eve in the middle. Out of Eve's 52 measurement results, we consider only the 21 corresponding to the photons kept by Alice and Bob, that are those for which they used the same basis. These results are reported in Table~\ref{tab:eve_attack}.
+
+\begin{table}[h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{2.5pt}
+    \begin{tabular}{|l|ccccc|ccccc|ccccc|ccccc|c|}
+        \hline
+        N$^\circ$ & 5 & 6 & 12 & 16 & 19 & 20 & 21 & 28 & 29 & 31 & 32 & 33 & 34 & 37 & 38 & 39 & 41 & 44 & 45 & 46 & 51 \\
+        \hline
+        Alice basis & $\times$ & $+$ & $\times$ & $\times$ & $+$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $+$ & $+$ & $\times$ & $\times$ & $+$ & $\times$ & $+$ & $\times$ & $\times$ & $+$ & $+$ \\
+        \hline
+        Alice bit & 0 & 1 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 0 \\
+        \hline
+        Eve basis & $\times$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $\times$ & $\times$ & $+$ & $+$ & $\times$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $+$ \\
+        \hline
+        Eve bit & 0 & 1 & 0 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+        \hline
+    \end{tabular}
+    \caption{Intercept-resend attack on the 21 sifted bits: bases and bits of Alice and Eve. DA EVIDENZIARE LE COLONNE CON LE BASI UGUALI, LATEK NON ME LO PERMETTEVA ZIOBESS}
+    \label{tab:eve_attack}
+\end{table}
+
+Eve used the same basis as Alice and Bob in only 8 of these 21 photons, which are highlighted in Table~\ref{tab:eve_attack}. These are the only bits that she measured correctly with certainty. Eve was therefore able to steal $\frac{8}{21} \simeq 38.1\%$ of the key shared by Alice and Bob.
+
+\subsection{Bob rec}
