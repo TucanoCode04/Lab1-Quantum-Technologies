@@ -347,13 +347,13 @@ Even if the comparison were extended across the entire 21-bit sifted sequence, w
 \begin{equation}
     \text{QBER} = \frac{N_{\text{err}}}{N_{\text{comp}}} = \frac{8}{21} \approx 38.1\%.
 \end{equation}
-In both cases, the measured QBER significantly exceeds the $25\%$ threshold expected under an intercept-resend attack, allowing Alice and Bob to detect Eve's eavesdropping.
+In both cases, the measured QBER is far above the value expected without an eavesdropper, and even exceeds the $25\%$ expected for an ideal intercept-resend attack, allowing Alice and Bob to detect Eve's eavesdropping.
 
 
 
 
 
-\subsection{Key error lead too data error in OTP}
+\subsection{Key errors lead to data errors in OTP}
 To illustrate what happens if Alice and Bob ignore the QBER and still decide to use the key for the OTP scheme, suppose Bob performs the XOR operation between his key and the ciphertext received from Alice, as shown in Table~\ref{tab:otp_bob_eve}.
 
 \begin{table}[h]
