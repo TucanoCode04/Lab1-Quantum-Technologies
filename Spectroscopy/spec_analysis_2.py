@@ -1,0 +1,128 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from scipy.optimize import curve_fit
+from scipy.signal import medfilt
+
+#read the data of fixed temperature
+sub_23 = pd.read_csv('./oscilloscope_data/temp_fixed/CSV24_NEW_SUB.csv',skiprows=12,names=['seconds','dc','channel2','ac'])
+dopp_23 = pd.read_csv('./oscilloscope_data/temp_fixed/CSV24_NEW.csv',skiprows=12,names=['seconds','dc','channel2','ac'])
+
+#extract times
+time_sub = sub_23['seconds']*1e3 #convert time in ms
+time_dopp = dopp_23['seconds']*1e3
+#extract dc components (V)
+dc_sub = sub_23['dc']
+dc_dopp = dopp_23['dc']
+#select only the descending ramp with a mask 250,295
+mask = lambda t: ((t > 250) & (t < 295))
+#convert in numpy arrays
+t_sub = time_sub[mask(time_sub)].values
+t_dopp = time_dopp[mask(time_dopp)].values
+v_sub = dc_sub[mask(time_sub)].values
+v_dopp = dc_dopp[mask(time_dopp)].values
+
+
+#baseline fit
+#first we find the out of resonance regions
+baseline_mask = lambda x: (((x > 250) & (x < 252.5)) | ((x > 261.90) &  (x < 283.14)) | ((x > 292.2) & (x < 295)))
+#fit the baseline
+coeff_sub = np.polyfit(t_sub[baseline_mask(t_sub)], v_sub[baseline_mask(t_sub)], deg=2)
+coeff_dop = np.polyfit(t_dopp[baseline_mask(t_dopp)], v_dopp[baseline_mask(t_dopp)], deg=2)
+baseline_sub = np.polyval(coeff_sub, t_sub)
+baseline_dopp = np.polyval(coeff_dop, t_dopp)
+
+#calculate the transmittance
+T_sub = v_sub / baseline_sub
+T_dopp = v_dopp / baseline_dopp
+#make the log in order to retrieve the absorpion -K*L = ln (T)
+lnT_sub = np.log(T_sub)
+lnT_dopp = np.log(T_dopp)
+
+#PLOT OF THE T(LOG) VS TIME--------------------
+fig1, axs1 = plt.subplots(2,1,sharex=True)
+fig1.canvas.manager.set_window_title('Transmittance (log scale) vs Time')
+axs1[0].plot(t_sub,lnT_sub)
+axs1[0].set_title('SubDoppler Spectroscopy')
+axs1[0].set_ylabel('Log(T)')
+axs1[1].plot(t_dopp,lnT_dopp)
+axs1[1].set_title('Doppler Spectroscopy')
+axs1[1].set_xlabel('Time (ms)')
+axs1[1].set_ylabel('Log(T)')
+#------------------------------------------
+
+#now do the gaussian + lorentzian fit on 1 transition
+#function to use as fit
+def gauss_lorentz_fit(t, c0, A_g, A_l, sigma, gamma, t_0, t_g):
+    
+    gauss = - A_g * (np.exp( -((t-t_g)**2) / (2*sigma**2)))
+    loren = A_l / (1 + ((t - t_0)**2 )/ gamma**2 )
+
+    return gauss + loren + c0
+
+#make a list of intervals to automatize the process of fitting each transition
+transitions = [
+    ("F=4 -> F'=3", 251.5, 255.8, 253.75),
+    ("F=4 -> F'=4", 256, 260.5, 258.2),
+    ("F=3 -> F'=3", 283.5, 287.3, 285.27),  
+    ("F=3 -> F'=4", 287.5, 291, 289.2),
+]
+
+opt_values = []
+fig2,axs2 = plt.subplots(2,2, figsize=(10,7))
+for ax,(name,t_min,t_max,t_guess) in zip(axs2.flat,transitions):
+
+    mask = lambda t: ((t > t_min) & (t < t_max))
+
+    t_tran = t_sub[mask(t_sub)]
+    y_tran = lnT_sub[mask(t_sub)]
+
+    p0 = [0.0, -np.min(y_tran), 0.05, 0.6, 0.12, t_guess, t_guess]
+
+    opt_params,un_params = curve_fit(gauss_lorentz_fit,t_tran,y_tran,p0)
+    opt_values.append(opt_params)
+
+    y_fitted = gauss_lorentz_fit(t_tran,*opt_params)
+    ax.plot(t_tran, y_tran, label='Experimental Data')
+    ax.plot(t_tran, y_fitted, label='Fit')
+    ax.axvline(opt_params[5], linestyle='--', color='green', label=f't0 = {opt_params[5]:.3f} ms')
+    ax.set_title(name)
+    ax.set_xlabel('Time (ms)')
+    ax.set_ylabel('Log(T)')
+    ax.legend(fontsize=8)
+
+#retrieve the peaks (in time) of the 4 transitions
+t0_peaks = np.array([val[5] for val in opt_values])
+
+#the known values of frequencies for each transition (from  Daniel A. Steck), determined as detuning from the transition frequency between the 6^2 S 1/ 2 and excited 
+#state 6^2 P 1/ 2
+freq_known = np.array([-4.678596,-3.510916,4.514035,5.681715]) #Ghz
+
+#now we find the second order polynomial that fits the peaks in time and these frequencies
+coeffs_nu = np.polyfit(t0_peaks,freq_known,2)
+nu_dopp = np.polyval(coeffs_nu,t_dopp)
+
+#plot of the new Doppler spectroscopy with the frequencies as x axis
+fig3, ax3 = plt.subplots(figsize=(9, 5))
+fig3.canvas.manager.set_window_title('Doppler Spectroscopy (Frequency calibrated)')
+
+ax3.plot(nu_dopp, lnT_dopp, lw=0.8, label='Doppler data $\\ln(T)$')
+
+colors = ['tab:red', 'tab:orange', 'tab:green', 'tab:purple']
+for (name, *_), f, col in zip(transitions, freq_known, colors):
+    ax3.axvline(f, linestyle='--', lw=1.0, color=col, alpha=0.8,
+                label=f'{name} ({f:+.2f} GHz)')
+
+ax3.set_title('Doppler Spectroscopy — $^{133}$Cs D1 (23 °C)')
+ax3.set_xlabel('Frequency detuning $\\Delta\\nu$ (GHz)')
+ax3.set_ylabel('$\\ln(T) = -KL$')
+ax3.grid(alpha=0.3)
+ax3.legend(fontsize=8, loc='lower center')
+
+#TO DO
+#fit the entire doppler spectra with 4 gaussians (the last plot with the frequency on the x axis) and retrieve the Ai,FWHMi, and the centre mu in order to calculate the Density and Temperature.
+
+fig1.tight_layout()
+fig2.tight_layout()
+fig3.tight_layout()
+plt.show()
