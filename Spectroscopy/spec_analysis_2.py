@@ -2,7 +2,11 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
-from scipy.signal import medfilt
+from scipy import constants
+
+
+eps_0 = 8.8541878128e-12
+atomic_mass = 2.2069*1e-25
 
 #read the data of fixed temperature
 sub_23 = pd.read_csv('./oscilloscope_data/temp_fixed/CSV24_NEW_SUB.csv',skiprows=12,names=['seconds','dc','channel2','ac'])
@@ -122,7 +126,68 @@ ax3.legend(fontsize=8, loc='lower center')
 #TO DO
 #fit the entire doppler spectra with 4 gaussians (the last plot with the frequency on the x axis) and retrieve the Ai,FWHMi, and the centre mu in order to calculate the Density and Temperature.
 
+params = np.array([0.0, 0.32, -4.678596, 0.16, 0.19, -3.510916, 0.16, 0.11, 4.514035, 0.16, 0.27, 5.681715, 0.16]) #Ai, mui, sigmai
+def fit_sum_gaussians(nu,*params):
+    y = params[0]
+    params = params[1:]
+    for i in range(4):
+        A,mu,sigma = params[3*i : 3*(i+1)]
+
+        y -= A * np.exp( -( nu - mu)**2 / (2 * (sigma)**2 ))
+    
+    return y
+
+#plot the fitted gaussians with the raw data
+opt_params, un_params = curve_fit(fit_sum_gaussians, nu_dopp, lnT_dopp, params)
+err_4g = np.sqrt(np.diag(un_params))
+fitted_gauss4 = fit_sum_gaussians(nu_dopp,*opt_params)
+fig4,ax4 = plt.subplots(figsize=(9,5))
+ax4.plot(nu_dopp,lnT_dopp,lw=0.8, label='Doppler data $\\ln(T)$')
+ax4.plot(nu_dopp,fitted_gauss4,lw=0.8, label='Fitted data')
+ax4.legend(fontsize=8, loc='lower center')
+
+
+#extract the optimal values and thei uncertaintess
+densities = []
+temperatures = []
+cf_i = [7 / 12, 5 /12, 7 / 36, 7 /12]
+for i, (name, *_) in enumerate(transitions):
+    A, mu, sigma = opt_params[1 + 3*i : 1 + 3*(i+1)]
+    eA, emu, esig = err_4g[1 + 3*i : 1 + 3*(i+1)]
+    fwhm_MHz = 2 * np.sqrt(2 * np.log(2)) * abs(sigma) * 1e3
+    efwhm_MHz = 2 * np.sqrt(2 * np.log(2)) * esig * 1e3
+    print(f"{name:12s} | A = {A:.4f} ± {eA:.4f} | mu = {mu:+.4f} GHz | FWHM = {fwhm_MHz:.1f} ± {efwhm_MHz:.1f} MHz")
+
+    #density calculation
+    #first extract the absorption coefficient
+    k = A / 0.075
+    un_l = 0.0008
+    mu = mu + 335116.049
+    sigma_rad = 2*np.pi*1e9*sigma
+    s_i = (cf_i[i] * 9 * np.pi * 2 * np.pi * 4.5612*1e6 * eps_0 * constants.hbar * (constants.c)**3) / (mu*2*np.pi*1e9)**3
+    print(sigma)
+    n_i = k * sigma_rad * np.sqrt( 2 / np.pi) * (eps_0 * constants.hbar * constants.c * 16) / (mu*2*np.pi*1e9 * s_i)
+    densities.append(n_i)
+
+    #temperature calculation
+    t_i = (sigma_rad**2)*atomic_mass*(constants.c**2) / (constants.k * (mu*2*np.pi*1e9)**2) - 273.15
+    temperatures.append(t_i)
+
+
+densities = np.array(densities)
+n_mean = np.mean(densities) / 1e6
+print(f' Density (mean value): {n_mean} cm^-3')
+temperatures = np.array(temperatures)
+print(temperatures)
+
+
+
+
+
+
+
 fig1.tight_layout()
 fig2.tight_layout()
 fig3.tight_layout()
+fig4.tight_layout()
 plt.show()
