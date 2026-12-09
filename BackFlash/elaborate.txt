@@ -1,0 +1,54 @@
+efficiency DUT = 80%
+
+lambda laser = 1550 nm
+frequency = 193 THz
+E = hf = 1,28*10^(-19)J
+
+PULSED laser repetition rate = 1Mhz
+
+Procedimento:
+1) PEr non bruciare il detetcor, attenuiamo il laser a single photon level, misurando la potenza con power meter
+
+Canali 1: trigger   2:DUT   3: REF
+
+LASER SPENTO: Conteggio al buio:
+DUT count = 2.74 click/s
+REF count = 400 click/s
+
+LASER = 0.2 photoni per impulso
+
+(abbiamo già messo l'atteuazione a 60dB)
+
+LASER ACCESO:
+DUT count = 8K click/s 
+REF count = vede le riflessioni
+
+Fibre nere / verdi: l'attacco un è liscio e l'altro è tagliato (uno minimizza le riflessioni)
+
+2) Scendiamo a 57dB di attenuazione
+LASER ACCESO:
+DUT count = 14K click/s  (circa doppio, scesi di 3dB)
+REF count = 500 click/s
+
+
+COnsiderando come canali, il trigger 1 con il DUT 2
+Picco di detection
+ a T = 64 ns (tempo a cui Bob detecta dal momento in cui Alice invia)
+
+COnsiderando come canali, il trigger 1 con il REF 3
+abbiamo 2 riflessioni:
+T1 = 81ns (riflessioni con l'aria, interruzine della fibraa con il dut staccato)
+T2 = 91ns  (riflessioni con dut, fibr attacata)
+Deltat = 10ns
+
+Le due riflessioni diverse sono date dal fatto che dentro il DUT c'è un metro di fibra ottica. Infatti =
+Spazio = vellocità * tempo = 3*10*(8) * (10 *10^(-9))*1.3 = 2m
+
+2m è andat e ritorno della fibra interna al DUT lunga 1 metro
+
+3) acquisizione di valori
+Acquisition time = 10s 
+Bin width = 100 ps 
+
+Amount of bins = 1206 (numero di caselle in cui dividiamo la'cquisione dei count per impulso)
+
