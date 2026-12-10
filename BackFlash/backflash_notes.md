@@ -54,7 +54,8 @@ With 10 s per file, the DUT counts **recorded in the histogram** arrive at
 pulses**; photon-induced clicks alone are 1 every ~90 pulses. The backflash
 detected at the reference is ≈ 19 counts/s. (Calculations in §9.)
 
-A 1 µs period (1 MHz) is normal for this kind of measurement: typical values are
+A 1 µs period (1 MHz) is normal for this ki
+nd of measurement: typical values are
 100 ns – 1 µs (1–10 MHz). The period must leave room for all the echoes of one
 pulse to arrive before the next one, and for the SPAD dead time. (Commercial QKD
 systems run much faster, ~100 MHz to a few GHz.)
