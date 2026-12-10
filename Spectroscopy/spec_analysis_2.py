@@ -103,12 +103,30 @@ t0_peaks = np.array([val[5] for val in opt_values])
 freq_known = np.array([-4.678596,-3.510916,4.514035,5.681715]) #Ghz
 
 #now we find the second order polynomial that fits the peaks in time and these frequencies
-coeffs_nu = np.polyfit(t0_peaks,freq_known,2)
+coeffs_nu = np.polyfit(t0_peaks,freq_known,1)
 nu_dopp = np.polyval(coeffs_nu,t_dopp)
+
+
+#trying the new method
+dt = np.diff(t0_peaks) 
+dnu = np.diff(freq_known)    
+slopes = dnu / dt            
+mean_slopes = np.mean(slopes)
+nu_dopp = np.interp(t_dopp, t0_peaks, freq_known)
+
+left = t_dopp < t0_peaks[0]
+right = t_dopp > t0_peaks[-1]
+nu_dopp[left] = freq_known[0] + slopes[0] * (t_dopp[left] - t0_peaks[0])
+nu_dopp[right] = freq_known[-1] + slopes[-1] * (t_dopp[right] - t0_peaks[-1])
+
+offset = np.mean(freq_known - mean_slopes * t0_peaks)
+nu_dopp = mean_slopes * t_dopp + offset
 
 #plot of the new Doppler spectroscopy with the frequencies as x axis
 fig3, ax3 = plt.subplots(figsize=(9, 5))
 fig3.canvas.manager.set_window_title('Doppler Spectroscopy (Frequency calibrated)')
+print(f'coefficienti: {slopes}, delta f: {dnu}, delta t: {dt}')
+
 
 ax3.plot(nu_dopp, lnT_dopp, lw=0.8, label='Doppler data $\\ln(T)$')
 
@@ -123,8 +141,6 @@ ax3.set_ylabel('$\\ln(T) = -KL$')
 ax3.grid(alpha=0.3)
 ax3.legend(fontsize=8, loc='lower center')
 
-#TO DO
-#fit the entire doppler spectra with 4 gaussians (the last plot with the frequency on the x axis) and retrieve the Ai,FWHMi, and the centre mu in order to calculate the Density and Temperature.
 
 params = np.array([0.0, 0.32, -4.678596, 0.16, 0.19, -3.510916, 0.16, 0.11, 4.514035, 0.16, 0.27, 5.681715, 0.16]) #Ai, mui, sigmai
 def fit_sum_gaussians(nu,*params):
@@ -161,6 +177,7 @@ for i, (name, *_) in enumerate(transitions):
     #density calculation
     #first extract the absorption coefficient
     k = A / 0.075
+    print('K ',k)
     un_l = 0.0008
     mu = mu + 335116.049
     sigma_rad = 2*np.pi*1e9*sigma
@@ -179,11 +196,6 @@ n_mean = np.mean(densities) / 1e6
 print(f' Density (mean value): {n_mean} cm^-3')
 temperatures = np.array(temperatures)
 print(temperatures)
-
-
-
-
-
 
 
 fig1.tight_layout()
