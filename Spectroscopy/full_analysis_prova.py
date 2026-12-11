@@ -12,7 +12,7 @@ atomic_mass = 2.2069*1e-25
 
 # Opzioni di output per grafici e log
 SAVE_PLOTS = True
-SHOW_PLOTS = True     # True: mostra i 5 grafici di una temperatura alla volta; False: salva solo i PNG
+SHOW_PLOTS = True    
 PLOTS_DIR = './plots'
 LOG_FILE = 'analysis_results.log'
 
@@ -21,20 +21,20 @@ datasets = [
     {
         "temp_label": "23 °C",
         "tag": "23C",
-        "sub_file": "./oscilloscope_data/temp_fixed/CSV24_NEW_SUB.csv",
-        "dopp_file": "./oscilloscope_data/temp_fixed/CSV24_NEW.csv",
-        "ramp": (250.0, 295.0),
-        "bmask": [(250.0, 252.5), (261.90, 283.14), (292.2, 295.0)],
+        "sub_file": "./oscilloscope_data/temp_fixed/sub_doppler_23.csv",
+        "dopp_file": "./oscilloscope_data/temp_fixed/doppler_23.csv",
+        "ramp": (250.3, 294.5),
+        "bmask": [(250.3, 252.2), (261.8, 283.8), (292.4, 294.5)],
         "transitions": [
-            ("F=4 -> F'=3", 251.5, 255.8, 253.75),
-            ("F=4 -> F'=4", 256.0, 260.5, 258.20),
-            ("F=3 -> F'=3", 283.5, 287.3, 285.27),
-            ("F=3 -> F'=4", 287.5, 291.0, 289.20),
+            ("F=4 -> F'=3", 252.2, 256.8, 254.85),
+            ("F=4 -> F'=4", 256.8, 261.8, 259.22),
+            ("F=3 -> F'=3", 283.8, 287.8, 286.26),
+            ("F=3 -> F'=4", 287.8, 292.4, 290.13),
         ],
-        "A_l_guess": 0.05,
+        "A_l_guess": 0.08,
         "pairs": [
-            ("F=4 (lines 1-2)", 0, 1, 250.5, 262.0),
-            ("F=3 (lines 3-4)", 2, 3, 282.0, 293.0),
+            ("F=4 (lines 1-2)", 0, 1, 250.5, 262.5),
+            ("F=3 (lines 3-4)", 2, 3, 283.0, 293.5),
         ],
     },
     {
@@ -302,8 +302,8 @@ for cfg in datasets:
         y_pair = lnT_dopp[m_pair]
         nu_pair = freq_known[idx1] + (t_pair - t0_peaks[idx1]) * scale_pair
 
-        # Plot in fig3: dati grezzi (Volt DC) con asse x in frequenza
-        ax3.plot(nu_pair, v_pair, lw=0.8, label=f'{pair_name} (scale={scale_pair*1e3:.1f} MHz/ms)')
+        # Plot in fig3: dati ln(-kL) con asse x in frequenza
+        ax3.plot(nu_pair, y_pair, lw=0.8, label=f'{pair_name} (scale={scale_pair*1e3:.1f} MHz/ms)')
         for idx in (idx1, idx2):
             tr_name = transitions[idx][0]
             f_val = freq_known[idx]
@@ -394,7 +394,7 @@ for cfg in datasets:
 
     ax3.set_title(f'Raw Doppler Data vs Frequency — $^{{133}}$Cs D1 ({temp_label})')
     ax3.set_xlabel('Frequency detuning $\\Delta\\nu$ (GHz)')
-    ax3.set_ylabel('Raw DC Voltage (V)')
+    ax3.set_ylabel('Log(-kL)')
     ax3.grid(alpha=0.3)
     ax3.legend(fontsize=7, loc='lower center')
 
