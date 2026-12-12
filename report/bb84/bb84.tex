@@ -1,607 +1,744 @@
-\chapter {Experiment I: BB84 Demonstration}
+\chapter{Experiment I: BB84 Demonstration}
 
 \section{Experimental Setup}
 
-
-The BB84 experiment was carried out using the Thorlabs EDU-QCRY1 Quantum Cryptography Demonstration Kit.
-The experimental apparatus includes a 635 nm laser source, half-wave plates (HWPs), polarizing beam splitters (PBSs), photodetectors, and control electronics.
-
-The operating principles of the main optical components are described in the following sections.
+The BB84 demonstration was performed using the Thorlabs EDU-QCRY1 Quantum Cryptography Demonstration Kit.
+The apparatus included a 635 nm laser source, polarizing beam splitters (PBSs), half-wave plates (HWPs), optical detectors, and control electronics.
 
 
+\subsection{Laser Source and Alignment}
+\label{sec:bb84_laser}
 
-\subsection{Half Wave Plate (HWP)}
+Initially, the optical components were adjusted to approximately the same height to establish the optical path.
+
+The polarization of the laser was then aligned using a polarizing beam splitter (PBS). 
+The cylindrical laser housing was rotated about the beam propagation axis while monitoring the light emerging from the two PBS output ports.
+
+The laser was adjusted until the transmitted intensity was maximized and the reflected intensity was minimized.
+
+A small residual intensity remained in the reflected output, indicating non-ideal polarization of the laser.
+
+
+\subsection{Polarizing Beam Splitter and Reference Frame}
+\label{sec:bb84_pbs_setup}
+
+A polarizing beam splitter (PBS) separates an incident optical beam into two orthogonal linear polarization components, directing them towards different output ports.
+
+Following the convention adopted for the Thorlabs EDU-QCRY1 kit, the transmitted and reflected components are associated with horizontal ($H$) and vertical ($V$) polarization, respectively.
+
+For an incident linearly polarized beam forming an angle $\alpha$ with the horizontal reference axis, the ideal transmitted and reflected intensities are
+
+\begin{equation}
+    I_T = I_0 \cos^2\alpha,
+    \qquad
+    I_R = I_0 \sin^2\alpha,
+\end{equation}
+
+where $I_0$ is the incident intensity.
+
+The PBS therefore defines the polarization reference frame used throughout the experiment.
+The initial laser alignment established the horizontal polarization direction ($H$), corresponding to maximum transmission.
+
+During the BB84 demonstration, PBSs were also used at the receiving stations to separate the polarization components into two output paths associated with the measurement outcomes.
+
+
+\subsection{Half Wave Plate (HWP) and Polarization Control}
 \label{sec:hwp}
-The Half Wave Plate (HWP) is a birefringent optical device that rotates the polarization of light by a specific angle. It is used in the experimental setup to manipulate the polarization states of the photons.
 
-\subsubsection{working principle} 
+After aligning the laser polarization, a half-wave plate (HWP) was inserted into the optical path, before the PBS.
 
-A half-wave plate is a birefrangent optical element characterized by two orthogonal principal axes, along which light propagates with different refractive indices.
-
-For a plate of thickness $d$, the relative phase accumulated by the elctric field components is:
+For an ideal half-wave plate, the output polarization angle is related to the orientation of its optical axis by
 
 \begin{equation}
-    \delta = \frac{2 \pi d}{\lambda_0} (n_f - n_s)
-\end{equation}
-
-Where $\lambda_0$ is the vacuum wavelength.
-A half-wave plate introduces a relative phase shift of $\delta = \pi$ between the two orthogonal polarization components, effectively reversing the sign of one component with respect to the other.
-
-Neglecting the global phase, its Jones matrix in the principal axis basis is
-
-\begin{equation}
-    J_{\mathrm{HWP}}(0)=
-    \begin{pmatrix}
-        1 & 0 \\
-        0 & -1
-    \end{pmatrix}
-\end{equation}
-
-
-When the optical axis is rotated by an angle
-$\theta$ relative to the laboratory reference frame,
-the Jones matrix becomes
-
-\begin{equation}
-    J_{\mathrm{HWP}}(\theta)
-    = R(\theta)J_{\mathrm{HWP}}(0)R(-\theta),
-\end{equation}
-
-where the rotation matrix is defined as
-
-\begin{equation}
-    R(\theta)=
-    \begin{pmatrix}
-        \cos\theta & -\sin\theta\\
-        \sin\theta & \cos\theta
-    \end{pmatrix}.
-\end{equation}
-
-
-Performing the matrix multiplication gives
-
-\begin{equation}
-    \boxed{
-        J_{\mathrm{HWP}}(\theta) =
-        \begin{pmatrix}
-            \cos(2\theta) & \sin(2\theta) \\
-            \sin(2\theta) & -\cos(2\theta)
-        \end{pmatrix}
-    }.
-\end{equation}
-
-Considering an incident linearly polarized state
-
-\begin{equation}
-    |\psi_{\mathrm{in}}\rangle =
-    \begin{pmatrix}
-        \cos\alpha_{\mathrm{in}} \\
-        \sin\alpha_{\mathrm{in}}
-    \end{pmatrix}
-\end{equation}
-
-the output is obtained by applying the Jones matrix of the HWP:
-
-\begin{align}
-    |\psi_{\mathrm{out}}\rangle
-    &= J_{\mathrm{HWP}}(\theta)
-    |\psi_{\mathrm{in}}\rangle \\
-    &=
-    \begin{pmatrix}
-        \cos(2\theta - \alpha_{\mathrm{in}})\\
-        \sin(2\theta - \alpha_{\mathrm{in}})
-    \end{pmatrix}
-\end{align}
-
-Therefore, the output polarization angle satisfies
-
-\begin{equation}
-    \boxed{
     \alpha_{\mathrm{out}}
-    =2\theta-\alpha_{\mathrm{in}}
-    }.
+    = 2\theta - \alpha_{\mathrm{in}},
 \end{equation}
 
-For an initially horizontally polarized state,
-$\alpha_{\mathrm{in}}=0$, so that
-$\alpha_{\mathrm{out}}=2\theta$.
+where $\theta$ is the angle between the HWP optical axis and the horizontal reference direction, while $\alpha_{\mathrm{in}}$ and $\alpha_{\mathrm{out}}$ are the input and output polarization angles.
 
-Consequently, the four polarization states required by the BB84 protocol can be prepared using the following HWP orientations:
-
-\begin{center}
-\begin{tabular}{c|c|c}
-    HWP angle & Output angle & State\\
-    \hline
-    $0^\circ$ & $0^\circ$ & $|H\rangle$\\
-    $22.5^\circ$ & $45^\circ$ & $|+\rangle$\\
-    $45^\circ$ & $90^\circ$ & $|V\rangle$\\
-    $67.5^\circ$ & $135^\circ$ & $|-\rangle$
-\end{tabular}
-\end{center}
-
-The last state is obtained up to an irrelevant global phase. This configuration enables Alice to encode the classical bits using either the rectilinear ($Z$) or diagonal ($X$) basis.
-
-\subsection{Polarizing Beam Splitter (PBS)}
-\subsubsection{Working Principle}
-\label{sec:pbs}
-
-A Polarizing Beam Splitter (PBS) separates an incident optical field into two orthogonal linear polarization components.
-In the ideal configuration considered here, horizontally polarized light is transmitted, whereas vertically polarized light is reflected.
-
-Using the polarization basis $\{|H\rangle,|V\rangle\}$, the two output components can be described by the projection operators
+With the incident laser polarization aligned along the horizontal reference axis, $\alpha_{\mathrm{in}}=0^\circ$, the output polarization angle of an ideal HWP is given by
 
 \begin{equation}
-    P_H=|H\rangle\langle H|=
-    \begin{pmatrix}
-        1&0\\
-        0&0
-    \end{pmatrix},
-    \qquad
-    P_V=|V\rangle\langle V|=
-    \begin{pmatrix}
-        0&0\\
-        0&1
-    \end{pmatrix}.
+    \alpha_{\mathrm{out}} = 2\theta,
 \end{equation}
 
-The operators satisfy
 
-\begin{equation}
-    P_H+P_V=I,
-    \qquad
-    P_HP_V=0,
-\end{equation}
+The zero position was established by rotating the HWP until the transmitted intensity through the PBS was maximized, corresponding to the horizontal polarization state.
 
-The operators are orthogonal projectors that describe a projective measurement in the rectilinear basis $Z$ (denoted by $+$ in the experimental tables).
-For an arbitrary normalized polarization state
+The HWP rotation mounts used by Alice and Bob provided different predefined settings, reflecting their distinct roles in the experiment.
 
-\begin{equation}
-    |\psi\rangle=\alpha|H\rangle+\beta|V\rangle,
-    \qquad |\alpha|^2+|\beta|^2=1,
-\end{equation}
+Alice's (and Eve's) mount allowed the selection of four polarization directions ($0^\circ$, $90^\circ$, $+45^\circ$, and $-45^\circ$), corresponding to the four states used for BB84 encoding.
 
-the probabilities of detecting the photon in the transmitted and reflected output ports are
+Bob's mount, instead, provided only two settings ($0^\circ$ and $45^\circ$), since his task was to select the measurement basis rather than prepare a polarization state.
 
-\begin{align}
-    p_H &= \langle\psi|P_H|\psi\rangle
-         =|\alpha|^2,\\
-    p_V &= \langle\psi|P_V|\psi\rangle
-         =|\beta|^2.
-\end{align}
+These angles refer to the nominal polarization rotation indicated on the mounts, not to the physical rotation angle of the HWP.
 
-The PBS separates the two polarization components into different spatial modes.
-Photodetectors placed at its output ports register the corresponding measurement outcomes.
+\subsection{Detection and Control Electronics}
 
-\paragraph{Measurement basis selection}
+The Torlabs EDU-QCRY1 kit uses a classical laser source and optical sensors, togather with electronic circuitry, that simulates Single-Photon events.
 
-In the BB84 experiment, Bob selects the measurement basis by rotating a Half-Wave Plate (HWP) placed before the PBS.
+At each receiving station, the PBS redirect the transmitted and reflected light towards two optical sensors, associated to bit 0 and bit 1, respectivly.
 
-For $\theta=0^\circ$, the HWP preserves the horizontal and vertical polarization states up to a relative phase.
-The subsequent PBS therefore performs a measurement in the $Z$ basis.
+When the preparation and the measurement bases coincide, the light is ideally directed to a single output port, producing the corrisponding deterministic bit value.
 
-To measure in the diagonal basis
-$X=\{|+\rangle,|-\rangle\}$, Bob sets the HWP
-to $\theta=22.5^\circ$.
+When the bases differ, the indicent light is devided equally between the two PBS outputs. In measurement mode the electronics randomly activates one of the two detectors, reproducing the $50\%$ probability of obtaining either measurement outcome in the ideal Single-Photon case.
 
-From the Jones-matrix derivation, this orientation corresponds to
+Therefore, the kit reproduces the measurement statistics of the BB84 protocol without performing genuine single-photon detection.
 
-\begin{equation}
-    J_{\mathrm{HWP}}(22.5^\circ)
-    =
-    \frac{1}{\sqrt{2}}
-    \begin{pmatrix}
-        1&1\\
-        1&-1
-    \end{pmatrix},
-\end{equation}
+For further details on the operating modes and electronic simulation of single-photon detection, reference the Thorlabs EDU-QCRY1 user manual~\cite{thorlabs_EDU_QCRY1}.
 
-which is the Hadamard transformation.
-
-Applying it to the diagonal polarization states gives
-
-\begin{equation}
-    J_{\mathrm{HWP}}(22.5^\circ)|+\rangle
-    =|H\rangle,
-\end{equation}
-
-\begin{equation}
-    J_{\mathrm{HWP}}(22.5^\circ)|-\rangle
-    =|V\rangle.
-\end{equation}
-
-Thus, the HWP converts the diagonal polarization basis into the rectilinear basis, allowing the PBS and the two photodetectors to distinguish the original diagonal states.
-
-For example, if Alice prepares $|+\rangle$ and Bob measures directly in the $Z$ basis, the two detection outcomes have equal probabilities:
-
-\begin{equation}
-    p_H=p_V=\frac{1}{2}.
-\end{equation}
-
-Conversely, when Bob selects the $X$ basis, the state $|+\rangle$ is mapped onto $|H\rangle$ and is ideally detected in the transmitted port.
-
-Consequently, the HWP PBS combination implements the two polarization measurements required by BB84.
-In the ideal single-photon description, matching bases yield deterministic bit values, while mismatched bases produce random outcomes.
-
-
-\subsection{Laser, Electronics and Detectors}
-The provided laser source works at a wavelength of 635 nm and is used to generate the photons for the BB84 protocol. The electronics include a control unit that manages the timing and synchronization of the experiment. For additional information, refer to the Thorlabs EDU-QCRY1 manual.
+The two optical sensors were aligned with the transmitted and reflected output beams of the PBS, respectively, to ensure that the light emerging from each port reached the corresponding detector.
 
 
 \section{Alice and Bob}
-In this first experiment we implement the BB84 protocol between two parties, Alice, the sender, and Bob, the receiver, with no eavesdropper on the channel. The goal is to establish a shared secret key through the quantum channel and to use it to exchange an encrypted message.
 
-\subsection{OTP}
-Suppose Alice wants to send a message to Bob using a One-Time Pad (OTP). As an example, we chose the four-letter word \textit{ROMA}, which is first converted into a binary string using 5 bits per letter, as reported in Table~\ref{tab:roma_encoding}. To apply the OTP, Alice and Bob also need a secret key shared only between them, and for this purpose we use the BB84 protocol.
+In the first part of the experiment, the BB84 protocol was demonstrated without an eavedropper, using Alice's preparation station and Bob's receiving station.
 
-\begin{table}[h]
-    \centering
-    \begin{tabular}{|l|*{5}{c|}*{5}{c|}*{5}{c|}*{5}{c|}}
-        \hline
-        Letter & \multicolumn{5}{c|}{R} & \multicolumn{5}{c|}{O} &
-                 \multicolumn{5}{c|}{M} & \multicolumn{5}{c|}{A} \\
-        \hline
-        Data Bit & 1&0&0&0&1 & 0&1&1&1&0 & 0&1&1&0&0 & 0&0&0&0&0 \\
-        \hline
-    \end{tabular}
-    \caption{Table for the message that Alice want to send to Bob.}
-    \label{tab:roma_encoding}
-\end{table}
+The obejective was to generate a shared bit sequence through polarization encoding, evaluating the agreement between Alice's and Bob's results, and demonstrate the use of the resulting key in a One-Time-Pad (OTP) encryption scheme.
 
-The OTP requires also that the secret key has to have the same length as the binary message. Alice applies a bitwise XOR between the message and the key to obtain the ciphertext, and Bob recovers the original word by applying the same XOR operation to the received ciphertext with his copy of the key. The BB84 protocol is used precisely to establish this shared key between the two parties.
 
-\subsection{Random key generation}
-The first step on Alice's side is to create a random key, so we generated a random sequence of bits 0 and 1, while simultaneously choosing at random, for each bit, one of the two polarization bases, $Z$ or $X$. Each bit is sent using the pulsed laser as the photon source: the polarization of each pulse is set by the Half Wave Plate (HWP), which is rotated to one of four orientations, one for each of the four polarization states of the BB84 protocol, as already explained in Section~\ref{sec:hwp}.
-The message \textit{ROMA} is 20 bits long, so we need a shared key of at least 20 bits. Since Alice and Bob choose their bases independently, they use the same basis only with probability $1/2$. To be confident that enough bits would survive, we decided to send 52 bits, which is expected to yield about 26 bits, more than the 20 required.
 
-In our experiment, the random choices of bases and bits are reported in Table ~\ref{tab:alice_key}.
-\begin{table}[h!]
+\subsection{Random Bit Generation and State Preparation}
+
+At Alice's station, two random number generators were used: one to generate the bit values ($0$ or $1$) and another to select the preparation basis ($Z$ or $X$).
+
+For each transmission, the combination of the generated bit and basis dertermined the polarization state to be prepared, according to the encoding convention reported in Table~\ref{tab:bb84_encoding}.
+
+The selected state was then prepared using Alice's calibrated HWP, as described in section~\ref{sec:hwp}, by selecting the predefined position of the rotating mount.
+
+The random choices of basis and bits are reported in Table ~\ref{tab:alice_key}.
+
+
+\begin{table}[htbp]
     \centering
     \footnotesize
     \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.15}
 
-    % --- Photons 1-18 ---
-    \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|l|*{18}{c|}}
-        \hline
-        \ N° & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 \\
-        \hline
-        Basis & $\times$ & $+$ & $+$ & $\times$ & $\times$ & $+$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $\times$ & $+$ & $\times$ & $+$ & $\times$ & $\times$ & $+$ \\
-        \hline
-        Bit & 1 & 0 & 1 & 0 & 0 & 1 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 0 & 1 & 0 & 1 & 1 \\
-        \hline
-    \end{tabular}}
+    % --- Trials 1--18 ---
+    \begin{tabular*}{0.78\linewidth}{
+        @{\extracolsep{\fill}}l*{18}{c}@{}
+    }
+        \toprule
+        Round & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9
+              & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 \\
+        \midrule
+        Basis & $\times$ & $+$ & $+$ & $\times$ & $\times$
+              & $+$ & $\times$ & $+$ & $+$ & $+$
+              & $\times$ & $\times$ & $+$ & $\times$
+              & $+$ & $\times$ & $\times$ & $+$ \\
+        Bit   & 1 & 0 & 1 & 0 & 0 & 1 & 0 & 0 & 1
+              & 1 & 1 & 1 & 0 & 0 & 1 & 0 & 1 & 1 \\
+        \bottomrule
+    \end{tabular*}
 
-    \vspace{6pt}
+    \vspace{8pt}
 
-    % --- Photons 19-36 ---
-    \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|l|*{18}{c|}}
-        \hline
-        \ N° & 19 & 20 & 21 & 22 & 23 & 24 & 25 & 26 & 27 & 28 & 29 & 30 & 31 & 32 & 33 & 34 & 35 & 36 \\
-        \hline
-        Basis & $+$ & $\times$ & $+$ & $\times$ & $+$ & $+$ & $\times$ & $+$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $+$ & $+$ & $\times$ & $\times$ & $+$ \\
-        \hline
-        Bit & 0 & 1 & 1 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 1 \\
-        \hline
-    \end{tabular}}
+    % --- Trials 19--36 ---
+    \begin{tabular*}{0.78\linewidth}{
+        @{\extracolsep{\fill}}l*{18}{c}@{}
+    }
+        \toprule
+        Round & 19 & 20 & 21 & 22 & 23 & 24 & 25 & 26 & 27
+              & 28 & 29 & 30 & 31 & 32 & 33 & 34 & 35 & 36 \\
+        \midrule
+        Basis & $+$ & $\times$ & $+$ & $\times$ & $+$
+              & $+$ & $\times$ & $+$ & $\times$ & $+$
+              & $+$ & $+$ & $\times$ & $+$ & $+$
+              & $\times$ & $\times$ & $+$ \\
+        Bit   & 0 & 1 & 1 & 0 & 1 & 0 & 1 & 1 & 0
+              & 0 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 1 \\
+        \bottomrule
+    \end{tabular*}
 
-    \vspace{6pt}
+    \vspace{8pt}
 
-    % --- Photons 37-52 ---
-    \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|l|*{16}{c|}}
-        \hline
-        \ N° & 37 & 38 & 39 & 40 & 41 & 42 & 43 & 44 & 45 & 46 & 47 & 48 & 49 & 50 & 51 & 52 \\
-        \hline
-        Basis & $\times$ & $+$ & $\times$ & $+$ & $+$ & $\times$ & $+$ & $\times$ & $\times$ & $+$ & $+$ & $\times$ & $+$ & $\times$ & $+$ & $+$ \\
-        \hline
-        Bit & 0 & 1 & 1 & 0 & 1 & 0 & 0 & 1 & 1 & 1 & 0 & 1 & 1 & 0 & 0 & 1 \\
-        \hline
-    \end{tabular}}
-     \caption{Random key as a sequence of bits and basis generated by Alice ($+$ = basis $Z$, $\times$ = basis $X$).}
+    % --- Trials 37--52 ---
+    \begin{tabular*}{0.78\linewidth}{
+        @{\extracolsep{\fill}}l*{16}{c}@{}
+    }
+        \toprule
+        Round & 37 & 38 & 39 & 40 & 41 & 42 & 43 & 44
+              & 45 & 46 & 47 & 48 & 49 & 50 & 51 & 52 \\
+        \midrule
+        Basis & $\times$ & $+$ & $\times$ & $+$ & $+$
+              & $\times$ & $+$ & $\times$ & $\times$
+              & $+$ & $+$ & $\times$ & $+$ & $\times$
+              & $+$ & $+$ \\
+        Bit   & 0 & 1 & 1 & 0 & 1 & 0 & 0 & 1
+              & 1 & 1 & 0 & 1 & 1 & 0 & 0 & 1 \\
+        \bottomrule
+    \end{tabular*}
+
+    \caption{Alice's randomly generated bases and bit values
+        for the 52 transmission rounds
+        ($+$: basis $Z$; $\times$: basis $X$).}
     \label{tab:alice_key}
+
 \end{table}
+
+
 
 \subsection{Bob's receiver}
-On Bob's side we implemented the receiving part of the BB84 protocol. First, a HWP is used to select the basis in which the polarization of the photon is measured (see Section~\ref{sec:hwp}). After the HWP, a PBS splits the incoming photon towards one of two detectors, which identify the bit values 0 and 1 in the chosen basis (see Section~\ref{sec:pbs}). We then measured the photons sent by Alice, each time choosing the basis at random. The bases used and the bits obtained are reported in Table~\ref{tab:bob_key}.
 
-\begin{table}[h]
+At Bob's station, a random number generator was used to indipendantly select the measurement basis for each transmission round, as for Alice's station.
+
+The $0^\circ$ setting was used to measure in the rectilinear basis ($Z$), while the $45^\circ$ settings allowed measurement in the diagonal ($X$) basis.
+
+The measurement outcome was read from the detector and recorded as a classical bit, according to the encoding convention introduced in Table~\ref{tab:bb84_encoding}.
+
+Bob's selected measurement bases and recorded bit values for the 52 experimental rounds are reported in Table~\ref{tab:bob_key}
+
+\begin{table}[htbp]
     \centering
     \footnotesize
     \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.15}
 
-    % --- Photons 1-18 ---
-    \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|l|*{18}{c|}}
-        \hline
-        \ N° & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 \\
-        \hline
-        Basis & $+$ & $\times$ & $\times$ & $+$ & $\times$ & $+$ & $+$ & $\times$ & $\times$ & $\times$ & $+$ & $\times$ & $\times$ & $+$ & $\times$ & $\times$ & $+$ & $\times$ \\
-        \hline
-        Bit & 0 & 0 & 0 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 & 0 & 0 \\
-        \hline
-    \end{tabular}}
+    % --- Rounds 1--18 ---
+    \begin{tabular*}{0.78\linewidth}{
+        @{\extracolsep{\fill}}l*{18}{c}@{}
+    }
+        \toprule
+        Round & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9
+              & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 \\
+        \midrule
+        Basis & $+$ & $\times$ & $\times$ & $+$
+              & $\times$ & $+$ & $+$ & $\times$
+              & $\times$ & $\times$ & $+$ & $\times$
+              & $\times$ & $+$ & $\times$ & $\times$
+              & $+$ & $\times$ \\
+        Bit   & 0 & 0 & 0 & 1 & 0 & 1 & 1 & 1 & 0
+              & 0 & 0 & 1 & 0 & 1 & 0 & 0 & 0 & 0 \\
+        \bottomrule
+    \end{tabular*}
 
-    \vspace{6pt}
+    \vspace{8pt}
 
-    % --- Photons 19-36 ---
-    \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|l|*{18}{c|}}
-        \hline
-        \ N° & 19 & 20 & 21 & 22 & 23 & 24 & 25 & 26 & 27 & 28 & 29 & 30 & 31 & 32 & 33 & 34 & 35 & 36 \\
-        \hline
-        Basis & $+$ & $\times$ & $+$ & $+$ & $\times$ & $\times$ & $+$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $\times$ & $+$ & $+$ & $\times$ & $+$ & $\times$ \\
-        \hline
-        Bit & 0 & 1 & 1 & 0 & 1 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 1 & 1 & 1 & 0 & 1 & 1 \\
-        \hline
-    \end{tabular}}
+    % --- Rounds 19--36 ---
+    \begin{tabular*}{0.78\linewidth}{
+        @{\extracolsep{\fill}}l*{18}{c}@{}
+    }
+        \toprule
+        Round & 19 & 20 & 21 & 22 & 23 & 24 & 25 & 26 & 27
+              & 28 & 29 & 30 & 31 & 32 & 33 & 34 & 35 & 36 \\
+        \midrule
+        Basis & $+$ & $\times$ & $+$ & $+$
+              & $\times$ & $\times$ & $+$ & $\times$
+              & $+$ & $+$ & $+$ & $\times$
+              & $\times$ & $+$ & $+$ & $\times$
+              & $+$ & $\times$ \\
+        Bit   & 0 & 1 & 1 & 0 & 1 & 0 & 0 & 0 & 1
+              & 0 & 1 & 0 & 1 & 1 & 1 & 0 & 1 & 1 \\
+        \bottomrule
+    \end{tabular*}
 
-    \vspace{6pt}
+    \vspace{8pt}
 
-    % --- Photons 37-52 ---
-    \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|l|*{16}{c|}}
-        \hline
-        \ N° & 37 & 38 & 39 & 40 & 41 & 42 & 43 & 44 & 45 & 46 & 47 & 48 & 49 & 50 & 51 & 52 \\
-        \hline
-        Basis & $\times$ & $+$ & $\times$ & $\times$ & $+$ & $+$ & $\times$ & $\times$ & $\times$ & $+$ & $\times$ & $+$ & $\times$ & $+$ & $+$ & $\times$ \\
-        \hline
-        Bit & 0 & 1 & 1 & 0 & 1 & 0 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 1 & 0 & 0 \\
-        \hline
-    \end{tabular}}
-    \caption{Bits measured with the Bob's chosen basis.}
+    % --- Rounds 37--52 ---
+    \begin{tabular*}{0.78\linewidth}{
+        @{\extracolsep{\fill}}l*{16}{c}@{}
+    }
+        \toprule
+        Round & 37 & 38 & 39 & 40 & 41 & 42 & 43 & 44
+              & 45 & 46 & 47 & 48 & 49 & 50 & 51 & 52 \\
+        \midrule
+        Basis & $\times$ & $+$ & $\times$ & $\times$
+              & $+$ & $+$ & $\times$ & $\times$
+              & $\times$ & $+$ & $\times$ & $+$
+              & $\times$ & $+$ & $+$ & $\times$ \\
+        Bit   & 0 & 1 & 1 & 0 & 1 & 0 & 0 & 1
+              & 1 & 1 & 0 & 0 & 1 & 1 & 0 & 0 \\
+        \bottomrule
+    \end{tabular*}
+
+    \caption{Bob's selected measurement bases and
+    recorded bit values for the 52 experimental
+    rounds ($+$: basis $Z$; $\times$: basis $X$).}
     \label{tab:bob_key}
+
 \end{table}
 
-When Bob's measurement basis coincides with the one used by Alice, the photon is detected in the correct output port of the PBS and the bit is recovered with probability $100\%$. Conversely, when the two bases differ, the photon is projected onto a state belonging to a different basis, and each of the two detectors can click with probability $50 \%$. The outcome is then completely random and carries no information about Alice's bit. 
 
-\subsection{Exchange of basis}
-At this point, Alice and Bob publicly exchange the bases they used over a classical channel. Only the bases are disclosed, not the bit values. The bits for which the two bases differ are discarded, and the remaining ones form the sifted key shared by Alice and Bob. The bits that were successfully sent and received are reported in Table~\ref{tab:sifted_key}, together with their position in the transmitted sequence.
-\begin{table}[h]
-    \centering
-    \footnotesize
-    \setlength{\tabcolsep}{3pt}
-    \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|l|ccccc|ccccc|ccccc|ccccc|c|}
-        \hline
-        $N$ & 5 & 6 & 12 & 16 & 19 & 20 & 21 & 28 & 29 & 31 & 32 & 33 & 34 & 37 & 38 & 39 & 41 & 44 & 45 & 46 & 51 \\
-        \hline
-        Sifted bit & 0 & 1 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 0 \\
-        \hline
-    \end{tabular}}
-    \caption{Secure bits obtained when Alice and Bob used the same basis, with the position $N$ of the corresponding photon in the transmitted sequence.}
-    \label{tab:sifted_key}
-\end{table}
+\subsection{Basis Sifting}
+\label{sec:bb84_sifting_results}
 
-Out of the 52 photons sent, Alice and Bob used the same basis for only 21 of them, so the efficiency was $21/52 \simeq 40.38\%$. This is slightly below the expected 50\%, but it is still enough to obtain the 20 bits needed for the key.
+After completing the 52 transmission rounds, Alice and Bob compared thir recorded preparation and measurement bases, reported in Tables~\ref{tab:alice_key} and~\ref{tab:bob_key}.
 
-\subsection{QBER and establishment of the key}
+Only the rounds in which thir bases coincided were retained, this porcedure yielded 21 sifted bits, whose original round indices are reported in Table~\ref{tab:sifted_key}.
 
-To make sure that no eavesdropper (Eve) interfered with the transmission with an intercept-resend attack, Alice and Bob have to estimate the QBER. To do so, they publicly exchange again over the classical channel a subset of the sifted bits, this time the bit values themselves, not the bases, and check that they coincide.
+The observed fraction of retained round was
 
-We chose the last 6 sifted bits, from the 16th to the 21st. Ideally, these bits would be additional to the 20 needed for the key and would be discarded after being disclosed. In our case only 21 sifted bits were available, so the compared bits partially overlap with the key, which is acceptable only for demonstration purposes.
-
-Applying the definition of the QBER, we obtain
 \begin{equation}
-    \mathrm{QBER} = \frac{N_{\mathrm{err}}}{N_{\mathrm{comp}}}
-    = \frac{0}{6} = 0\%,
+    f_{\mathrm{sift}} = \frac{21}{52}
+    \approx 40.4\%.
 \end{equation}
 
-so, since all the compared bits were identical for Alice and Bob, the measured QBER is $0\%$ and no eavesdropping was detected. We can therefore use the first 20 sifted bits as the key (Table~\ref{tab:used_key}), apply the XOR with the binary message \textit{ROMA}, and proceed with the OTP encryption.
+This value is below the theoretical expectation of $50\%$, but it is statistically consistent due to the finite number of rounds performed in the experiment.
 
-\begin{table}[h]
+
+\begin{table}[htbp]
     \centering
     \footnotesize
     \setlength{\tabcolsep}{3pt}
-    \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|l|ccccc|ccccc|ccccc|ccccc|}
-        \hline
-        $N$ & 5 & 6 & 12 & 16 & 19 & 20 & 21 & 28 & 29 & 31 & 32 & 33 & 34 & 37 & 38 & 39 & 41 & 44 & 45 & 46 \\
-        \hline
-        Key bit & 0 & 1 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 1 \\
-        \hline
-    \end{tabular}}
-    \caption{Key bit shared between both Alice and Bob.}
-    \label{tab:used_key}
+    \renewcommand{\arraystretch}{1.15}
+
+    % --- Sifted bits 1--11 ---
+    \begin{tabular*}{0.78\linewidth}{
+        @{\extracolsep{\fill}}l*{11}{c}@{}
+    }
+        \toprule
+        Round & 5 & 6 & 12 & 16 & 19 & 20
+              & 21 & 28 & 29 & 31 & 32 \\
+        \midrule
+        Sifted bit & 0 & 1 & 1 & 0 & 0 & 1
+                   & 1 & 0 & 1 & 1 & 1 \\
+        \bottomrule
+    \end{tabular*}
+
+    \vspace{8pt}
+
+    % --- Sifted bits 12--21 ---
+    \begin{tabular*}{0.78\linewidth}{
+        @{\extracolsep{\fill}}l*{10}{c}@{}
+    }
+        \toprule
+        Round & 33 & 34 & 37 & 38 & 39
+              & 41 & 44 & 45 & 46 & 51 \\
+        \midrule
+        Sifted bit & 1 & 0 & 0 & 1 & 1
+                   & 1 & 1 & 1 & 1 & 0 \\
+        \bottomrule
+    \end{tabular*}
+
+    \caption{Sifted bits obtained after basis
+    comparison, with their corresponding
+    experimental round indices.}
+    \label{tab:sifted_key}
+
+
 \end{table}
 
+The resulting sifted sequence was then used to evaluate the agreement between Alice's and Bob's recorded bits through a public error check.
+
+The outcome of this verification determined whether the key could be accepted for the subsequent OTP demonstration.
+
+\subsection{QBER and Key Acceptance}
+\label{sec:bb84_qber_results}
+
+In a practical BB84 implementation, Alice and Bob publicly compare a subset of their sifted bits to estimate the QBER.
+Theese bits are then discarted from the final key, while the remaining bits may be used for subsequent key processing.
+
+In our experiment, due to the limited number of sifted  and the demonstrative nature of the experiment, it was decided to compare the entire 21-bit sifted sequence to evaluate the observed error rate.
+
+The QBER was calculated using the definition introduced in Section~\ref{sec:bb84_qber_theory}.
+
+In the absence of Eve, no discrepancies were observed between Alice's and Bob's 21 sifted bits:
+
+\begin{equation}
+    \mathrm{QBER}_{\mathrm{no\ Eve}}
+    = \frac{0}{21} = 0\%.
+\end{equation}
+
+According to the zero-error criterion adopted for this demonstration, the sequence was accepted for the subsequent illustrative OTP procedure.
 
 
-\subsection{OTP execution}
-Using the first 20 bits of the sifted key, Alice encrypts the binary message by applying a bitwise XOR between the data and the key, as shown in Table~\ref{tab:otp_alice}. 
+\subsection{OTP Demonstration}
+\label{sec:bb84_otp}
 
-\begin{table}[h]
+To demonstrate the application of the shared bit sequence, the four-letter message \textit{ROMA} was encoded using five bits per character, resulting in a 20-bit binary message.
+
+The first 20 bits of the sifted sequence reported in Table~\ref{tab:sifted_key} were selected for the OTP demonstration.
+
+Since all 21 sifted bits had been disclosed during the QBER evaluation, the resulting sequence was not secret.
+The following encryption and decryption therefore served exclusively as a demonstration of the OTP procedure.
+
+Alice encrypted the binary message by applying a bitwise XOR between the message and the selected bit sequence, as reported in Table~\ref{tab:otp_alice}.
+
+
+\begin{table}[htbp]
     \centering
     \footnotesize
-    \setlength{\tabcolsep}{3pt}
-    \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|l|ccccc|ccccc|ccccc|ccccc|}
-        \hline
-        Letter & \multicolumn{5}{c|}{R} & \multicolumn{5}{c|}{O} &
-                 \multicolumn{5}{c|}{M} & \multicolumn{5}{c|}{A} \\
-        \hline
-        Data bit & 1&0&0&0&1 & 0&1&1&1&0 & 0&1&1&0&0 & 0&0&0&0&0 \\
-        \hline
-        Key bit & 0&1&1&0&0 & 1&1&0&1&1 & 1&1&0&0&1 & 1&1&1&1&1 \\
-        \hline
-        Ciphertext & 1&1&1&0&1 & 1&0&1&0&1 & 1&0&1&0&1 & 1&1&1&1&1 \\
-        \hline
-    \end{tabular}}
-    \caption{OTP encryption on Alice's side: $C = M \oplus K$.}
+    \renewcommand{\arraystretch}{1.3}
+
+    \begin{tabular*}{0.72\linewidth}{
+        @{\extracolsep{\fill}}lcccc@{}
+    }
+        \toprule
+        Letter & R & O & M & A \\
+        \midrule
+        Data bits
+            & \texttt{10001}
+            & \texttt{01110}
+            & \texttt{01100}
+            & \texttt{00000} \\
+
+        Key bits
+            & \texttt{01100}
+            & \texttt{11011}
+            & \texttt{11001}
+            & \texttt{11111} \\
+
+        \midrule
+        Ciphertext
+            & \texttt{11101}
+            & \texttt{10101}
+            & \texttt{10101}
+            & \texttt{11111} \\
+        \bottomrule
+    \end{tabular*}
+
+    \caption{Illustrative OTP encryption of
+    \textit{ROMA} using Alice's selected
+    20-bit sequence.}
     \label{tab:otp_alice}
 \end{table}
 
-Bob receives the ciphertext, applies the same XOR with his copy of the key, and recovers the original message, which is then converted back into letters, as illustrated in Table~\ref{tab:otp_bob}.
 
 
-\begin{table}[h]
+Bob received the ciphertext and applied the bitwise XOR operation using the same 20-bit sequence selected by Alice.
+The recovered binary message was then converted back into letters, as shown in Table~\ref{tab:otp_bob}.
+
+\begin{table}[htbp]
     \centering
     \footnotesize
-    \setlength{\tabcolsep}{3pt}
-    \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|l|ccccc|ccccc|ccccc|ccccc|}
-        \hline
-        Received bit & 1&1&1&0&1 & 1&0&1&0&1 & 1&0&1&0&1 & 1&1&1&1&1 \\
-        \hline
-        Key bit & 0&1&1&0&0 & 1&1&0&1&1 & 1&1&0&0&1 & 1&1&1&1&1 \\
-        \hline
-        Decrypted data & 1&0&0&0&1 & 0&1&1&1&0 & 0&1&1&0&0 & 0&0&0&0&0 \\
-        \hline
-        Letter & \multicolumn{5}{c|}{R} & \multicolumn{5}{c|}{O} &
-                 \multicolumn{5}{c|}{M} & \multicolumn{5}{c|}{A} \\
-        \hline
-    \end{tabular}}
-    \caption{OTP decryption on Bob's side: $M = C \oplus K$.}
+    \renewcommand{\arraystretch}{1.3}
+
+    \begin{tabular*}{0.72\linewidth}{
+        @{\extracolsep{\fill}}lcccc@{}
+    }
+        \toprule
+        Letter & R & O & M & A \\
+        \midrule
+        Received ciphertext
+            & \texttt{11101}
+            & \texttt{10101}
+            & \texttt{10101}
+            & \texttt{11111} \\
+
+        Key bits
+            & \texttt{01100}
+            & \texttt{11011}
+            & \texttt{11001}
+            & \texttt{11111} \\
+
+        \midrule
+        Decrypted bits
+            & \texttt{10001}
+            & \texttt{01110}
+            & \texttt{01100}
+            & \texttt{00000} \\
+        \bottomrule
+    \end{tabular*}
+
+    \caption{Illustrative OTP decryption performed
+    by Bob using the shared bit sequence.}
     \label{tab:otp_bob}
 \end{table}
 
-Since Bob recovers exactly the word \textit{ROMA}, the key generated with BB84
-allowed Alice and Bob to complete the OTP exchange without errors, as expected
-in the absence of an eavesdropper. In the next section we repeat the
-experiment with Eve placed in the channel, to see how her intercept-resend
-attack affects the QBER and the decrypted message.
+
+Bob successfully recovered the original message \textit{ROMA}, confirming that Alice and Bob obtained identical bit sequences in the absence of Eve.
+
+This result demonstrates the correct execution of the OTP encryption and decryption operations, although the exchange does not provide cryptographic secrecy, as discussed above.
+
+In the following section, the experiment is repeated in the presence of Eve to investigate the effect of an intercept-resend attack on the observed QBER and the acceptance of the shared bit sequence.
 
 
 \section{Alice and Bob with Eve}
-To exploit the advantage of the BB84 protocol in detecting an intercept-resend attack, we performed a second experiment, this time with an additional station placed between Alice and Bob: Eve. 
-Her goal is to intercept the photons sent by Alice, extract the information they carry, and resend them to Bob. The difficulty from her point of view is that, because of the No-Cloning Theorem, she cannot make a copy of the photon: she has to measure it, which destroys the original state, and then prepare a new photon to send to Bob.
 
-\subsection{Eve's side}
-Like Bob's receiver, Eve's station consists of a HWP, a PBS and two photodetectors, which are used to detect the information encoded in the polarization. As for Bob, Eve has to choose her measurement basis randomly. However, by sniffing to the public exchange of bases between Alice and Bob over the classical channel, she also learns which photons are kept after the sifting.
+In the second part of the experiment, an intercept-resend attack was introduced by placing Eve's station between Alice and Bob.
 
-Threfore, we repeated the experiment with the same bases and bit values for Alice and Bob as the previous one, this time with Eve in the middle. Out of Eve's 52 measurement results, we consider only the 21 corresponding to the photons kept by Alice and Bob, that are those for which they used the same basis. These results are reported in Table~\ref{tab:eve_attack}.
+The same sequence of preparation bits and bases used by Alice, together with Bob's original measurement-basis choices, was retained to allow a direct comparison between the two experimental configurations.
 
-\begin{table}[h]
+The objective was to investigate how Eve's intervention affected Bob's measurement outcomes and the resulting QBER.
+
+\subsection{Eve's Station}
+
+For each experimental round, Eve randomly selected a measurement basis ($Z$ or $X$) and measured the incoming polarization state using a HWP, a PBS, and the detector electronics, following the same measurement procedure used by Bob.
+
+After recording the measurement outcome, Eve manually prepared a new polarization state using the same preparation procedure as Alice.
+The state was selected according to Eve's measured bit value and measurement basis, and then transmitted to Bob.
+
+The original preparation sequence of Alice and the measurement-basis sequence of Bob were kept unchanged to allow a direct comparison with the experiment performed without Eve.
+
+After basis sifting between Alice and Bob, the analysis was restricted to the same 21 retained experimental rounds.
+
+Alice's preparation settings and Eve's measurement outcomes for these rounds are reported in Table~\ref{tab:eve_attack}.
+
+\begin{table}[H]
     \centering
     \footnotesize
-    \setlength{\tabcolsep}{2.5pt}
-    \begin{tabular}{|l|ccccc|ccccc|ccccc|ccccc|c|}
-        \hline
-        N$^\circ$ & 5 & 6 & 12 & 16 & 19 & 20 & 21 & 28 & 29 & 31 & 32 & 33 & 34 & 37 & 38 & 39 & 41 & 44 & 45 & 46 & 51 \\
-        \hline
-        Alice basis & \cellcolor{yellow}$\times$ & $+$ & $\times$ & $\times$ & \cellcolor{yellow}$+$ & \cellcolor{yellow}$\times$ & $+$ & $+$ & \cellcolor{yellow}$+$ & $\times$ & $+$ & $+$ & $\times$ & $\times$ & \cellcolor{yellow}$+$ & \cellcolor{yellow}$\times$ & \cellcolor{yellow}$+$ & $\times$ & $\times$ & $+$ & \cellcolor{yellow}$+$ \\
-        \hline
-        Alice bit & \cellcolor{yellow}0 & 1 & 1 & 0 & \cellcolor{yellow}0 & \cellcolor{yellow}1 & 1 & 0 & \cellcolor{yellow}1 & 1 & 1 & 1 & 0 & 0 & \cellcolor{yellow}1 & \cellcolor{yellow}1 & \cellcolor{yellow}1 & 1 & 1 & 1 & \cellcolor{yellow}0 \\
-        \hline
-        Eve basis & \cellcolor{yellow}$\times$ & $\times$ & $+$ & $+$ & \cellcolor{yellow}$+$ & \cellcolor{yellow}$\times$ & $\times$ & $\times$ & \cellcolor{yellow}$+$ & $+$ & $\times$ & $\times$ & $+$ & $+$ & \cellcolor{yellow}$+$ & \cellcolor{yellow}$\times$ & \cellcolor{yellow}$+$ & $+$ & $+$ & $\times$ & \cellcolor{yellow}$+$ \\
-        \hline
-        Eve bit & \cellcolor{yellow}0 & 1 & 0 & 1 & \cellcolor{yellow}0 & \cellcolor{yellow}1 & 1 & 1 & \cellcolor{yellow}1 & 1 & 0 & 0 & 1 & 0 & \cellcolor{yellow}1 & \cellcolor{yellow}1 & \cellcolor{yellow}1 & 0 & 0 & 0 & \cellcolor{yellow}0 \\
-        \hline
-    \end{tabular}
-    \caption{Intercept-resend attack on the 21 sifted bits: bases and bits of Alice and Eve.}
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.15}
+
+    % --- Sifted rounds 1--11 ---
+    \begin{tabular*}{0.78\linewidth}{
+        @{\extracolsep{\fill}}lYcccYYccYcc@{}
+    }
+        \toprule
+        Round
+            & 5 & 6 & 12 & 16 & 19 & 20
+            & 21 & 28 & 29 & 31 & 32 \\
+        \midrule
+        Alice basis
+            & $\times$ & $+$ & $\times$ & $\times$
+            & $+$ & $\times$ & $+$ & $+$
+            & $+$ & $\times$ & $+$ \\
+
+        Alice bit
+            & 0 & 1 & 1 & 0 & 0 & 1
+            & 1 & 0 & 1 & 1 & 1 \\
+
+        Eve basis
+            & $\times$ & $\times$ & $+$ & $+$
+            & $+$ & $\times$ & $\times$ & $\times$
+            & $+$ & $+$ & $\times$ \\
+
+        Eve bit
+            & 0 & 1 & 0 & 1 & 0 & 1
+            & 1 & 1 & 1 & 1 & 0 \\
+
+        \bottomrule
+    \end{tabular*}
+
+    \vspace{8pt}
+
+    % --- Sifted rounds 12--21 ---
+    \begin{tabular*}{0.78\linewidth}{
+        @{\extracolsep{\fill}}lcccYYYcccY@{}
+    }
+        \toprule
+        Round
+            & 33 & 34 & 37 & 38 & 39
+            & 41 & 44 & 45 & 46 & 51 \\
+        \midrule
+        Alice basis
+            & $+$ & $\times$ & $\times$ & $+$
+            & $\times$ & $+$ & $\times$
+            & $\times$ & $+$ & $+$ \\
+
+        Alice bit
+            & 1 & 0 & 0 & 1 & 1
+            & 1 & 1 & 1 & 1 & 0 \\
+
+        Eve basis
+            & $\times$ & $+$ & $+$ & $+$
+            & $\times$ & $+$ & $+$
+            & $+$ & $\times$ & $+$ \\
+
+        Eve bit
+            & 0 & 1 & 0 & 1 & 1
+            & 1 & 0 & 0 & 0 & 0 \\
+
+        \bottomrule
+    \end{tabular*}
+
+    \caption{Comparison of Alice's preparation
+    settings and Eve's measurement outcomes for
+    the 21 sifted rounds. Highlighted columns
+    indicate matching preparation and
+    measurement bases.}
     \label{tab:eve_attack}
 \end{table}
 
-Eve used the same basis as Alice and Bob in only 8 of these 21 photons, which are highlighted in Table~\ref{tab:eve_attack}. 
-For these positions, Eve's measurement reproduces Alice's encoded bit deterministically in the ideal protocol.
-For the remaining 13 positions, Eve measured in the conjugate basis, obtaining an outcome statistically independent of Alice's bit.
+
+As shown in Table~\ref{tab:eve_attack}, Eve selected the same measurement basis as Alice in 8 of the 21 retained experimental rounds.
+In all eight cases, Eve recorded the same bit value as Alice, consistent with the ideal prediction for measurements in matching bases.
+
+In the remaining 13 rounds, Eve used the conjugate basis, for which the measurement outcome is ideally random and statistically independent of Alice's encoded bit.
 
 
-\subsection{QBER evaluation}
-Back on Bob's side, he receives the photons from Eve, but he does not know
-a priori whether she is present or not. Immediately after detecting each
-photon sent by Alice, Eve prepares a new photon in the state she has
-measured, using the same basis she used for the measurement, and sends it to
-Bob. Bob's results are reported in Table~\ref{tab:eve_bob}.
+\subsection{QBER Evaluation}
+\label{sec:bb84_eve_qber}
 
-\begin{table}[h]
+Following Eve's intercept-resend attack, Bob measured the polarization states retransmitted by Eve using the same measurement-basis sequence adopted in the experiment without eavesdropping.
+
+The measurement outcomes were recorded for the 21 experimental rounds retained after basis sifting between Alice and Bob.
+
+The polarization settings used by Eve for retransmission and the corresponding measurement results obtained by Bob are reported in Table~\ref{tab:eve_bob}.
+
+
+\begin{table}[H]
     \centering
     \footnotesize
-    \setlength{\tabcolsep}{2.5pt}
-    \begin{tabular}{|l|ccccc|ccccc|ccccc|ccccc|c|}
-        \hline
-        N$^\circ$ & 5 & 6 & 12 & 16 & 19 & 20 & 21 & 28 & 29 & 31 & 32 & 33 & 34 & 37 & 38 & 39 & 41 & 44 & 45 & 46 & 51 \\
-        \hline
-        Eve basis & $\times$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $\times$ & $\times$ & $+$ & $+$ & $\times$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $+$ \\
-        \hline
-        Eve bit sent & 0 & 1 & 0 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
-        \hline
-        Bob basis & $\times$ & $+$ & $\times$ & $\times$ & $+$ & $\times$ & $+$ & $+$ & $+$ & $\times$ & $+$ & $+$ & $\times$ & $\times$ & $+$ & $\times$ & $+$ & $\times$ & $\times$ & $+$ & $+$ \\
-        \hline
-        Bob bit received & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 1 & 0 & 0 & 1 & 0 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
-        \hline
-    \end{tabular}
-    \caption{Photons resent by Eve (basis and bit) and results measured by Bob (basis and bit) for the 21 sifted photons.}
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.15}
+
+    % --- Sifted rounds 1--11 ---
+    \begin{tabular*}{0.78\linewidth}{
+        @{\extracolsep{\fill}}lYcccYYccYcc@{}
+    }
+        \toprule
+        Round
+            & 5 & 6 & 12 & 16 & 19 & 20
+            & 21 & 28 & 29 & 31 & 32 \\
+        \midrule
+        Eve basis
+            & $\times$ & $\times$ & $+$ & $+$
+            & $+$ & $\times$ & $\times$ & $\times$
+            & $+$ & $+$ & $\times$ \\
+
+        Eve bit sent
+            & 0 & 1 & 0 & 1 & 0 & 1
+            & 1 & 1 & 1 & 1 & 0 \\
+
+        Bob basis
+            & $\times$ & $+$ & $\times$ & $\times$
+            & $+$ & $\times$ & $+$ & $+$
+            & $+$ & $\times$ & $+$ \\
+
+        Bob bit received
+            & 0 & 0 & 0 & 0 & 0 & 1
+            & 0 & 0 & 1 & 0 & 0 \\
+
+        \bottomrule
+    \end{tabular*}
+
+    \vspace{8pt}
+
+    % --- Sifted rounds 12--21 ---
+    \begin{tabular*}{0.78\linewidth}{
+        @{\extracolsep{\fill}}lcccYYYcccY@{}
+    }
+        \toprule
+        Round
+            & 33 & 34 & 37 & 38 & 39
+            & 41 & 44 & 45 & 46 & 51 \\
+        \midrule
+        Eve basis
+            & $\times$ & $+$ & $+$ & $+$
+            & $\times$ & $+$ & $+$
+            & $+$ & $\times$ & $+$ \\
+
+        Eve bit sent
+            & 0 & 1 & 0 & 1 & 1
+            & 1 & 0 & 0 & 0 & 0 \\
+
+        Bob basis
+            & $+$ & $\times$ & $\times$ & $+$
+            & $\times$ & $+$ & $\times$
+            & $\times$ & $+$ & $+$ \\
+
+        Bob bit received
+            & 1 & 0 & 0 & 1 & 1
+            & 1 & 0 & 0 & 0 & 0 \\
+
+        \bottomrule
+    \end{tabular*}
+
+    \caption{Polarization bases and bit values
+    retransmitted by Eve, together with Bob's
+    measurement settings and outcomes for the
+    21 sifted rounds. Highlighted columns
+    indicate matching measurement bases
+    between Eve and Bob.}
     \label{tab:eve_bob}
 \end{table}
 
-As before, out of the 52 transmitted photons we keep only those for which Alice and Bob used the same basis, since they have already exchanged their bases publicly. When Eve used a different basis from Alice (probability $1/2$ in theory, 13 out of 21 photons in our experiment), the photon she resends is prepared in the wrong basis. Since Bob measures in Alice's basis, which is different from the one in which the photon was prepared, he obtains the original bit with probability $50\%$. 
-Overall, the probability that Bob obtains the correct bit is therefore $\frac{1}{2} + \frac{1}{2}\cdot\frac{1}{2} = 75\%$, which corresponds to a QBER of $25\%$.
+As shown in Table~\ref{tab:eve_bob}, Bob recovered Eve's retransmitted bit in all eight rounds where their measurement bases coincided.
 
-This error rate can be detected when Alice and Bob publicly exchange a subset of their sifted bits to check for coincidences. Following the same procedure adopted in Section~2.2.5, we compare the last 6 sifted bits (from the 16th to the 21st) out of the 21 bits for which Alice and Bob selected the same basis. As noted previously, in a real implementation these disclosed bits would be discarded, whereas here they partially overlap with the 20-bit key solely for demonstration purposes.
+When Eve and Bob used different bases, Bob's measurement outcomes were probabilistic, potentially introducing discrepancies with Alice's original bits.
 
-\begin{table}[h]
+To quantify the effect of Eve's intervention, Alice's original bit sequence was compared with Bob's measurement outcomes over the entire set of 21 sifted rounds.
+
+The results are reported in Table~\ref{tab:alice_bob_key}, where the highlighted columns identify the rounds in which the two bit values differ.
+
+\begin{table}[H]
     \centering
     \footnotesize
-    \setlength{\tabcolsep}{2.5pt}
-    \begin{tabular}{|l|ccccc|ccccc|ccccc|ccccc|c|}
-        \hline
-        Alice key & 0 & \cellcolor{yellow}1 & \cellcolor{yellow}1 & 0 & 0 & 1 & \cellcolor{yellow}1 & 0 & 1 & \cellcolor{yellow}1 & \cellcolor{yellow}1 & 1 & 0 & 0 & 1 & 1 & 1 & \cellcolor{yellow}1 & \cellcolor{yellow}1 & \cellcolor{yellow}1 & 0 \\
-        \hline
-        Bob key & 0 & \cellcolor{yellow}0 & \cellcolor{yellow}0 & 0 & 0 & 1 & \cellcolor{yellow}0 & 0 & 1 & \cellcolor{yellow}0 & \cellcolor{yellow}0 & 1 & 0 & 0 & 1 & 1 & 1 & \cellcolor{yellow}0 & \cellcolor{yellow}0 & \cellcolor{yellow}0 & 0 \\
-        \hline
-    \end{tabular}
-    \caption{Comparison between Alice's key and Bob's key.}
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.15}
+
+    % --- Sifted rounds 1--11 ---
+    \begin{tabular*}{0.78\linewidth}{
+        @{\extracolsep{\fill}}lcEEcccEccEE@{}
+    }
+        \toprule
+        Round
+            & 5 & 6 & 12 & 16 & 19 & 20
+            & 21 & 28 & 29 & 31 & 32 \\
+        \midrule
+        Alice bit
+            & 0 & 1 & 1 & 0 & 0 & 1
+            & 1 & 0 & 1 & 1 & 1 \\
+
+        Bob bit
+            & 0 & 0 & 0 & 0 & 0 & 1
+            & 0 & 0 & 1 & 0 & 0 \\
+
+        \bottomrule
+    \end{tabular*}
+
+    \vspace{8pt}
+
+    % --- Sifted rounds 12--21 ---
+    \begin{tabular*}{0.78\linewidth}{
+        @{\extracolsep{\fill}}lccccccEEEc@{}
+    }
+        \toprule
+        Round
+            & 33 & 34 & 37 & 38 & 39
+            & 41 & 44 & 45 & 46 & 51 \\
+        \midrule
+        Alice bit
+            & 1 & 0 & 0 & 1 & 1
+            & 1 & 1 & 1 & 1 & 0 \\
+
+        Bob bit
+            & 1 & 0 & 0 & 1 & 1
+            & 1 & 0 & 0 & 0 & 0 \\
+
+        \bottomrule
+    \end{tabular*}
+
+    \caption{Comparison of Alice's original
+    bits and Bob's measurement outcomes after
+    Eve's intercept-resend attack. Highlighted
+    columns indicate bit discrepancies in the
+    21 sifted rounds.}
     \label{tab:alice_bob_key}
 \end{table}
 
+Eight discrepancies were observed among the 21 sifted rounds, corresponding to rounds 6, 12, 21, 31, 32, 44, 45, and 46.
 
-Comparing Alice's and Bob's sifted strings in Table~\ref{tab:alice_bob_key} (where all 8 mismatched positions are highlighted in yellow), we find 3 errors within the last 6 bits, yielding a measured QBER of
+The experimentally observed QBER was therefore
+
 \begin{equation}
-    \text{QBER} = \frac{N_{\text{err}}}{N_{\text{comp}}} = \frac{3}{6} = 50\%.
+    \mathrm{QBER}_{\mathrm{Eve}}
+    = \frac{N_{\mathrm{err}}}{N_{\mathrm{comp}}}
+    = \frac{8}{21}
+    \approx 38.1\%.
 \end{equation}
-Even if the comparison were extended across the entire 21-bit sifted sequence, we would obtain
-\begin{equation}
-    \text{QBER} = \frac{N_{\text{err}}}{N_{\text{comp}}} = \frac{8}{21} \approx 38.1\%.
-\end{equation}
-In both cases, the measured QBER is far above the value expected without an eavesdropper, and even exceeds the $25\%$ expected for an ideal intercept-resend attack, allowing Alice and Bob to detect Eve's eavesdropping.
 
+This result is higher than the theoretical average of 25\% expected for an ideal intercept-resend attack with randomly selected measurement bases. 
+The difference is compatible with statistical fluctuations arising from the limited number of experimental rounds.
 
+Compared with the experiment without Eve, where no discrepancies were observed, the intercept-resend configuration produced a substantial increase in the measured QBER.
 
+The observed errors are consistent with the disturbance introduced by Eve's measurements in incompatible bases.
+According to the zero-error acceptance criterion adopted for this demonstration, the sifted sequence was therefore rejected.
 
-
-\subsection{Key errors lead to data errors in OTP}
-To illustrate what happens if Alice and Bob ignore the QBER and still decide to use the key for the OTP scheme, suppose Bob performs the XOR operation between his key and the ciphertext received from Alice, as shown in Table~\ref{tab:otp_bob_eve}.
-
-\begin{table}[h]
-    \centering
-    \footnotesize
-    \setlength{\tabcolsep}{2.5pt}
-    \begin{tabular}{|l|ccccc|ccccc|ccccc|ccccc|}
-        \hline
-        Ciphertext received & 1&1&1&0&1 & 1&0&1&0&1 & 1&0&1&0&1 & 1&1&1&1&1 \\
-        \hline
-        Bob key & 0&0&0&0&0 & 1&0&0&1&0 & 0&1&0&0&1 & 1&1&0&0&0 \\
-        \hline
-        Decrypted data & 1&1&1&0&1 & 0&0&1&1&1 & 1&1&1&0&0 & 0&0&1&1&1 \\
-        \hline
-        Letter & \multicolumn{5}{c|}{D} & \multicolumn{5}{c|}{H} &
-                 \multicolumn{5}{c|}{C} & \multicolumn{5}{c|}{H} \\
-        \hline
-    \end{tabular}
-    \caption{Decryption on Bob's side in the presence of Eve: $M' = C \oplus K_B$.}
-    \label{tab:otp_bob_eve}
-\end{table}
-
-As expected, because 8 bits of Bob's key differ from Alice's, the decrypted message is completely different from the original plaintext (``ROMA''). Furthermore, some 5-bit sequences exceed the 26-letter alphabet limit. In the table above, these values were mapped back to letters using a modulo 26 operation; however, they could also be treated as invalid characters, serving as an additional indicator that an error occurred during the communication.
 
 
 \section{Discussion and Conclusions}
 
-The BB84 demonstration illustrates how polarization encoding and measurements in two mutually unbiased bases can be used to establish a shared sequence of classical bits.
+The BB84 demonstration reproduced the main operations of polarization-based quantum key distribution, including state preparation, measurement-basis selection, basis sifting, and error estimation.
 
-In the first configuration, without Eve, Alice and Bob obtained 21 matching basis positions from 52 transmission trials. No discrepancies were observed in the six sifted bits selected for the QBER test.
+Out of 52 experimental rounds, Alice and Bob selected matching bases in 21 cases, corresponding to a sifting fraction of 40.4\%.
+In the absence of Eve, no discrepancies were observed among the 21 sifted bits, resulting in a QBER of 0\%.
 
-After introducing the intercept-resend demonstration, three errors were found among the six tested positions, corresponding to a sample QBER of $50\%$.
-Considering all 21 sifted positions, eight bit disagreements were observed, corresponding to an error fraction of approximately $38.1\%$.
+When Eve performed the intercept-resend attack, eight discrepancies were observed over the same 21 sifted rounds, yielding a QBER of 38.1\%. 
+This increase is consistent with the disturbance introduced by measurements in incompatible polarization bases.
 
-These values illustrate the disturbances introduced by measurements in incompatible polarization bases.
-Their difference from the theoretical mean QBER of $25\%$ is not sufficient to establish a systematic deviation, given the limited sample size.
+The observed QBER exceeds the theoretical average of 25\% expected for an ideal intercept-resend attack. 
+However, given the limited number of experimental rounds, this difference does not establish a systematic deviation from the theoretical prediction.
 
-The OTP demonstration further shows how discrepancies between Alice's and Bob's keys lead to errors in the decrypted message.
+According to the zero-error acceptance criterion adopted for this demonstration, the sequence obtained without Eve was accepted, whereas the sequence affected by Eve's intervention was rejected.
 
-However, this experiment does not constitute a complete secure QKD implementation.
-In particular, some of the bits publicly disclosed for the QBER estimation were also reused in the illustrative OTP key.
-In a real implementation, disclosed bits must be discarded, and the remaining sequence must undergo the necessary security-processing steps.
+The OTP demonstration confirmed that identical bit sequences allow Alice and Bob to encrypt and recover the original message \textit{ROMA}.
+However, since all 21 sifted bits were publicly disclosed during error evaluation, the resulting sequence was not secret.
 
-Overall, the experiment demonstrates the roles of polarization encoding, basis selection, sifting, and error detection in the BB84 protocol.
+Furthermore, the apparatus employed a classical laser source with electronics simulating single-photon detection, rather than a true single-photon implementation.
+The experiment therefore constitutes an educational demonstration of the BB84 protocol rather than a complete secure QKD system.
+
+Overall, the results illustrate how polarization encoding, basis sifting, and error estimation can be combined to identify disturbances consistent with an intercept-resend attack.
