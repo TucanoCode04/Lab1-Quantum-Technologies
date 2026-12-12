@@ -11,6 +11,9 @@ Figures:
     fig3_output_isolator.png      reference SPAD, DUT biased, isolator inserted
     fig4_overlay.png              ON vs OFF vs isolator (full range + zoom)
     fig5_difference_ON_OFF.png    ON - OFF with the backflash window
+    fig1b_output_DUT_ON_mean.png  as fig1, mean of the 12 acquisitions +- SEM
+    fig2b_output_DUT_OFF_mean.png as fig2, mean of the 12 acquisitions +- SEM
+    fig5b_difference_mean.png     as fig5, per acquisition (mean ON - mean OFF)
     fig6_internal_reflection.png  Histogram_*.txt: connector + chip reflections
     fig8_DUT_clicks.png           DUT's own detection histogram
 (fig7, P_L per acquisition, is made by backflash_PL.py.)
@@ -32,20 +35,28 @@ plt.rcParams.update({
 COLORS = {"on": "#1f5fa8", "off": "#d1495b", "iso": "#2e8b57", "dut": "#6a3d9a"}
 
 
+# Draw a histogram as steps: each bin is a flat segment starting at its left
+# edge (where="post"), which matches the time axis of time_axis_ns().
 def step(ax, t, y, **kw):
     ax.step(t, y, where="post", lw=1.0, **kw)
 
 
+# Put the y axis in log scale. Bins with 0 counts are hidden (masked)
+# instead of going to -infinity, and the axis starts at 0.5 counts.
 def log_axis(ax):
     ax.set_yscale("log", nonpositive="mask")
     ax.set_ylim(bottom=0.5)
 
 
+# Shade the time interval covered by bins first..last (both included),
+# e.g. the backflash window or the reflection peak, with a legend label.
 def shade(ax, first, last, color, label):
     ax.axvspan(first * bc.BIN_NS, (last + 1) * bc.BIN_NS,
                color=color, alpha=0.15, lw=0, label=label)
 
 
+# Save a figure in BackFlash/figures/<name>, close it to free memory and
+# print the saved path.
 def save(fig, name):
     path = bc.setup_figure_dir() / name
     fig.tight_layout()
@@ -54,9 +65,16 @@ def save(fig, name):
     print(f"saved {path.relative_to(bc.HERE.parent)}")
 
 
+# Figures 1-3: one reference-SPAD (Output) histogram.
+# counts   : histogram summed over all the acquisitions of that set
+# n_files  : how many acquisitions were summed (shown in the title)
+# title, color, name : plot title, line colour, output file name
+# annotate : if True, add arrows on the internal-reflection peak and,
+#            if it is clearly above the background, on the backflash peak
+# log      : log y axis (False for the isolator, which has only 0-4 counts)
+# A dashed grey line shows the background level per bin.
 def single_output_plot(counts, n_files, title, color, name, annotate=True,
                        log=True):
-    """Figures 1-3: one reference-SPAD histogram, summed over repeats."""
     t = bc.time_axis_ns()
     fig, ax = plt.subplots(figsize=(8, 4))
     step(ax, t, counts, color=color)
@@ -89,6 +107,47 @@ def single_output_plot(counts, n_files, title, color, name, annotate=True,
     save(fig, name)
 
 
+
+# Figures 1b-2b: MEAN histogram of one set of acquisitions (counts per bin
+# in ONE 10 s acquisition), instead of the sum used in figures 1-2.
+# data  : 2-D array (n_files, 1206), one row per acquisition (from load_set)
+# The shaded band is the standard error of the mean in each bin,
+#   SEM = s / sqrt(n_files),   s = standard deviation of the n_files values,
+# i.e. it is measured from the spread of the repeats, not assumed Poisson.
+# Same shape as the summed plot: only the y scale is divided by n_files.
+def mean_output_plot(data, title, color, name):
+    t = bc.time_axis_ns()
+    n = len(data)
+    mean = data.mean(axis=0)
+    sem = data.std(axis=0, ddof=1) / np.sqrt(n)
+    fig, ax = plt.subplots(figsize=(8, 4))
+    lo = mean - sem
+    # SEM band drawn as one bar per bin (fill_between with ~1200 steps on a
+    # log axis leaves rendering artefacts)
+    ax.bar(t, mean + sem - np.where(lo > 0, lo, 0.05),
+           bottom=np.where(lo > 0, lo, 0.05), width=bc.BIN_NS, align="edge",
+           color=color, alpha=0.3, lw=0, label="± standard error of the mean")
+    step(ax, t, mean, color=color, label=f"mean of {n} acquisitions")
+    log_axis(ax)
+    ax.set_ylim(bottom=0.05)
+    ax.set_xlim(t[0], t[-1] + bc.BIN_NS)
+    bg = bc.background_per_bin(mean)
+    ax.axhline(bg, color="gray", ls="--", lw=0.8,
+               label=f"background ≈ {bg:.2f} counts/bin "
+                     f"(≈ {bg / (bc.T_ACQ_S * bc.REP_RATE_HZ * bc.BIN_PS * 1e-12):.0f} counts/s)")
+    ax.set_xlabel("Time from laser trigger [ns]")
+    ax.set_ylabel(f"Counts per {bc.BIN_PS} ps bin, per acquisition")
+    ax.set_title(f"{title}  (mean per {bc.T_ACQ_S:g} s acquisition)")
+    ax.legend(loc="upper left", fontsize=9)
+    save(fig, name)
+
+
+# Load all the data sets, make figures 1-6 and 8, and print a summary:
+#   out_on / out_off / out_iso : reference SPAD (Output) histograms
+#   dut_on / dut_iso           : DUT's own detection histograms
+# Each set is summed over its acquisitions before plotting, except where
+# sets with different numbers of acquisitions are compared (figs 4 and 8),
+# which are divided by the number of acquisitions.
 def main():
     t = bc.time_axis_ns()
 
@@ -108,6 +167,13 @@ def main():
     single_output_plot(iso, len(out_iso), "Reference SPAD, DUT ON + isolator",
                        COLORS["iso"], "fig3_output_isolator.png", annotate=False,
                        log=False)
+
+    # ------------------------------------------------- figures 1b-2b (mean)
+    # (no 3b: the isolator set has only 1 acquisition, so mean = sum)
+    mean_output_plot(out_on, "Reference SPAD, DUT ON", COLORS["on"],
+                     "fig1b_output_DUT_ON_mean.png")
+    mean_output_plot(out_off, "Reference SPAD, DUT OFF", COLORS["off"],
+                     "fig2b_output_DUT_OFF_mean.png")
 
     # ------------------------------------------------------------- figure 4
     # Different numbers of repeats (12, 12, 1): compare counts per acquisition.
@@ -156,6 +222,28 @@ def main():
     ax.set_ylabel(f"Excess counts per {bc.BIN_PS} ps bin")
     ax.legend(fontsize=9)
     save(fig, "fig5_difference_ON_OFF.png")
+
+    # ------------------------------------------------------------ figure 5b
+    # Same as figure 5 but per acquisition: mean(ON) - mean(OFF).
+    # Error bar per bin: sqrt(SEM_ON^2 + SEM_OFF^2) from the 12 repeats.
+    d_mean = out_on.mean(0) - out_off.mean(0)
+    u_d_mean = np.hypot(out_on.std(0, ddof=1) / np.sqrt(len(out_on)),
+                        out_off.std(0, ddof=1) / np.sqrt(len(out_off)))
+    fig, ax = plt.subplots(figsize=(8, 4))
+    ax.errorbar(t[sel] + bc.BIN_NS / 2, d_mean[sel], yerr=u_d_mean[sel],
+                fmt="o", ms=3, lw=0.8, color="black",
+                label="mean ON − mean OFF (± SEM)")
+    shade(ax, bc.REFL_FIRST_BIN, bc.REFL_LAST_BIN, "gray",
+          "internal-reflection peak")
+    shade(ax, bc.BF_FIRST_BIN, bc.BF_LAST_BIN, "orange", "backflash window")
+    ax.axhline(0, color="gray", lw=0.8)
+    ax.set_title(f"DUT ON − DUT OFF, per acquisition;  "
+                 f"N_bf per acquisition = {n_bf / len(out_on):.1f} ± "
+                 f"{u_n_bf / len(out_on):.1f}")
+    ax.set_xlabel("Time from laser trigger [ns]")
+    ax.set_ylabel(f"Excess counts per {bc.BIN_PS} ps bin, per acquisition")
+    ax.legend(fontsize=9)
+    save(fig, "fig5b_difference_mean.png")
 
     # ------------------------------------------------------------- figure 6
     th, ch, fname = bc.load_internal_reflection_check()
