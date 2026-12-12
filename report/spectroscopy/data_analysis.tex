@@ -1,14 +1,308 @@
 \section{Spectra and frequency calibration}
+\label{sec:spectra_calibration}
 here show both the toppler and saturated spectra (after the linearization of the baseline)
 show the method used for the linearization from times to frequency and explain why we have done like this (splitting two intervals), retrieve the 
 frequencies line and their uncertainties.\\
 
+here starts by showing the raw data from the experiment, that is:
+both the doppler and sub doppler graph witht he corresponding voltage values and the x axis in time.
+explain that in this plot we considered only the DC component because we had no advantages in using also the AC, and explain why.
+now, in order to have a reference with the absorption coefficient, we basically first we have to divide by the baseline signal, obtaining at this point
+the transmittance T (show the relation that explains that the voltage of the detector is proportional to the intensity so V = alpha I -> v/v0 = alphaI / alpha i0 = i/i0 = T),
+then, by considering the Lambert beer law (di = -kIdz -> integrating over the lenghts of the cell, we obtain I = I0*e-kl where the e-kl is the T, so basically with log(T) we can isolate the -kL term, having
+a value of it in the y axis.) show now the plot with the dips and logt as y axis, always both of doppler and subdoppler.
+
+at this point we pass tot he analysis of the subdoppler in order to identify the frequencies transitions (first through times).
+the procedure is the following: we have isolated the fouri different absorption dips (corresponding to a trnaision) and for each of them
+we perfomred a fit composed by a gaussian and a lorentizan curve: maybe show the general formula of the function we have costructed. Then by using curve fit method on the raw data we extracted the optimal parameters that best
+generated the curve that perfectly fit the data. from these parameters in particular we could obtain the t0 (peak of the lorentiaz) which corresponds exactly
+at the time where the laser reached the frequency of the transition.
+from this times (1 for each transition) we need to calibrate the time axis into the frequency axis.
+to do so, we first took from reference D.a. Steck the known values of the frequencies (written as detuning from the baricentro of the trnaision D1),
+and we took the coefficients deltaf / delta t where delta f = always the sme (the differnece beteen F'=3 and F'=4) and delta t is the time difference respectively for transition from F=4 (the first one) amd from F=3.
+so then we used this values in order to obtain a linear calibration nu(t) = etc. (the formula in the sripts), specifiying that took as reference te first dip for each pair.
+we did in this way (separately) since due to a slightly acceleration of the laser toward the end of the ramp, the linear coeffieicents were differents (show the values), and so a mean between them would have been generated a 
+non accurate correspondance between times and frequencies.
+at this point show the plot with the new axis of the doppler spectra and witht the retrieved frequencyes as dotted line, showing that they fit very well.
+
+\subsection{Raw acquired spectra and DC channel selection}
+\label{subsec:raw_spectra}
+
+For each cell temperature investigated ($23\,^\circ\text{C}$, $29\,^\circ\text{C}$, $34\,^\circ\text{C}$, $39\,^\circ\text{C}$, and $44\,^\circ\text{C}$), two oscilloscope traces were recorded under identical laser operating conditions, modulation parameters, and trigger settings: a Doppler-broadened absorption spectrum (pump beam blocked) and a saturated-absorption (sub-Doppler) spectrum (counterpropagating pump beam unblocked). In both cases, the analysis was restricted to the descending branch of the triangular current modulation ramp ($t \approx 250.3\text{--}294.5\text{ ms}$). Along this ramp, decreasing the laser injection current reduces both the emitted optical power and the diode cavity temperature, which shortens the emission wavelength $\lambda$ and therefore sweeps the optical frequency $\nu = c/\lambda$ monotonically in the increasing direction.
+
+Figure~\ref{fig:raw_spectra} shows the raw photodetector voltage as a function of time for both the sub-Doppler and Doppler acquisitions at room temperature ($23\,^\circ\text{C}$), together with the fitted off-resonant baseline. Although the photodetector output was simultaneously recorded on an AC-coupled oscilloscope channel (\texttt{CH3}) in addition to the DC-coupled channel (\texttt{CH1}), the entire analysis was carried out using the DC signal alone. By applying a suitable vertical offset on \texttt{CH1}, both channels were operated at the exact same vertical scale ($50\text{ mV/div}$ for the $23\text{--}39\,^\circ\text{C}$ datasets and $100\text{ mV/div}$ for the $44\,^\circ\text{C}$ dataset), resulting in an identical vertical quantization step ($2\text{ mV}$ and $4\text{ mV}$, respectively) and comparable out-of-resonance RMS noise ($\approx 1.0\text{ mV}$ on \texttt{CH1} vs.\ $\approx 1.2\text{ mV}$ on \texttt{CH3} at $23\,^\circ\text{C}$). Combining AC and DC data would therefore have provided no gain in vertical resolution, while introducing a low-frequency high-pass filtering distortion (droop of $16\text{--}28\text{ mV}$ peak-to-peak across the $\approx 45\text{ ms}$ ramp) caused by the AC-coupling RC circuit.
+
+\begin{figure}[htbp]
+    \centering
+    % INSERT PICTURE HERE: Raw descending-ramp voltage vs. time for both Sub-Doppler (top)
+    % and Doppler (bottom) spectra at 23 °C, with the quadratic baseline fit overlaid
+    % (e.g., plots/23C/1_raw_ramp_23C.png).
+    \includegraphics[width=0.88\textwidth]{../Spectroscopy/plots/23C/1_raw_ramp_23C.png}
+    \caption{Raw DC photodetector voltage along the descending current ramp for the sub-Doppler (top) and Doppler (bottom) acquisitions at $23\,^\circ\text{C}$. The dashed red curves represent the second-order polynomial baselines fitted to the off-resonant regions.}
+    \label{fig:raw_spectra}
+\end{figure}
+
+\subsection{Baseline normalization and absorption extraction}
+\label{subsec:baseline_normalization}
+
+Because modulating the laser injection current simultaneously modulates the emitted optical power, the raw transmitted voltage exhibits a sloping background across the scan. To isolate the atomic absorption, the off-resonant regions outside the two hyperfine doublets (e.g., $250.3\text{--}252.2\text{ ms}$, $261.8\text{--}283.8\text{ ms}$, and $292.4\text{--}294.5\text{ ms}$ at $23\,^\circ\text{C}$) were fitted with a second-order polynomial $V_0(t)$, which accurately captures the slight curvature of the power-versus-current ramp.
+
+In the linear operating regime of the photodetector (with negligible dark-voltage offset), the measured voltage is directly proportional to the incident optical intensity, $V(t) = \alpha I(t)$. Dividing the measured signal by the reconstructed off-resonant baseline $V_0(t) = \alpha I_0(t)$ cancels the detector responsivity $\alpha$ and yields the normalized transmittance $T(t)$:
+\begin{equation}
+    T(t) = \frac{V(t)}{V_0(t)} = \frac{\alpha\, I(t)}{\alpha\, I_0(t)} = \frac{I(t)}{I_0(t)}.
+    \label{eq:transmittance}
+\end{equation}
+According to the Lambert--Beer extinction law, the attenuation of a weak probe beam propagating along the cell axis $z$ is governed by
+\begin{equation}
+    \frac{dI}{dz} = -\kappa(\omega_L)\, I \quad \Longrightarrow \quad I(\omega_L, L) = I(\omega_L, 0)\, e^{-\kappa(\omega_L) L},
+    \label{eq:lambert_beer}
+\end{equation}
+where $\kappa(\omega_L)$ is the frequency-dependent absorption coefficient and $L = (7.50 \pm 0.08)\text{ cm}$ is the optical path length of the vapor cell. Identifying $T(\omega_L) = I(\omega_L, L)/I(\omega_L, 0) = e^{-\kappa(\omega_L)L}$ and taking the natural logarithm directly isolates the optical depth:
+\begin{equation}
+    \ln T(\omega_L) = -\kappa(\omega_L)\, L.
+    \label{eq:log_transmittance}
+\end{equation}
+Figure~\ref{fig:lnT_time} displays the resulting $\ln T(t)$ traces for both the sub-Doppler and Doppler spectra at $23\,^\circ\text{C}$, where the baseline sits flat at zero away from resonance and the four hyperfine absorption features appear as negative dips.
+
+\begin{figure}[htbp]
+    \centering
+    % INSERT PICTURE HERE: Natural logarithm of normalized transmittance ln(T) = -K*L
+    % vs. time for both Sub-Doppler (top) and Doppler (bottom) spectra at 23 °C
+    % (e.g., plots/23C/2_lnT_vs_time_23C.png).
+    \includegraphics[width=0.88\textwidth]{../Spectroscopy/plots/23C/2_lnT_vs_time_23C.png}
+    \caption{Logarithmic transmittance $\ln T(t) = -\kappa L$ as a function of time for the sub-Doppler (top) and Doppler (bottom) spectra at $23\,^\circ\text{C}$ after baseline normalization.}
+    \label{fig:lnT_time}
+\end{figure}
+
+\subsection{Sub-Doppler analysis and resonance time identification}
+\label{subsec:subdoppler_fit}
+
+Before calibrating the horizontal axis, the four absorption dips were assigned to the hyperfine transitions of the $^{133}\text{Cs}$ $D_1$ line ($6^2S_{1/2} \to 6^2P_{1/2}$). Because the optical frequency increases from left to right along the descending current ramp, the resonances are traversed in order of increasing transition energy:
+\[
+    F=4 \to F'=3,\qquad F=4 \to F'=4,\qquad F=3 \to F'=3,\qquad F=3 \to F'=4.
+\]
+This ordering is independently confirmed by the relative depths of the four absorption dips, which match the theoretical hyperfine transition strength factors $c_F^2 = \{7/12,\, 5/12,\, 7/36,\, 7/12\}$ (deep--medium, followed by the large ground-state gap, then weak--deep).
+
+To determine the exact arrival time of each atomic resonance with sub-Doppler precision, the four absorption features in the saturated-absorption spectrum $\ln T_{\text{sub}}(t)$ were isolated in separate time windows and individually fitted with the sum of a negative Gaussian (representing the broad Doppler-broadened background) and a positive Lorentzian (modeling the narrow Doppler-free Lamb dip):
+\begin{equation}
+    f(t) = c_0 - A_g \exp\!\left[-\frac{(t - t_g)^2}{2\sigma_t^2}\right] + \frac{A_l}{1 + \left(\dfrac{t - t_0}{\gamma_t}\right)^2},
+    \label{eq:gauss_lorentz}
+\end{equation}
+where $c_0$ is a small residual baseline offset, $A_g$, $t_g$, and $\sigma_t$ are the amplitude, center, and standard deviation of the Doppler envelope, and $A_l$, $t_0$, and $\gamma_t$ are the amplitude, center, and half-width at half-maximum (HWHM) of the saturation dip. Using non-linear least-squares optimization (\texttt{scipy.optimize.curve\_fit}), the optimal parameters and their standard uncertainties (from the diagonal of the covariance matrix) were extracted for each transition. In particular, the Lorentzian peak position $t_0$ precisely identifies the instant at which the laser frequency crosses the atomic resonance $\omega_{ge}$ for the zero-velocity atomic class ($v_z \approx 0$). Figure~\ref{fig:subdoppler_fits} shows the four sub-Doppler fits obtained for the $23\,^\circ\text{C}$ dataset, and Table~\ref{tab:subdoppler_times} summarizes the extracted resonance times alongside their reference frequency detunings.
+
+\begin{figure}[htbp]
+    \centering
+    % INSERT PICTURE HERE: 2x2 grid showing the four isolated sub-Doppler absorption dips
+    % fitted with the Gaussian + Lorentzian model (Eq. 4) and vertical dashed lines marking t0
+    % (e.g., plots/23C/3_subdoppler_fit_23C.png).
+    \includegraphics[width=0.92\textwidth]{../Spectroscopy/plots/23C/3_subdoppler_fit_23C.png}
+    \caption{Individual Gaussian-plus-Lorentzian fits to the four saturated-absorption transitions at $23\,^\circ\text{C}$. The vertical green dashed lines indicate the extracted Lamb-dip centers $t_0$.}
+    \label{fig:subdoppler_fits}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Extracted sub-Doppler Lamb-dip center times $t_0$ at $23\,^\circ\text{C}$ and corresponding $^{133}\text{Cs}$ $D_1$ reference frequency detunings $\Delta\nu_{\text{ref}}$ from the line centroid $\nu_0 = 335.116048807\text{ THz}$~\cite{steck}.}
+    \label{tab:subdoppler_times}
+    \begin{tabular}{lcc}
+        \toprule
+        Transition & Reference detuning $\Delta\nu_{\text{ref}}$ (GHz) & Fitted center $t_0$ (ms) \\
+        \midrule
+        $F=4 \to F'=3$ & $-4.678596$ & $254.8800 \pm 0.0007$ \\
+        $F=4 \to F'=4$ & $-3.510916$ & $259.2209 \pm 0.0005$ \\
+        $F=3 \to F'=3$ & $+4.514035$ & $286.2645 \pm 0.0008$ \\
+        $F=3 \to F'=4$ & $+5.681715$ & $290.1299 \pm 0.0003$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Local per-pair time-to-frequency calibration}
+\label{subsec:freq_calibration}
+
+To convert the oscilloscope time axis into relative optical frequency detuning $\Delta\nu = \nu_L - \nu_0$, the known $^{133}\text{Cs}$ $D_1$ transition frequencies from Daniel A.\ Steck~\cite{steck} were used as absolute references (Table~\ref{tab:subdoppler_times}). Both the $F=4$ doublet ($F=4 \to F'=3,4$) and the $F=3$ doublet ($F=3 \to F'=3,4$) share the same excited-state hyperfine splitting between $F'=3$ and $F'=4$:
+\begin{equation}
+    \Delta\nu_{\text{exc}} = (1.167680 \pm 0.000078)\text{ GHz}.
+    \label{eq:excited_splitting}
+\end{equation}
+For each doublet $p \in \{F=4,\, F=3\}$, a local linear scan rate $m_p$ was computed as the ratio between this known frequency separation and the measured time separation $\Delta t_p = t_{0,p}^{(F'=4)} - t_{0,p}^{(F'=3)}$:
+\begin{equation}
+    m_p = \frac{\Delta\nu_{\text{exc}}}{\Delta t_p}, \qquad
+    u(m_p) = m_p \sqrt{\left(\frac{u(\Delta t_p)}{\Delta t_p}\right)^2 + \left(\frac{u(\Delta\nu_{\text{exc}})}{\Delta\nu_{\text{exc}}}\right)^2},
+    \label{eq:calibration_slope}
+\end{equation}
+where $u(\Delta t_p) = \sqrt{u\!\left(t_{0,p}^{(F'=3)}\right)^2 + u\!\left(t_{0,p}^{(F'=4)}\right)^2}$. Using the first resonance of each doublet ($F'=3$) as the local reference point, the time axis within each doublet window was mapped onto frequency via
+\begin{equation}
+    \Delta\nu_p(t) = \Delta\nu_{\text{ref},p}^{(F'=3)} + m_p \left(t - t_{0,p}^{(F'=3)}\right).
+    \label{eq:local_calibration}
+\end{equation}
+
+This separate per-pair linearization was adopted because the laser frequency sweep is noticeably non-linear across the full $\approx 10\text{ GHz}$ scan: the scan rate accelerates toward the end of the ramp. At $23\,^\circ\text{C}$, the two local rates differ by $12.3\%$:
+\[
+    m_{F=4} = (268.99 \pm 0.05)\text{ MHz/ms}, \qquad m_{F=3} = (302.08 \pm 0.07)\text{ MHz/ms}.
+\]
+Applying the $F=4$ calibration factor globally across the entire ramp would misplace the $F=3 \to F'=3$ and $F=3 \to F'=4$ transitions by $-750.5\text{ MHz}$ and $-878.4\text{ MHz}$, respectively, confirming that a single global linear calibration is inadequate over the full scan range. Similarly, adopting an average slope between $m_{F=4}$ and $m_{F=3}$ would systematically stretch the frequency scale of the $F=4$ doublet while compressing that of the $F=3$ doublet, directly biasing the extracted Doppler widths and temperatures. Restricting each linear calibration to its own doublet ensures exact alignment at both Lamb dips and maximizes the accuracy of $\Delta\nu(t)$ in the immediate neighborhood of every absorption line. Table~\ref{tab:calib_all_temps} reports the calibration factors obtained across all five temperature datasets, showing a consistent $11\text{--}13\%$ acceleration along the ramp in every acquisition.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Local linear calibration factors $m_{F=4}$ and $m_{F=3}$ (with propagated uncertainties) obtained for the two hyperfine doublets across all measured cell temperatures.}
+    \label{tab:calib_all_temps}
+    \begin{tabular}{cccc}
+        \toprule
+        Nominal $T$ ($^\circ\text{C}$) & $m_{F=4}$ (MHz/ms) & $m_{F=3}$ (MHz/ms) & Relative increase (\%) \\
+        \midrule
+        23 & $268.99 \pm 0.05$ & $302.08 \pm 0.07$ & $+12.3$ \\
+        29 & $266.21 \pm 0.04$ & $301.85 \pm 0.04$ & $+13.4$ \\
+        34 & $265.99 \pm 0.05$ & $301.62 \pm 0.04$ & $+13.4$ \\
+        39 & $271.85 \pm 0.03$ & $301.79 \pm 0.05$ & $+11.0$ \\
+        44 & $269.57 \pm 0.04$ & $301.58 \pm 0.05$ & $+11.9$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Figure~\ref{fig:freq_calibrated} shows the resulting frequency-calibrated Doppler spectrum at $23\,^\circ\text{C}$ together with vertical dashed lines marking the four Steck reference frequencies. The absorption dips align accurately with the expected transition positions, validating the per-pair calibration procedure before proceeding to the quantitative lineshape analysis of the Doppler profiles in Section~\ref{sec:doppler_analysis}.
+
+\begin{figure}[htbp]
+    \centering
+    % INSERT PICTURE HERE: Frequency-calibrated Doppler spectrum at 23 °C (both doublets
+    % plotted against detuning \Delta\nu in GHz) with vertical dashed lines at the four
+    % Steck reference frequencies (e.g., plots/23C/4_raw_vs_freq_23C.png).
+    \includegraphics[width=0.90\textwidth]{../Spectroscopy/plots/23C/4_raw_vs_freq_23C.png}
+    \caption{Frequency-calibrated Doppler absorption spectrum of the $^{133}\text{Cs}$ $D_1$ line at $23\,^\circ\text{C}$ obtained via local per-pair linearization. The vertical dashed lines indicate the reference hyperfine transition detunings from~\cite{steck}, showing close agreement with the experimental absorption minima.}
+    \label{fig:freq_calibrated}
+\end{figure}
+
+
 \section{Doppler-profile analysis}
+\label{sec:doppler_analysis}
 after converted the x axis in frequencies, we fit the doppler sectrum using (only gaussians or voigt profiles?????)
 in order to retrieve the width sigmad, tell why we used the voigt in case and the eventual gow up from gaussians.
+now, in order to qunatify the lineshap of the doppler profile,
+and so retrieve the required parameters to calcualte the density of the vaopur of atoms 
+and temeprature, we decided to use a voigt profile: this choice is motivated by the following considerations:
+the absorption from an atom is sictated by a lorentian lineshape due to natural broadening (spontaneus emission) or collision broadeing. This lorentizan 
+absorbitum spectrum then is "spalmato" in inglese inside a gaussian distribution of velocities, rsulting in the observed profile 
+in spectroscopy analyis. The voigt profile exactly capture this behavior, being composed by a convolution of a gaussian and a lorentzian (here insert the general formula maybe.)
+so, by using again the scipy library this time using the voigt profile (maybe insert if it represents a pseudo voigt or not and the method used, for istance least quadratic etc.),
+we fitte the doppler spectra and retrieve the relevant parameters which are the sigma d of the gaussians (the ones responsible for the doppler effect), used to calcualte the density and tempperature in The
+next subsection.eplain now that this fit is done by using in particolar a sum of two voigt profiles (one fit for each couple as descrbed before), this coìhoice is coherent with The
+previous split of the two transition (for f=4 and f=3) regarding the characterization of the frequencies.
+so the optimal coefficients obtained by the fit are in common inside each pair, and this is justificable witht (epxplain why).
+now show the plot.
+
+
+
+
+\subsection{Lineshape model: from pure Gaussian to Voigt profile}
+\label{subsec:voigt_model}
+
+Once the horizontal axis has been locally calibrated in frequency for each hyperfine doublet (Section~\ref{subsec:freq_calibration}), the logarithmic transmittance $\ln T(\Delta\nu) = -\kappa(\Delta\nu)L$ of the pump-blocked Doppler spectra can be fitted to extract the spectroscopic parameters required for estimating the vapor temperature and atomic density.
+
+In the simplest approximation ($ku \gg \Gamma$), thermal motion dominates the absorption lineshape and each hyperfine transition is modeled as a pure Gaussian profile with standard deviation $\sigma_D = \nu_{ge}\sqrt{k_B T / (M c^2)}$. However, fitting our calibrated room-temperature ($23\,^\circ\text{C}$) spectra with pure Gaussians systematically overestimates the Doppler width, yielding $\sigma = 164.2\text{ MHz}$ on the $F=4$ doublet and $\sigma = 159.9\text{ MHz}$ on the $F=3$ doublet against the theoretical expectation $\sigma_D^{\text{th}}(23\,^\circ\text{C}) = 152.2\text{ MHz}$. Because the extracted temperature scales quadratically with the linewidth ($T \propto \sigma_D^2$), even a $5\text{--}8\%$ overestimation of $\sigma_D$ translates into strongly inflated apparent temperatures ($54\text{--}72\,^\circ\text{C}$).
+
+To account for this discrepancy, we adopted a \textbf{Voigt profile} instead of a pure Gaussian. Physically, a stationary atom does not absorb at an infinitely sharp frequency: its response follows a homogeneous Lorentzian lineshape characterized by a half-width at half-maximum (HWHM) $\gamma_L$, arising from the natural radiative linewidth ($\Gamma/2\pi \approx 4.56\text{ MHz}$ for the $^{133}\text{Cs}$ $D_1$ line), probe-induced power broadening, the finite laser linewidth, and (to a much smaller extent at these vapor pressures) atomic collisions. In a thermal vapor, this Lorentzian atomic absorption profile is convolved with the inhomogeneous Gaussian distribution of atomic velocities along the beam axis (Maxwell--Boltzmann Doppler broadening, standard deviation $\sigma_D$). The resulting observed lineshape is precisely the Voigt profile:
+\begin{equation}
+    V(x;\, \sigma_D, \gamma_L) = (G * L)(x) = \int_{-\infty}^{+\infty} G(x';\,\sigma_D)\, L(x - x';\,\gamma_L)\, dx',
+    \label{eq:voigt_convolution}
+\end{equation}
+where $G(x;\,\sigma_D) = \frac{1}{\sigma_D\sqrt{2\pi}}\exp\!\left(-\frac{x^2}{2\sigma_D^2}\right)$ and $L(x;\,\gamma_L) = \frac{\gamma_L}{\pi(x^2 + \gamma_L^2)}$ are unit-area Gaussian and Lorentzian distributions, respectively. By explicitly including $\gamma_L$, the Voigt model allows the Lorentzian wings to absorb the homogeneous non-thermal broadening mechanisms, isolating the pure Doppler contribution in $\sigma_D$.
+
+In our Python analysis, the lineshape was evaluated using \texttt{scipy.special.voigt\_profile}, which computes the \emph{exact} Voigt profile (rather than a pseudo-Voigt approximation) via the real part of the Faddeeva function $w(z)$:
+\begin{equation}
+    V(x;\, \sigma_D, \gamma_L) = \frac{\operatorname{Re}[w(z)]}{\sigma_D\sqrt{2\pi}}, \qquad z = \frac{x + i\gamma_L}{\sqrt{2}\,\sigma_D}.
+    \label{eq:faddeeva}
+\end{equation}
+The parameters were determined via bounded non-linear least-squares regression (\texttt{scipy.optimize.curve\_fit}, which employs the Trust Region Reflective algorithm when parameter bounds are imposed), with statistical uncertainties taken from the square root of the diagonal elements of the covariance matrix.
+
+\subsection{Per-pair double-Voigt fitting procedure}
+\label{subsec:double_voigt_fit}
+
+Consistently with the per-pair frequency calibration introduced in Section~\ref{subsec:freq_calibration}, the two hyperfine doublets ($F=4 \to F'=3,4$ and $F=3 \to F'=3,4$) were fitted separately, each within its own calibrated frequency window, using a sum of two Voigt profiles:
+\begin{equation}
+    \ln T_p(\Delta\nu) = c_0 - \mathcal{A}_1\, V(\Delta\nu - \mu_1;\, \sigma_D, \gamma_L) - \mathcal{A}_2\, V(\Delta\nu - \mu_2;\, \sigma_D, \gamma_L),
+    \label{eq:double_voigt}
+\end{equation}
+where $c_0$ accounts for any small residual baseline offset, $\mu_1$ and $\mu_2$ are the fitted resonance detunings of the two transitions in doublet $p$, and $\mathcal{A}_1, \mathcal{A}_2$ are the scaling amplitudes. Because $V(x;\,\sigma_D,\gamma_L)$ is normalized to unit integral over frequency, each amplitude directly represents the integrated optical depth of the corresponding transition:
+\begin{equation}
+    \mathcal{A}_i = \int_{-\infty}^{+\infty} \kappa_i(\nu)\, L\, d\nu \qquad [\text{GHz}],
+    \label{eq:integrated_area}
+\end{equation}
+while the peak absorption coefficient at line center is retrieved as $\kappa_{i,\text{peak}} = \mathcal{A}_i\, V(0;\,\sigma_D,\gamma_L)/L$.
+
+Within each doublet, the Gaussian width $\sigma_D$ and the Lorentzian HWHM $\gamma_L$ were constrained to be shared between the two transitions. This choice is both physically and statistically motivated:
+\begin{itemize}
+    \item \textbf{Physical consistency:} both transitions in a doublet probe the same $^{133}\text{Cs}$ atomic ensemble inside the same vapor cell at the same temperature $T$, and are excited by the same probe beam under identical operating conditions; their Doppler widths $\sigma_D$ are therefore expected to be identical (up to a negligible $\sim 3.5 \times 10^{-6}$ relative difference in optical frequency $\nu_{ge}$).
+    \item \textbf{Statistical stability:} in a single Voigt profile, $\sigma_D$ and $\gamma_L$ are strongly anti-correlated (correlation coefficient $|r| \approx 0.95$), especially on weaker transitions such as $F=3 \to F'=3$. Sharing $\sigma_D$ and $\gamma_L$ across both adjacent dips reduces the number of free parameters per doublet from nine to seven and stabilizes the separation of Gaussian and Lorentzian components.
+\end{itemize}
+
+Figure~\ref{fig:voigt_fit_23C} displays the resulting double-Voigt fits for both hyperfine doublets at $23\,^\circ\text{C}$, together with vertical dashed lines marking the reference transition frequencies from~\cite{steck}. The model reproduces the experimental absorption profiles across both the cores and the wings of the lines.
+
+\begin{figure}[htbp]
+    \centering
+    % INSERT PICTURE HERE: Side-by-side double-Voigt fits for the F=4 doublet (left)
+    % and F=3 doublet (right) at 23 °C, showing experimental ln(T) data, red double-Voigt
+    % fit curve, and vertical dashed lines at the Steck transition frequencies
+    % (e.g., plots/23C/5_voigt_fit_23C.png).
+    \includegraphics[width=0.95\textwidth]{../Spectroscopy/plots/23C/5_voigt_fit_23C.png}
+    \caption{Per-pair double-Voigt fits (solid red curves) to the calibrated Doppler absorption spectra $\ln T(\Delta\nu) = -\kappa L$ of the $^{133}\text{Cs}$ $D_1$ line at $23\,^\circ\text{C}$ for the $F=4$ (left) and $F=3$ (right) doublets. Vertical dashed lines indicate the reference detunings from~\cite{steck}.}
+    \label{fig:voigt_fit_23C}
+\end{figure}
+
+\subsection{Extracted linewidths and absorption coefficients}
+\label{subsec:doppler_results}
+
+Table~\ref{tab:voigt_23C} lists the complete set of parameters extracted from the double-Voigt fits at $23\,^\circ\text{C}$, including the fitted centers $\mu_i$, Doppler standard deviations $\sigma_D$ (and corresponding Gaussian full widths at half-maximum $\text{FWHM}_D = 2\sqrt{2\ln 2}\,\sigma_D$), Lorentzian widths $\gamma_L$, integrated optical depths $\mathcal{A}_i$, and peak absorption coefficients $\kappa_{i,\text{peak}}$. The quoted uncertainties on $\sigma_D$ combine the fit covariance uncertainty with the calibration-factor uncertainty $u(m_p)/m_p$ from Table~\ref{tab:calib_all_temps}, while the uncertainties on $\kappa_{i,\text{peak}}$ include the cell-length uncertainty $u(L) = 0.08\text{ cm}$.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Double-Voigt fit parameters for the four $^{133}\text{Cs}$ $D_1$ hyperfine transitions at $23\,^\circ\text{C}$ ($\sigma_D^{\text{th}} = 152.15\text{ MHz}$). Within each doublet, $\sigma_D$ and $\gamma_L$ are shared fit parameters.}
+    \label{tab:voigt_23C}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccccc}
+        \toprule
+        Transition & $\mu_i$ (GHz) & $\sigma_D$ (MHz) & $\text{FWHM}_D$ (MHz) & $\gamma_L$ (MHz) & $\mathcal{A}_i$ (GHz) & $\kappa_{i,\text{peak}}$ ($\text{m}^{-1}$) \\
+        \midrule
+        $F=4 \to F'=3$ & $-4.7025 \pm 0.0001$ & \multirow{2}{*}{$157.12 \pm 0.27$} & \multirow{2}{*}{$369.99 \pm 0.64$} & \multirow{2}{*}{$14.55 \pm 0.52$} & $0.1361 \pm 0.0002$ & $4.29 \pm 0.05$ \\
+        $F=4 \to F'=4$ & $-3.5325 \pm 0.0002$ & & & & $0.0767 \pm 0.0001$ & $2.42 \pm 0.03$ \\
+        \midrule
+        $F=3 \to F'=3$ & $+4.4905 \pm 0.0001$ & \multirow{2}{*}{$156.93 \pm 0.17$} & \multirow{2}{*}{$369.55 \pm 0.39$} & \multirow{2}{*}{$6.09 \pm 0.33$} & $0.0441 \pm 0.0001$ & $1.45 \pm 0.02$ \\
+        $F=3 \to F'=4$ & $+5.6591 \pm 0.0001$ & & & & $0.1057 \pm 0.0001$ & $3.47 \pm 0.04$ \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+Applying the exact same per-pair double-Voigt procedure to the heated-cell acquisitions ($29\text{--}44\,^\circ\text{C}$) yields the summary reported in Table~\ref{tab:voigt_all_temps}. Two main features emerge from the temperature series:
+\begin{enumerate}
+    \item Across all five datasets, the extracted Doppler widths $\sigma_D$ fall in the range $149.4\text{--}157.1\text{ MHz}$, within $1\text{--}5\%$ of the theoretical values $\sigma_D^{\text{th}} = 152.2\text{--}157.5\text{ MHz}$, representing a marked improvement over the pure Gaussian fits. However, $\sigma_D$ does not exhibit a monotonic increase with nominal cell temperature and instead decreases slightly at $44\,^\circ\text{C}$, while $\gamma_L$ grows correspondingly (from $6.1\text{ MHz}$ at $23\,^\circ\text{C}$ to $19.1\text{ MHz}$ at $44\,^\circ\text{C}$ on the $F=3$ doublet). Because the theoretical Doppler broadening increases by only $\approx 1.25\text{ MHz}$ per $5\,^\circ\text{C}$ step ($\approx 3.5\%$ overall), this small thermal shift is easily masked by optical-depth effects and the strong correlation between $\sigma_D$ and $\gamma_L$ as the absorption becomes optically thick ($\kappa L \gtrsim 1.5$ at $44\,^\circ\text{C}$).
+    \item Conversely, the peak absorption coefficients $\kappa_{i,\text{peak}}$ and integrated areas $\mathcal{A}_i$ increase strongly and monotonically with temperature (nearly six-fold from $23\,^\circ\text{C}$ to $44\,^\circ\text{C}$), because any trade-off between $\sigma_D$ and $\gamma_L$ preserves the total area under the absorption dip.
+\end{enumerate}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Summary of double-Voigt linewidths ($\sigma_D$, $\gamma_L$) and representative peak absorption coefficients across all measured cell temperatures, compared with the theoretical Doppler width $\sigma_D^{\text{th}} = \nu_0\sqrt{k_B T / (M c^2)}$.}
+    \label{tab:voigt_all_temps}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{ccccccc}
+        \toprule
+        Nominal $T$ & $\sigma_D^{\text{th}}$ & \multicolumn{2}{c}{$F=4$ doublet} & \multicolumn{2}{c}{$F=3$ doublet} & $\kappa_{\text{peak}}$ ($F=3 \to F'=4$) \\
+        \cmidrule(lr){3-4} \cmidrule(lr){5-6}
+        ($^\circ\text{C}$) & (MHz) & $\sigma_D$ (MHz) & $\gamma_L$ (MHz) & $\sigma_D$ (MHz) & $\gamma_L$ (MHz) & ($\text{m}^{-1}$) \\
+        \midrule
+        23 & 152.15 & $157.12 \pm 0.27$ & $14.55 \pm 0.52$ & $156.93 \pm 0.17$ & $6.09 \pm 0.33$ & $3.47 \pm 0.04$ \\
+        29 & 153.69 & $156.63 \pm 0.26$ & $18.30 \pm 0.51$ & $156.69 \pm 0.15$ & $9.17 \pm 0.29$ & $7.05 \pm 0.08$ \\
+        34 & 154.95 & $155.11 \pm 0.26$ & $20.38 \pm 0.51$ & $154.82 \pm 0.13$ & $11.25 \pm 0.25$ & $10.06 \pm 0.11$ \\
+        39 & 156.21 & $155.09 \pm 0.20$ & $17.73 \pm 0.39$ & $154.20 \pm 0.10$ & $12.91 \pm 0.19$ & $13.95 \pm 0.15$ \\
+        44 & 157.46 & $149.61 \pm 0.22$ & $26.92 \pm 0.42$ & $149.37 \pm 0.13$ & $19.10 \pm 0.25$ & $20.45 \pm 0.22$ \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+These extracted integrated areas and Doppler widths provide the direct inputs for the vapor density and temperature analysis presented in Section~\ref{sec:density_discussion}.
+
+
 
 \section{Vapor density and Temperature}
 here compare the expecteed values of denissities with the obtained ones, and comment the descrepnacny, togheter with the temperatures.
+
  
 \section{Conclusions}
 final considerations and onjective achieved

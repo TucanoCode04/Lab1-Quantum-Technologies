@@ -12,7 +12,7 @@ atomic_mass = 2.2069*1e-25
 
 # Opzioni di output per grafici e log
 SAVE_PLOTS = True
-SHOW_PLOTS = True    
+SHOW_PLOTS = False    
 PLOTS_DIR = './plots'
 LOG_FILE = 'analysis_results.log'
 
