@@ -1,3 +1,98 @@
 \chapter{Spectroscpy}
 \section{intro theory}
+Intoducimo l'esperienza il cui obbiettivo è trovsre la densità degli atomi di Cesio in una cella mediante la spettroscopia di una determinata transizione del Cesio. Utizziamo l'ide base di utilizzare un laser che atraversa il cesio allineato con un succsscio detector. Ne momento in cui il laser avrà la frequenza corrispondnete alle transizioni il Cesio assorbirà i fotoni e di consegunza detectermo meno intensità al detector. Questo sfruttando la lge di Labert Berr, da cui ci is ricava il coefficiente di assorbimento. Integrando la legge di lbert eber sulla lungehzzaa della clella ci si trova il coefficente di assorbimento utile succedivamente la denistà degli atomi di CEsio e di coneguenza la tamertaura. Tale risultato verrà confrontato con il valore preso tramite la caratterisrtica dei gas ideali e la loro rpessione. In tutto ciò bisigan considerare che gli atomi sono a duna detimanat tempettura, qusta agitazijone termia provoca che gli aotmi si movoono con delle velocità controla direione laser, lungo la stessa direzinne o in dirazione perpenidciolare, questo provoca un effetto boadnening nelle frequenza di assorbimento, e quindi diveta difficile stablire a quale picco corrsiposnde la nostra frequenza di saasorbimento nota, per questo si usa il subdoppler, il cui schema ci permette di usare un altr laser di pompa che attraversa il cesio e satura le trnaszioni e quindi (qua spiega bene...). Infine, è giusto dire che dai risultati del doppler, dal fir che facciamo della gaussiana, dal sigma ci ricaviamo la temperatur mentre dall'area dlla gaussiana ci ricaviamo la densità degli atmi (metti le fomule).
+
+\chapter{Introduction}
+
+The goal of this experiment is to determine the density and the temperature of a
+caesium gas contained in a glass cell exoliting the laser spectroscopy. The basic idea
+is to shine a laser through the gas and to observe how much light is absorbed as its
+frequency is varied. Two techniques are used: Doppler-broadened absorption
+spectroscopy and sub-Doppler (saturated absorption) spectroscopy.
+
+\section{Theoretical description}
+
+Our first assumption for our, experiment is to first consider the Cesium as a two-level atom, with a ground state $g$ and an excited state $e$,
+separated by a transition of angular frequency $\omega_{ge} = (E_e - E_g)/\hbar$.
+When the atom is hit by a laser of frequency $\omega_L$ close to $\omega_{ge}$, it can
+absorb a photon and move to the excited state. As a consequence, a detector placed
+after the gas measures a lower intensity.
+
+The attenuation of the beam along its propagation axis $z$ is
+\begin{equation}
+  \frac{dI}{dz} = -\kappa(\omega_L)\, I ,
+\end{equation}
+where $\kappa(\omega_L) = n\,\sigma(\omega_L)$ is the absorption coefficient, $n$ the
+atomic density and $\sigma(\omega_L)$ the absorption cross-section. Integrating over
+the cell length $L$ gives the Beer--Lambert law,
+\begin{equation}
+  I(\omega_L, L) = I(\omega_L, 0)\, e^{-\kappa(\omega_L) L} .
+\end{equation}
+Therefore, from the ratio between the transmitted and the incident intensity we obtain
+\begin{equation}
+  \kappa(\omega_L) = -\frac{1}{L}\ln\frac{I(\omega_L, L)}{I(\omega_L, 0)} .
+\end{equation}
+
+In this experiment we use the D$_1$ line of $^{133}$Cs
+($6^2S_{1/2} \rightarrow 6^2P_{1/2}$, $\lambda \simeq 894.59$~nm). Both levels are
+split by the hyperfine interaction into $F=3$ and $F=4$, giving four transitions
+(Fig.~\ref{fig:levels}), each of which can be treated as a two-level system.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.48\textwidth]{./spectroscopy/Cesio.png}
+  \caption{Hyperfine structure of the $^{133}$Cs D$_1$ line and the four allowed
+  transitions (level data from D.~A.~Steck, \emph{Cesium D Line Data}).}
+  \label{fig:levels}
+\end{figure}
+
+\section{Doppler and sub-Doppler spectroscopy}
+
+The atoms in the gas are in thermal motion. An atom with velocity $\vec{v}$ sees a
+Doppler-shifted laser frequency,
+\begin{equation}
+  \omega_L' = \omega_L - \vec{k}\cdot\vec{v},
+\end{equation}
+so only the velocity component along the beam contributes to the shift. Since this
+component follows a Maxwell--Boltzmann distribution, each transition is broadened
+into a Gaussian profile,
+\begin{equation}
+  g_D(\omega_L, \omega_{ge}) = \frac{1}{\sqrt{2\pi}\,\sigma_D}
+  \exp\!\left[-\frac{(\omega_L-\omega_{ge})^2}{2\sigma_D^2}\right].
+\end{equation}
+This width is much larger than the natural linewidth
+$\Gamma \simeq 2\pi \times 4.56$~MHz, and therefore limits the precision with which
+the resonance can be located.
+
+Saturated absorption spectroscopy overcomes this limit by adding a more intense
+\emph{pump} beam, counter-propagating with respect to the weak \emph{probe} beam and
+at the same frequency. The pump transfers a significant fraction of the atoms from the
+ground state to the excited state, so fewer atoms are available to absorb the probe
+photons, and the probe is absorbed less. Atoms may also decay to the other hyperfine
+ground level, which is not resonant with the laser (optical pumping), further reducing
+the absorption.
+
+This only happens close to resonance, because the two beams experience opposite
+Doppler shifts. Far from resonance they interact with atoms moving with different
+velocities, so the probe is not affected by the pump. At resonance, instead, both
+beams interact with the atoms having zero velocity along the beam axis, and the probe
+finds a population already partially saturated by the pump. The result is a narrow dip
+in the Doppler absorption profile (``hole burning''), which is fitted with a
+Lorentzian function to determine its centre, i.e.\ the resonance frequency, and its
+width.
+
+Finally, a Gaussian fit of each Doppler-broadened peak provides its standard deviation
+$\sigma_D$ and its area $A = \int \kappa_{ge}(\omega_L)\, d\omega_L$. The gas
+temperature is proportional to the square of the width,
+\begin{equation}
+  T = \frac{M c^2}{k_B\, \omega_{ge}^2}\, \sigma_D^2 ,
+\end{equation}
+while the atomic density is proportional to the area,
+\begin{equation}
+  n = \frac{2(2I+1)\,\epsilon_0 \hbar c}{\pi\, \omega_{ge}\, S_{ge}}\, A ,
+\end{equation}
+where $M$ is the atomic mass, $I = 7/2$ is the nuclear spin and $S_{ge}$ is the line
+strength of the transition. The measured density is then compared with the value
+expected from the caesium vapour pressure and the ideal gas law.
+
 \section{setup}
