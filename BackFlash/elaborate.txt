@@ -12,11 +12,11 @@ Procedimento:
 Canali 1: trigger   2:DUT   3: REF
 
 LASER SPENTO: Conteggio al buio:
-DUT count = 2.74 click/s
+DUT count = 2.7 *10**(3) click/s
 REF count = 400 click/s
 
 LASER = 0.2 photoni per impulso
-
+Dato ricevuto o da calcoli?
 (abbiamo già messo l'atteuazione a 60dB)
 
 LASER ACCESO:
@@ -52,3 +52,24 @@ Bin width = 100 ps
 
 Amount of bins = 1206 (numero di caselle in cui dividiamo la'cquisione dei count per impulso)
 
+4) Perdita della fibra
+Per calcolare la perdità della fibra tra il Dut e il Ref, abbiamo collegato un secondo laser tramite un fibra X al powermeter, abbiamo regsitrato 5 valori in mW, dopdichè abbiamo aggiunto a tale fibra la nostra fibra e abbiamo eseuguito altre 5 misuraioni:
+Fibra X:
+1,476 mW
+1,490 mW
+1,473
+1,473
+1,484 mW
+
+Fibra X + fibra Dut-Ref
+1,099
+1,081
+1.086
+1.081
+1.081
+
+Domande di riflessione:
+1) 0.2 photons per impulso deriva da un calcolo ? Abbiamo forse un dato di potenza del segnale a 11.4 kilo (mW? W?) tramite cui dividendo per l'energia del fotone (E = 1,28* 10^(-19)) e moltiplicando per il tempo si trova il numero di photoni 
+2) Si deve utilizzare il rumore preso con laser spento?
+3) la figura 4 compara un'acquisizione di isolator con quate di Dut on o dut off?
+4) Mettere le incertezze di tutte le variabili su Pl e guardare bene come la libreria bc ricava la incertezza di N_bf e N_dut

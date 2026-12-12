@@ -3,8 +3,11 @@
 \section{Experimental Setup}
 
 
-To physically conduct the laboratory experiments, "EDU-QCRY1 Quantum Cryptography Demonstration Kit" of Thorlabs was used. The kit provides the following components:
-For addition information look reference to the Thorlabs EDU-QCRY1 manual.
+The BB84 experiment was carried out using the Thorlabs EDU-QCRY1 Quantum Cryptography Demonstration Kit.
+The experimental apparatus includes a 635 nm laser source, half-wave plates (HWPs), polarizing beam splitters (PBSs), photodetectors, and control electronics.
+
+The operating principles of the main optical components are described in the following sections.
+
 
 
 \subsection{Half Wave Plate (HWP)}
@@ -12,12 +15,213 @@ For addition information look reference to the Thorlabs EDU-QCRY1 manual.
 The Half Wave Plate (HWP) is a birefringent optical device that rotates the polarization of light by a specific angle. It is used in the experimental setup to manipulate the polarization states of the photons.
 
 \subsubsection{working principle} 
-mettere derivazione (descirvere come si encode i bit 0 e 1 in base alla base computzionel scelta, cosi lo si cita successivamente nello svolgimento dell'esperimento)
+
+A half-wave plate is a birefrangent optical element characterized by two orthogonal principal axes, along which light propagates with different refractive indices.
+
+For a plate of thickness $d$, the relative phase accumulated by the elctric field components is:
+
+\begin{equation}
+    \delta = \frac{2 \pi d}{\lambda_0} (n_f - n_s)
+\end{equation}
+
+Where $\lambda_0$ is the vacuum wavelength.
+A half-wave plate introduces a relative phase shift of $\delta = \pi$ between the two orthogonal polarization components, effectively reversing the sign of one component with respect to the other.
+
+Neglecting the global phase, its Jones matrix in the principal axis basis is
+
+\begin{equation}
+    J_{\mathrm{HWP}}(0)=
+    \begin{pmatrix}
+        1 & 0 \\
+        0 & -1
+    \end{pmatrix}
+\end{equation}
+
+
+When the optical axis is rotated by an angle
+$\theta$ relative to the laboratory reference frame,
+the Jones matrix becomes
+
+\begin{equation}
+    J_{\mathrm{HWP}}(\theta)
+    = R(\theta)J_{\mathrm{HWP}}(0)R(-\theta),
+\end{equation}
+
+where the rotation matrix is defined as
+
+\begin{equation}
+    R(\theta)=
+    \begin{pmatrix}
+        \cos\theta & -\sin\theta\\
+        \sin\theta & \cos\theta
+    \end{pmatrix}.
+\end{equation}
+
+
+Performing the matrix multiplication gives
+
+\begin{equation}
+    \boxed{
+        J_{\mathrm{HWP}}(\theta) =
+        \begin{pmatrix}
+            \cos(2\theta) & \sin(2\theta) \\
+            \sin(2\theta) & -\cos(2\theta)
+        \end{pmatrix}
+    }.
+\end{equation}
+
+Considering an incident linearly polarized state
+
+\begin{equation}
+    |\psi_{\mathrm{in}}\rangle =
+    \begin{pmatrix}
+        \cos\alpha_{\mathrm{in}} \\
+        \sin\alpha_{\mathrm{in}}
+    \end{pmatrix}
+\end{equation}
+
+the output is obtained by applying the Jones matrix of the HWP:
+
+\begin{align}
+    |\psi_{\mathrm{out}}\rangle
+    &= J_{\mathrm{HWP}}(\theta)
+    |\psi_{\mathrm{in}}\rangle \\
+    &=
+    \begin{pmatrix}
+        \cos(2\theta - \alpha_{\mathrm{in}})\\
+        \sin(2\theta - \alpha_{\mathrm{in}})
+    \end{pmatrix}
+\end{align}
+
+Therefore, the output polarization angle satisfies
+
+\begin{equation}
+    \boxed{
+    \alpha_{\mathrm{out}}
+    =2\theta-\alpha_{\mathrm{in}}
+    }.
+\end{equation}
+
+For an initially horizontally polarized state,
+$\alpha_{\mathrm{in}}=0$, so that
+$\alpha_{\mathrm{out}}=2\theta$.
+
+Consequently, the four polarization states required by the BB84 protocol can be prepared using the following HWP orientations:
+
+\begin{center}
+\begin{tabular}{c|c|c}
+    HWP angle & Output angle & State\\
+    \hline
+    $0^\circ$ & $0^\circ$ & $|H\rangle$\\
+    $22.5^\circ$ & $45^\circ$ & $|+\rangle$\\
+    $45^\circ$ & $90^\circ$ & $|V\rangle$\\
+    $67.5^\circ$ & $135^\circ$ & $|-\rangle$
+\end{tabular}
+\end{center}
+
+The last state is obtained up to an irrelevant global phase. This configuration enables Alice to encode the classical bits using either the rectilinear ($Z$) or diagonal ($X$) basis.
 
 \subsection{Polarizing Beam Splitter (PBS)}
-The Polarizing Beam Splitter (PBS) is an optical component that separates light into two orthogonal polarization states. It is used in the experimental setup to analyze (measure) the polarization of the photons.
-\subsubsection{working principe}
-mettere dimostrzione 
+\subsubsection{Working Principle}
+\label{sec:pbs}
+
+A Polarizing Beam Splitter (PBS) separates an incident optical field into two orthogonal linear polarization components.
+In the ideal configuration considered here, horizontally polarized light is transmitted, whereas vertically polarized light is reflected.
+
+Using the polarization basis $\{|H\rangle,|V\rangle\}$, the two output components can be described by the projection operators
+
+\begin{equation}
+    P_H=|H\rangle\langle H|=
+    \begin{pmatrix}
+        1&0\\
+        0&0
+    \end{pmatrix},
+    \qquad
+    P_V=|V\rangle\langle V|=
+    \begin{pmatrix}
+        0&0\\
+        0&1
+    \end{pmatrix}.
+\end{equation}
+
+The operators satisfy
+
+\begin{equation}
+    P_H+P_V=I,
+    \qquad
+    P_HP_V=0,
+\end{equation}
+
+The operators are orthogonal projectors that describe a projective measurement in the rectilinear basis $Z$ (denoted by $+$ in the experimental tables).
+For an arbitrary normalized polarization state
+
+\begin{equation}
+    |\psi\rangle=\alpha|H\rangle+\beta|V\rangle,
+    \qquad |\alpha|^2+|\beta|^2=1,
+\end{equation}
+
+the probabilities of detecting the photon in the transmitted and reflected output ports are
+
+\begin{align}
+    p_H &= \langle\psi|P_H|\psi\rangle
+         =|\alpha|^2,\\
+    p_V &= \langle\psi|P_V|\psi\rangle
+         =|\beta|^2.
+\end{align}
+
+The PBS separates the two polarization components into different spatial modes.
+Photodetectors placed at its output ports register the corresponding measurement outcomes.
+
+\paragraph{Measurement basis selection}
+
+In the BB84 experiment, Bob selects the measurement basis by rotating a Half-Wave Plate (HWP) placed before the PBS.
+
+For $\theta=0^\circ$, the HWP preserves the horizontal and vertical polarization states up to a relative phase.
+The subsequent PBS therefore performs a measurement in the $Z$ basis.
+
+To measure in the diagonal basis
+$X=\{|+\rangle,|-\rangle\}$, Bob sets the HWP
+to $\theta=22.5^\circ$.
+
+From the Jones-matrix derivation, this orientation corresponds to
+
+\begin{equation}
+    J_{\mathrm{HWP}}(22.5^\circ)
+    =
+    \frac{1}{\sqrt{2}}
+    \begin{pmatrix}
+        1&1\\
+        1&-1
+    \end{pmatrix},
+\end{equation}
+
+which is the Hadamard transformation.
+
+Applying it to the diagonal polarization states gives
+
+\begin{equation}
+    J_{\mathrm{HWP}}(22.5^\circ)|+\rangle
+    =|H\rangle,
+\end{equation}
+
+\begin{equation}
+    J_{\mathrm{HWP}}(22.5^\circ)|-\rangle
+    =|V\rangle.
+\end{equation}
+
+Thus, the HWP converts the diagonal polarization basis into the rectilinear basis, allowing the PBS and the two photodetectors to distinguish the original diagonal states.
+
+For example, if Alice prepares $|+\rangle$ and Bob measures directly in the $Z$ basis, the two detection outcomes have equal probabilities:
+
+\begin{equation}
+    p_H=p_V=\frac{1}{2}.
+\end{equation}
+
+Conversely, when Bob selects the $X$ basis, the state $|+\rangle$ is mapped onto $|H\rangle$ and is ideally detected in the transmitted port.
+
+Consequently, the HWP PBS combination implements the two polarization measurements required by BB84.
+In the ideal single-photon description, matching bases yield deterministic bit values, while mismatched bases produce random outcomes.
+
 
 \subsection{Laser, Electronics and Detectors}
 The provided laser source works at a wavelength of 635 nm and is used to generate the photons for the BB84 protocol. The electronics include a control unit that manages the timing and synchronization of the experiment. For additional information, refer to the Thorlabs EDU-QCRY1 manual.
@@ -288,7 +492,10 @@ Threfore, we repeated the experiment with the same bases and bit values for Alic
     \label{tab:eve_attack}
 \end{table}
 
-Eve used the same basis as Alice and Bob in only 8 of these 21 photons, which are highlighted in Table~\ref{tab:eve_attack}. These are the only bits that she measured correctly with certainty. Eve was therefore able to steal $\frac{8}{21} \simeq 38.1\%$ of the key shared by Alice and Bob.
+Eve used the same basis as Alice and Bob in only 8 of these 21 photons, which are highlighted in Table~\ref{tab:eve_attack}. 
+For these positions, Eve's measurement reproduces Alice's encoded bit deterministically in the ideal protocol.
+For the remaining 13 positions, Eve measured in the conjugate basis, obtaining an outcome statistically independent of Alice's bit.
+
 
 \subsection{QBER evaluation}
 Back on Bob's side, he receives the photons from Eve, but he does not know
@@ -377,3 +584,24 @@ To illustrate what happens if Alice and Bob ignore the QBER and still decide to 
 \end{table}
 
 As expected, because 8 bits of Bob's key differ from Alice's, the decrypted message is completely different from the original plaintext (``ROMA''). Furthermore, some 5-bit sequences exceed the 26-letter alphabet limit. In the table above, these values were mapped back to letters using a modulo 26 operation; however, they could also be treated as invalid characters, serving as an additional indicator that an error occurred during the communication.
+
+
+\section{Discussion and Conclusions}
+
+The BB84 demonstration illustrates how polarization encoding and measurements in two mutually unbiased bases can be used to establish a shared sequence of classical bits.
+
+In the first configuration, without Eve, Alice and Bob obtained 21 matching basis positions from 52 transmission trials. No discrepancies were observed in the six sifted bits selected for the QBER test.
+
+After introducing the intercept-resend demonstration, three errors were found among the six tested positions, corresponding to a sample QBER of $50\%$.
+Considering all 21 sifted positions, eight bit disagreements were observed, corresponding to an error fraction of approximately $38.1\%$.
+
+These values illustrate the disturbances introduced by measurements in incompatible polarization bases.
+Their difference from the theoretical mean QBER of $25\%$ is not sufficient to establish a systematic deviation, given the limited sample size.
+
+The OTP demonstration further shows how discrepancies between Alice's and Bob's keys lead to errors in the decrypted message.
+
+However, this experiment does not constitute a complete secure QKD implementation.
+In particular, some of the bits publicly disclosed for the QBER estimation were also reused in the illustrative OTP key.
+In a real implementation, disclosed bits must be discarded, and the remaining sequence must undergo the necessary security-processing steps.
+
+Overall, the experiment demonstrates the roles of polarization encoding, basis selection, sifting, and error detection in the BB84 protocol.

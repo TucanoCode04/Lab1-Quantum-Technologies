@@ -1,3 +1,8 @@
+Correzzioni BB84:
+1) Inutile l'OTP con la chiave sbagliata per mostrare che effettivamete ne consegue una decifrazione sbagliata
+2) Spiegare meglio ALie  e Bob, sistema di reiferimento è il Beam Splitter 
+
+
 A:
 
 DATA BIT: 		10001 01110 01100 00000 	(ROMA)
