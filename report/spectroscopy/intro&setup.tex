@@ -95,4 +95,148 @@ where $M$ is the atomic mass, $I = 7/2$ is the nuclear spin and $S_{ge}$ is the 
 strength of the transition. The measured density is then compared with the value
 expected from the caesium vapour pressure and the ideal gas law.
 
-\section{setup}
+\section{Experimental setup and procedure}
+To extract these quantities, the Doppler-broadened and sub-Doppler absorption
+spectra of the caesium cell have to be recorded. This section first describes
+the optical setup, then the characterisation of the laser and, finally, the
+data acquisition procedure.
+
+\subsection{Experimental setup}
+
+So, in our experiment, firs of all a laser is aligned through a collimator to a half-wave
+plate and a beam splitter. This first stage is needed to attenuate the power
+to less than $0.5\,\mathrm{mW}$, for safety reasons and to protect the
+detector. % CHECK: confirm the reason for this limit
+
+After that, we have a second pair made of a half-wave plate
+($\lambda/2$) and a beam splitter. This is really important because it is
+used to create two light beams, the probe and the pump, which are designed to
+carry $30\%$ and $70\%$ of the power, respectively. By exploiting the
+polarization splitting of the beam splitter, we create these two beams: the
+reflected one is the weak beam, called the probe, and the transmitted one is
+the pump.
+
+We designed our structure from the beginning to be suitable also for the
+sub-Doppler measurement, since for the Doppler measurement it is enough to
+block the pump beam with a wall. The setup therefore has to handle both
+beams. The probe is aligned by means of two mirrors so that it passes through
+the cesium cell and then hits the photodiode detector. The pump is instead
+directed by one mirror placed near the detector, so that it passes through
+the cesium cell along the same line as the probe, but in the opposite
+direction.
+
+% Insert here the picture of the setup
+\begin{figure}[h]
+    \centering
+    % \includegraphics[width=0.8\textwidth]{setup}
+    \caption{Experimental setup.}
+    \label{fig:setup}
+\end{figure}
+
+To establish the $30\%$--$70\%$ splitting, we used a power meter to measure
+the power of both the probe and the pump at the entrance of the cell, and we
+adjusted the $\lambda/2$ plate placed before the second beam splitter. We
+obtained $135.5\,\mu\mathrm{W}$ for the probe and $660\,\mu\mathrm{W}$ for
+the pump, which corresponds to a $15\%$--$85\%$ splitting. This was the best
+configuration we found, and this difference may affect our results.
+% CHECK: 135.5 and 660 uW give 17%--83%, not 15%--85%
+
+At the beginning, this configuration is favourable because the probe power is
+below $200\,\mu\mathrm{W}$, which avoids saturation effects. However, it is a
+problem for the detector, since the incident beam is really weak. For this
+reason, we set a gain of $20\,\mathrm{dB}$ on the detector, whose output is a
+voltage. The detector is connected to the oscilloscope through two
+connections, so that we can observe both the DC and the AC signals. This
+completes the setup.
+
+\subsection{Laser Characterization}
+
+The power and frequency of the laser can be modulated by changing its
+injection current and the temperature of its cavity. To do this, we use a
+Thorlabs temperature controller and a current generator.
+
+The temperature controller takes as input the value of a resistance in
+$\mathrm{k}\Omega$. The datasheet provides the relation between temperature
+and resistance, together with its parameters:
+\begin{equation}
+    % Insert here the R(T) formula from the datasheet
+    \label{eq:thermistor}
+\end{equation}
+% Insert here the values of the parameters
+
+In this way, we can strongly modulate the laser frequency through the
+temperature, since its effect on the frequency is large. The second
+possibility is to act on the current through the current generator, which is
+needed for the local sweep of the frequency. Using the formula above, we found
+that the resistance needed to set the laser at
+$25\,^{\circ}\mathrm{C}$ is $5.272\,\mathrm{k}\Omega$.
+% CHECK: verify this value against the datasheet
+
+Our next goal was to obtain the power--current curve of the laser and its
+threshold current. First, we measured the output power with a power meter
+from $100\,\mathrm{mA}$ to $200\,\mathrm{mA}$ in steps of
+$10\,\mathrm{mA}$, in order to determine the slope. Then, to find the
+threshold current, we measured from $25\,\mathrm{mA}$ to $75\,\mathrm{mA}$
+in steps of $5\,\mathrm{mA}$. At $25\,\mathrm{mA}$ the power is zero or very
+low, and at a certain point it starts to increase. By fitting our data, we
+found a threshold current of $55\,\mathrm{mA}$. This completes the
+characterization of our laser.
+
+\subsection{Data Acquisition}
+
+First, we need to set the laser frequency at the frequency of the cesium
+transition, initially in the Doppler configuration only. We therefore have to
+tune the laser frequency, using the cesium transition itself to understand
+when we are at the right value: at that point, the detector receives less
+light because of the absorption by cesium.
+
+To do this, we introduce a function generator, which applies a small
+triangular modulation to the laser injection current. It also provides the
+trigger to the oscilloscope, giving a more stable display of the detector
+signal. The result is a periodic frequency scan around our operating point.
+Starting from a current of $136.39\,\mathrm{mA}$, we apply a triangular wave
+with a peak-to-peak amplitude $V_{PP} = 12\,\mathrm{V}$ and a frequency of
+[\dots]$\,\mathrm{Hz}$. % CHECK: frequency value missing, and confirm 12 V
+
+The amplitude $V_{PP}$ is the amplitude of the modulation, that is, how far
+we move the current from the operating point, and it has to be much smaller
+than the difference between the maximum current and the threshold current.
+% CHECK: V_PP is a voltage, so it must be converted into a current
+
+After this setting, we see the triangular shape on the oscilloscope, because
+the variation of the current changes the laser power as well as its
+frequency. We then act on the coarser control of the frequency, which is the
+temperature: we change the input resistance, and hence the temperature, with
+the goal of bringing the laser to the frequency of the cesium transition. We
+found the peaks at a resistance of $8.145\,\mathrm{k}\Omega$, and we kept the
+setup in that position.
+
+After observing the four peaks, we fitted all of them within a single ramp by
+adjusting the oscilloscope, and we saved both the AC and DC signals. The AC
+signal is useful because, with the offset removed, it allows a better vertical
+resolution of the oscilloscope.
+
+At this point, under these current and temperature conditions, we measured
+the pump and probe powers at the entrance of the cell. We obtained
+$1.445\,\mathrm{mW}$ for the pump and $283\,\mu\mathrm{W}$ for the probe,
+which is still a $85\%$--$15\%$ ratio. We have to note that the probe power is
+higher than the $200\,\mu\mathrm{W}$ limit, so saturation effects will affect
+our results.
+% CHECK: these values give 84%--16%
+% CHECK: the total power exceeds the 0.5 mW stated in the setup
+
+For the data analysis, we also need the length of the cesium cell crossed by
+the laser, which is $7.50 \pm 0.08\,\mathrm{cm}$, and the temperature of the
+cesium, measured with a thermometer, which is initially
+$23\,^{\circ}\mathrm{C}$.
+
+Having completed the Doppler measurement, we now look for the Lorentzian
+peaks inside the Gaussian ``hole''. To do this, we remove the wall blocking
+the pump beam and use the degrees of freedom of the mirrors to obtain the best
+possible alignment between pump and probe, until the sub-Doppler effect is
+visible on the oscilloscope. At this point, we have both the AC and DC signals
+for both the Doppler and the sub-Doppler measurements.
+
+Finally, we use a resistor to warm up the cesium cell and, in steps of about
+$5\,^{\circ}\mathrm{C}$, we save all the results. We recorded data at 23, 29,
+34, 39 and $44\,^{\circ}\mathrm{C}$.
