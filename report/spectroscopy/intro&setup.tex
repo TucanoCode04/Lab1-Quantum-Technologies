@@ -1,16 +1,19 @@
 \chapter{Introduction}
-
 The goal of this experiment is to determine the density and the temperature of a
-caesium gas contained in a glass cell by means of laser spectroscopy. The basic
-idea is to shine a laser through the gas and to observe how much light is absorbed
-as its frequency is varied. Two techniques are used: Doppler-broadened absorption
-spectroscopy and sub-Doppler saturated absorption spectroscopy. All the
-measurements are repeated at different temperatures of the caesium gas, in order to
-observe how its behaviour changes as the velocity of the atoms increases.
+cesium gas contained in a glass cell by means of laser spectroscopy. The basic
+idea is to send a laser beam through the gas and to collect it on a detector:
+when the laser frequency is close to an atomic transition, the atoms absorb part
+of the light and the intensity measured by the detector drops. By varying the
+frequency of the laser and recording the transmitted intensity, we obtain the
+absorption spectrum of the gas, from which both quantities can be extracted. Two
+techniques are used: Doppler-broadened absorption spectroscopy and sub-Doppler
+saturated absorption spectroscopy. All the measurements are repeated at
+different temperatures of the cesium gas, in order to observe how the spectra
+change as the velocity of the atoms increases.
 
 \section{Theoretical description}
 
-Our first assumption is to treat the caesium atom as a two-level system, with a
+Our first assumption is to treat the cesium atom as a two-level system, with a
 ground state $g$ and an excited state $e$, separated by a transition of angular
 frequency $\omega_{ge} = (E_e - E_g)/\hbar$. When the atom is hit by a laser of
 frequency $\omega_L$ close to $\omega_{ge}$, it can absorb a photon and move to the
@@ -39,9 +42,8 @@ split by the hyperfine interaction into $F=3$ and $F=4$, giving four transitions
 
 \begin{figure}[H]
   \centering
-  \includegraphics[scale=0.2]{./spectroscopy/Cesio.png}
-  \caption{Hyperfine structure of the $^{133}$Cs D$_1$ line and the four allowed
-  transitions (level data from D.~A.~Steck, \emph{Cesium D Line Data}).}
+  \includegraphics[scale=0.6]{./spectroscopy/Cesio_better.png}
+  \caption{ Energy levels of the hyperfine structure of $^{133}$Cs for the D1 line.}
   \label{fig:levels}
 \end{figure}
 
@@ -66,8 +68,10 @@ broadened into a Gaussian profile,
   \exp\!\left[-\frac{(\omega_L-\omega_{ge})^2}{2\sigma_D^2}\right].
 \end{equation}
 This width is much larger than the natural linewidth
-$\Gamma \simeq 2\pi \times 4.56$~MHz, and therefore limits the precision with which
-the resonance can be located.
+$\Gamma \simeq 2\pi \times 4.56$~MHz, which is the inverse of the lifetime
+$\tau$ of the excited state, $\Gamma = 1/\tau$, and represents the intrinsic
+broadening of the transition frequency. The Doppler width therefore limits the
+precision with which the resonance can be located.
 
 Saturated absorption spectroscopy overcomes this limit by adding a more intense
 \emph{pump} beam, counter-propagating with respect to the weak \emph{probe} beam and
@@ -79,12 +83,9 @@ This only happens close to resonance, because the two beams experience opposite
 Doppler shifts. Far from resonance they interact with atoms moving with different
 velocities, so the probe is not affected by the pump. At resonance, instead, both
 beams interact with the atoms having zero velocity along the beam axis, and the probe
-finds a population already partially saturated by the pump. The result is a narrow dip
-in the Doppler absorption profile (``hole burning''), which is fitted with a
-Lorentzian function to determine its centre, i.e.\ the resonance frequency, and its
-width.
+finds a population already partially saturated by the pump. The result is a narrow dip in the Doppler absorption profile ("hole burning"), which is fitted with a Lorentzian function to extract both its linewidth and its centre, corresponding to the resonance frequency.
 
-Finally, a Gaussian fit of each Doppler-broadened peak provides its standard deviation
+Finally, exploiting the higher precision in locating the resonance frequency achieved through sub-Doppler spectroscopy, a more reliable Gaussian fit of each Doppler-broadened peak is performed to extract its standard deviation
 $\sigma_D$ and its area $A = \int \kappa_{ge}(\omega_L)\, d\omega_L$. The gas
 temperature is proportional to the square of the width,
 \begin{equation}
@@ -96,12 +97,12 @@ while the atomic density is proportional to the area,
 \end{equation}
 where $M$ is the atomic mass, $I = 7/2$ is the nuclear spin and $S_{ge}$ is the line
 strength of the transition. The measured density is then compared with the value
-expected from the caesium vapour pressure and the ideal gas law.
+expected from the cesium vapour pressure and the ideal gas law.
 
 \section{Experimental setup and procedure}
 
 To extract these quantities, the Doppler-broadened and sub-Doppler absorption
-spectra of the caesium cell have to be recorded. This section first describes
+spectra of the cesium cell have to be recorded. This section first describes
 the optical setup, then the characterisation of the laser and, finally, the
 data acquisition procedure.
 
@@ -119,9 +120,7 @@ power, respectively. By exploiting the polarization splitting of the beam
 splitter, the reflected beam is the weak one, called the probe, and the
 transmitted one is the pump.
 
-To establish the $30\%$--$70\%$ splitting, we used a power meter to measure
-the power of both the probe and the pump at the entrance of the cell, and we
-adjusted the $\lambda/2$ plate placed before the second beam splitter. We
+To calibrate this ratio, we measured the power of both beams at the entrance of the cell with a powermeter while adjusting the $\lambda/2$ plate placed before the second beam splitter. We
 obtained
 \begin{equation}
     P_{\mathrm{probe}} = 135.5\,\mu\mathrm{W} , \qquad
@@ -137,9 +136,9 @@ We designed our setup from the beginning to be suitable also for the
 sub-Doppler measurement, since for the Doppler measurement it is enough to
 block the pump beam with a wall. The setup therefore has to handle both
 beams. The probe is aligned by means of two mirrors so that it passes through
-the caesium cell and then hits the photodiode detector. The pump is instead
+the cesium cell and then hits the photodiode detector. The pump is instead
 directed by one mirror placed near the detector, so that it passes through
-the caesium cell along the same line as the probe, but in the opposite
+the cesium cell along the same line as the probe, but in the opposite
 direction.
 
 % Insert here the picture of the setup
@@ -193,10 +192,30 @@ thermistor are reported in Table~\ref{tab:coefficients}.
     \label{tab:coefficients}
 \end{table}
 
-In this way, we can tune the laser frequency over a wide range through the
-temperature, since its effect on the frequency is large. The second
-possibility is to act on the current, which is needed for the local sweep of
-the frequency. According to Eq.~\eqref{eq:thermistor}, a temperature of
+In this way, we can vary both the temperature $T$ and the current $I$ of the
+laser, and both have an effect on its emission frequency. The frequency of a
+longitudinal mode of order $m$ of the laser cavity is determined by the
+standing-wave condition
+\begin{equation}
+    f_m = \frac{m\, c}{2\, n_r L_c} ,
+    \label{eq:modes}
+\end{equation}
+where $c$ is the speed of light, $n_r$ is the refractive index and $L_c$ is the length of the cavity. Any
+variation of the cavity length therefore produces a proportional shift of the
+emission frequency,
+\begin{equation}
+    \frac{\Delta f}{f} \simeq -\frac{\Delta L_c}{L_c} .
+    \label{eq:shift}
+\end{equation}
+
+An increase of the temperature enlarges the cavity because of thermal
+expansion, and this decreases the frequency of the resonant modes. The
+temperature acts on the whole cavity and has a strong effect, so it is the
+coarse control that we use to tune the laser frequency over a wide range. The
+current has a similar but much smaller effect: a higher injection current
+increases the power dissipated in the diode by the Joule effect, which heats
+the semiconductor and enlarges the cavity in the same way. This is the control
+that we use for the local sweep of the frequency. According to Eq.~\eqref{eq:thermistor}, a temperature of
 $25\,^{\circ}\mathrm{C}$ corresponds to $10\,\mathrm{k}\Omega$, resistence that we set before collecting the following data.
 
 Our next goal was to obtain the output power of the laser as a function of the
@@ -212,13 +231,13 @@ $5\,\mathrm{mA}$ to resolve the onset of laser emission.
   \centering
   \includegraphics[width=0.48\textwidth]{./spectroscopy/Polt_P_I.png}
   \caption{Laser output power as a function of the injection current, with the
-  fit and the threshold current (dashed line). Error bars: $1\,\mathrm{mA}$ on
-  the current and $5\%$ on the power.}
+  fit and the threshold current (dashed line). Error bars: $0.1\,\mathrm{mA}$
+  on the current and $3\%$ on the power.}
   \label{fig:PI}
 \end{figure}
 
 All the data are reported in a single plot, shown in Fig.~\ref{fig:PI}, and are
-fitted with the piecewise linear function
+fitted with the linear function
 \begin{equation}
     P = P_0 + a \max \left( 0 ,\, I - I_{\mathrm{th}} \right) ,
     \label{eq:PI}
@@ -227,16 +246,15 @@ where $P_0$ is the power below threshold and $a$ is the slope above it. The
 threshold current obtained from the fit is
 $I_{\mathrm{th}} = (52.9 \pm 0.7)\,\mathrm{mA}$.
 
-This completes the characterisation of the laser, and we are now ready to start
-the spectroscopy procedure.
+This completes the characterisation of the laser, and we are now ready for the description of the spectroscopy procedure.
 
 \subsection{Data acquisition}
 
-First, we need to set the laser frequency at the frequency of the caesium
+First, we need to set the laser frequency at the frequency of the cesium
 transition, initially in the Doppler configuration only. We therefore have to
-tune the laser, using the caesium transition itself to understand when we are
+tune the laser, using the cesium transition itself to understand when we are
 at the right value: at that point, the detector receives less light because of
-the absorption by caesium.
+the absorption by cesium.
 
 To do this, we introduce a function generator, which applies a small
 triangular modulation to the laser injection current. It also provides the
@@ -258,10 +276,14 @@ With this setting, we see the triangular shape on the oscilloscope, because
 the variation of the current changes the laser power as well as its
 frequency. We then act on the coarser control of the frequency, which is the
 temperature: we change the input resistance, and hence the temperature, with
-the goal of bringing the laser to the frequency of the caesium transition. We
-found the peaks at a resistance of $8.145\,\mathrm{k}\Omega$, which
-corresponds to a laser temperature of approximately
-$29.7\,^{\circ}\mathrm{C}$, and we kept the setup in that position.
+the goal of bringing the laser to the frequency of the cesium transition. We
+found the peaks at
+\begin{equation}
+    R_{\mathrm{set}} = 8.145\,\mathrm{k}\Omega , \qquad
+    T_{\mathrm{laser}} \approx 29.7\,^{\circ}\mathrm{C} ,
+    \label{eq:temp_res}
+\end{equation}
+and we kept the setup in that position.
 
 Once the four peaks were visible, we framed all of them within a single ramp
 by adjusting the oscilloscope, and we saved both the AC and DC signals. The AC
@@ -281,8 +303,8 @@ which corresponds to a $16\%$--$84\%$ splitting. We have to note that the
 probe power is higher than the $200\,\mu\mathrm{W}$ limit, so saturation
 effects will affect our results.
 
-For the data analysis, we also need the length of the caesium cell crossed by
-the laser, $L$, and the initial temperature of the caesium,
+For the data analysis, we also need the length of the cesium cell crossed by
+the laser, $L$, and the initial temperature of the cesium,
 $T_{\mathrm{Cs}}$, measured with a thermometer:
 \begin{equation}
     L = (7.50 \pm 0.08)\,\mathrm{cm} , \qquad
@@ -297,6 +319,6 @@ possible alignment between pump and probe, until the sub-Doppler effect is
 visible on the oscilloscope. At this point, we have both the AC and DC signals
 for both the Doppler and the sub-Doppler measurements.
 
-Finally, we use a resistor to warm up the caesium cell and, in steps of about
+Finally, we use a resistor to warm up the cesium cell and, in steps of about
 $5\,^{\circ}\mathrm{C}$, we save all the results. We recorded data at 23, 29,
 34, 39 and $44\,^{\circ}\mathrm{C}$.
