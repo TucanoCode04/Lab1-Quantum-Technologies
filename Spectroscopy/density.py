@@ -3,11 +3,11 @@ import matplotlib.pyplot as plt
 from scipy import constants
 
 # -----------------------------------------------------------------------------
-# 1. Dati sperimentali estratti dall'analisi doppio Voigt (23 - 44 °C)
+# 1. Dati sperimentali estratti dall'analisi doppio Gaussiano (23 - 44 °C)
 # -----------------------------------------------------------------------------
 T_exp_C = np.array([23.0, 29.0, 34.0, 39.0, 44.0])
-n_exp = np.array([5.360e9, 1.122e10, 1.592e10, 2.163e10, 3.164e10])       # cm^-3
-n_exp_err = np.array([7.146e8, 1.580e9, 2.279e9, 2.845e9, 4.245e9])       # std (cm^-3)
+n_exp = np.array([5.174e9, 1.073e10, 1.514e10, 2.062e10, 2.955e10])       # cm^-3
+n_exp_err = np.array([7.553e8, 1.640e9, 2.364e9, 2.939e9, 4.297e9])       # std (cm^-3)
 
 
 # -----------------------------------------------------------------------------
