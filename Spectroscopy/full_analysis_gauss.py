@@ -356,9 +356,21 @@ for cfg in datasets:
             densities.append(n_i)
             densities_err.append(u_n_i)
 
+            # Incertezza totale su sigma_D (fit + calibrazione locale)
+            u_sig_tot = sig_val * np.sqrt((esig_val / sig_val)**2 + (u_scale_pair / scale_pair)**2)
+            u_fwhm_D_MHz = 2 * np.sqrt(2 * np.log(2)) * u_sig_tot * 1e3
+
+            # Coefficiente di assorbimento di picco kappa_peak (m^-1) e profondita' ottica di picco
+            # Nota: nel rapporto area_val / sig_val il fattore di scala m_p si elide
+            kappa_peak = area_val / (sig_val * np.sqrt(2 * np.pi) * L_cell)
+            u_kappa_peak = kappa_peak * np.sqrt((earea_val / area_val)**2 + (esig_val / sig_val)**2 + (un_l / L_cell)**2)
+            od_peak = kappa_peak * L_cell
+
             line_str = (
                 f"  {tr_name:12s} | mu = {mu_val:+.4f} ± {emu_val:.4f} GHz | "
-                f"sigma_D = {sig_val*1e3:.2f} ± {esig_val*1e3:.2f} MHz (FWHM={fwhm_D_MHz:.1f} MHz) | "
+                f"sigma_D = {sig_val*1e3:.2f} ± {u_sig_tot*1e3:.2f} MHz "
+                f"(FWHM={fwhm_D_MHz:.2f} ± {u_fwhm_D_MHz:.2f} MHz) | "
+                f"k_peak = {kappa_peak:.2f} ± {u_kappa_peak:.2f} m^-1 (OD={od_peak:.2f}) | "
                 f"T = {T_C:.2f} ± {u_T:.2f} °C | "
                 f"Area = {area_val:.4f} ± {earea_val:.4f} GHz | "
                 f"n = ({n_i/1e6:.3e} ± {u_n_i/1e6:.3e}) cm^-3"
