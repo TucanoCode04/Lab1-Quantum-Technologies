@@ -1,4 +1,4 @@
-\chapter{Introduction}
+\chapter{Cesium Vapor Spectroscopy}
 The goal of this experiment is to determine the density and the temperature of a
 cesium gas contained in a glass cell by means of laser spectroscopy. The basic
 idea is to send a laser beam through the gas and to collect it on a detector:
@@ -9,16 +9,18 @@ absorption spectrum of the gas, from which both quantities can be extracted. Two
 techniques are used: Doppler-broadened absorption spectroscopy and sub-Doppler
 saturated absorption spectroscopy. All the measurements are repeated at
 different temperatures of the cesium gas, in order to observe how the spectra
-change as the velocity of the atoms increases.
+change with temperature: while the thermal velocity increases by only about
+$3.5\%$ between $23\,^{\circ}\mathrm{C}$ and $44\,^{\circ}\mathrm{C}$, the
+vapor density increases dramatically.
 
 \section{Theoretical description}
 
 Our first assumption is to treat the cesium atom as a two-level system, with a
 ground state $g$ and an excited state $e$, separated by a transition of angular
-frequency $\omega_{ge} = (E_e - E_g)/\hbar$. When the atom is hit by a laser of
-frequency $\omega_L$ close to $\omega_{ge}$, it can absorb a photon and move to the
-excited state. As a consequence, a detector placed after the gas measures a lower
-intensity.
+frequency $\omega_{ge} = (E_e - E_g)/\hbar$. When the atom interacts with a
+laser of frequency $\omega_L$ close to $\omega_{ge}$, it can absorb a photon and
+move to the excited state. As a consequence, a detector placed after the gas
+measures a lower intensity.
 
 The attenuation of the beam along its propagation axis $z$ is
 \begin{equation}
@@ -37,13 +39,15 @@ Therefore, from the ratio between the transmitted and the incident intensity we 
 
 In this experiment we use the D$_1$ line of $^{133}$Cs
 ($6^2S_{1/2} \rightarrow 6^2P_{1/2}$, $\lambda \simeq 894.59$~nm). Both levels are
-split by the hyperfine interaction into $F=3$ and $F=4$, giving four transitions
-(Fig.~\ref{fig:levels}), each of which can be treated as a two-level system.
+split by the hyperfine interaction into $F=3$ and $F=4$, giving four open
+transitions (Fig.~\ref{fig:levels}). In the weak-probe limit, each transition
+can be modeled as an effective two-level absorption line (whereas at higher
+intensities hyperfine optical pumping becomes relevant).
 
 \begin{figure}[H]
   \centering
   \includegraphics[scale=0.6]{./spectroscopy/Cesio_better.png}
-  \caption{ Energy levels of the hyperfine structure of $^{133}$Cs for the D1 line.}
+  \caption{Energy levels of the hyperfine structure of $^{133}$Cs for the D$_1$ line.}
   \label{fig:levels}
 \end{figure}
 
@@ -52,14 +56,13 @@ detector when the laser reaches the corresponding frequency, which allows us to
 identify the resonance frequencies.
 
 \section{Doppler and sub-Doppler spectroscopy}
-\label{sec:doppler_theory}
 
 We also have to consider that the atoms in the gas are in thermal motion. As a
 consequence, an atom with velocity $\vec{v}$ sees a Doppler-shifted laser frequency,
 \begin{equation}
   \omega_L' = \omega_L - \vec{k}\cdot\vec{v} .
 \end{equation}
-Indeed, atoms moving towards the laser source absorb at a laser frequency lower than
+Indeed, atoms moving toward the laser source absorb at a laser frequency lower than
 the resonance one, while atoms moving away from it absorb at a higher frequency.
 Therefore, only the velocity component along the beam contributes to the shift.
 Since this component follows a Maxwell--Boltzmann distribution, each transition is
@@ -84,47 +87,46 @@ This only happens close to resonance, because the two beams experience opposite
 Doppler shifts. Far from resonance they interact with atoms moving with different
 velocities, so the probe is not affected by the pump. At resonance, instead, both
 beams interact with the atoms having zero velocity along the beam axis, and the probe
-finds a population already partially saturated by the pump. The result is a narrow dip in the Doppler absorption profile ("hole burning"), which is fitted with a Lorentzian function to extract both its linewidth and its centre, corresponding to the resonance frequency.
+finds a population already partially saturated by the pump. The result is a narrow dip in the Doppler absorption profile (``hole burning''), which is fitted with a Lorentzian function mainly to extract its center, corresponding to the resonance frequency.
 
 Finally, exploiting the higher precision in locating the resonance frequency achieved through sub-Doppler spectroscopy, a more reliable Gaussian fit of each Doppler-broadened peak is performed to extract its standard deviation
 $\sigma_D$ and its area $A = \int \kappa_{ge}(\omega_L)\, d\omega_L$. The gas
 temperature is proportional to the square of the width,
 \begin{equation}
   T = \frac{M c^2}{k_B\, \omega_{ge}^2}\, \sigma_D^2 ,
-  \label{eq:temp_theory}
 \end{equation}
 while the atomic density is proportional to the area,
 \begin{equation}
-  n = \frac{2(2I+1)\,\epsilon_0 \hbar c}{\pi\, \omega_{ge}\, S_{ge}}\, A ,
-  \label{eq:density_theory}
+  n = \frac{2(2I+1)\,\varepsilon_0 \hbar c}{\pi\, \omega_{ge}\, S_{ge}}\, A ,
 \end{equation}
 where $M$ is the atomic mass, $I = 7/2$ is the nuclear spin and $S_{ge}$ is the line
 strength of the transition. The measured density is then compared with the value
-expected from the cesium vapour pressure and the ideal gas law.
+expected from the cesium vapor pressure and the ideal gas law.
 
 \section{Experimental setup and procedure}
 
 To extract these quantities, the Doppler-broadened and sub-Doppler absorption
-spectra of the cesium cell have to be recorded. This section first describes
-the optical setup, then the characterisation of the laser and, finally, the
+spectra of the cesium cell had to be recorded. This section first describes
+the optical setup, then the characterization of the laser and, finally, the
 data acquisition procedure.
 
 \subsection{Experimental setup}
 
-In our experiment, the laser beam is first sent through a collimator to a
-half-wave plate and a beam splitter. This first pair provides a coarse
-attenuation of the laser power, which can be adjusted by rotating the
+In our experiment, the laser beam was first sent through a collimator to a
+half-wave plate and a beam splitter. This first pair provided a coarse
+attenuation of the laser power, which could be adjusted by rotating the
 half-wave plate.
 
-After that, we have a second pair made of a half-wave plate
-($\lambda/2$) and a polarizing beam splitter. This is really important because it
-is used to create two light beams, designed to carry $30\%$ and $70\%$ of the
+After that, we placed a second pair made of a half-wave plate
+($\lambda/2$) and a polarizing beam splitter. This stage was crucial because it
+was used to create two light beams, designed to carry $30\%$ and $70\%$ of the
 power, respectively. By exploiting the polarization splitting of the beam
-splitter, the reflected beam is the weak one, called the probe, and the
-transmitted one is the pump.
+splitter, the reflected beam was the weak one, called the probe, and the
+transmitted one was the pump.
 
-To calibrate this ratio, we measured the power of both beams at the entrance of the cell with a powermeter while adjusting the $\lambda/2$ plate placed before the second beam splitter. We
-obtained
+To calibrate this ratio, we measured the power of both beams at the entrance of
+the cell with a power meter while adjusting the $\lambda/2$ plate placed before
+the second beam splitter. We obtained
 \begin{equation}
     P_{\mathrm{probe}} = 135.5\,\mu\mathrm{W} , \qquad
     P_{\mathrm{pump}} = 660\,\mu\mathrm{W} ,
@@ -132,36 +134,42 @@ obtained
 \end{equation}
 which corresponds to a $17\%$--$83\%$ splitting. This was the best
 configuration we found, and this deviation from the design values may affect our
-results. At this stage, the configuration is favourable because the probe power is
-below $200\,\mu\mathrm{W}$, which avoids saturation effects.
+results. Strictly speaking, optical saturation depends on the beam intensity
+(power divided by cross-sectional area) relative to the saturation intensity
+($I_{\mathrm{sat}} \approx 2.5\,\mathrm{mW/cm^2}$ for the $^{133}$Cs D$_1$
+line), rather than on power alone: for a collimated beam with a diameter of
+$1$--$2\,\mathrm{mm}$, even $135.5\,\mu\mathrm{W}$ can already exceed
+$I_{\mathrm{sat}}$. Nevertheless, in the experimental procedure $200\,\mu\mathrm{W}$
+served as a practical reference value to limit saturation, and at this stage
+the probe power remained below it.
 
 We designed our setup from the beginning to be suitable also for the
-sub-Doppler measurement, since for the Doppler measurement it is enough to
-block the pump beam with a wall. The setup therefore has to handle both
-beams. The probe is aligned by means of two mirrors so that it passes through
-the cesium cell and then hits the photodiode detector. The pump is instead
-directed by one mirror placed near the detector, so that it passes through
-the cesium cell along the same line as the probe, but in the opposite
+sub-Doppler measurement, since for the Doppler measurement it was sufficient to
+block the pump beam with a beam block. The setup therefore had to accommodate
+both beams. The probe was aligned by means of two mirrors so that it passed
+through the cesium cell and then impinged on the photodiode detector. The pump
+was instead directed by one mirror placed near the detector, so that it passed
+through the cesium cell along the same line as the probe, but in the opposite
 direction.
 
-% Insert here the picture of the setup
+% TODO: insert the picture of the setup and uncomment \includegraphics
 \begin{figure}[H]
     \centering
-    % \includegraphics[width=0.8\textwidth]{setup}
+    \includegraphics[width=0.6\textwidth]{./spectroscopy/Setup.jpg}
     \caption{Experimental setup.}
     \label{fig:setup}
 \end{figure}
 
-Although the low probe power avoids saturation, it is a problem for the
-detector, since the incident beam is really weak. For this reason, we set a
+Although the low probe power helped limit saturation, it posed a challenge for
+the detector, since the incident beam was very weak. For this reason, we set a
 gain of $20\,\mathrm{dB}$ on the detector, whose output is a voltage. The
-detector is connected to the oscilloscope through two connections, so that we
-can observe both the DC and the AC signals. This completes the setup.
+detector was connected to the oscilloscope through two channels, so that we
+could observe both the DC and the AC signals. This completed the setup.
 
-\subsection{Laser characterisation}
+\subsection{Laser characterization}
 
 The power and frequency of the laser can be modulated by changing its
-injection current and the temperature of its cavity. To do this, we use a
+injection current and the temperature of its cavity. To do this, we used a
 Thorlabs TED200 temperature controller and a Thorlabs LDC210C current
 controller.
 
@@ -183,55 +191,60 @@ thermistor are reported in Table~\ref{tab:coefficients}.
 \begin{table}[H]
     \centering
     \begin{tabular}{cc}
-        \hline
-        Coefficient & Value \\
-        \hline
+        \toprule
+        Coefficient & Value ($\mathrm{K}^{-1}$) \\
+        \midrule
         $A$ & $1.129241 \times 10^{-3}$ \\
         $B$ & $2.341077 \times 10^{-4}$ \\
         $C$ & $0.87755 \times 10^{-7}$ \\
-        \hline
+        \bottomrule
     \end{tabular}
     \caption{Coefficients of the thermistor.}
     \label{tab:coefficients}
 \end{table}
 
-In this way, we can vary both the temperature $T$ and the current $I$ of the
-laser, and both have an effect on its emission frequency. The frequency of a
+In this way, both the temperature $T$ and the current $I$ of the laser can be
+varied, and both have an effect on its emission frequency. The frequency of a
 longitudinal mode of order $m$ of the laser cavity is determined by the
 standing-wave condition
 \begin{equation}
     f_m = \frac{m\, c}{2\, n_r L_c} ,
     \label{eq:modes}
 \end{equation}
-where $c$ is the speed of light, $n_r$ is the refractive index and $L_c$ is the length of the cavity. Any
-variation of the cavity length therefore produces a proportional shift of the
-emission frequency,
+where $c$ is the speed of light, $n_r$ is the refractive index and $L_c$ is the
+length of the cavity. Any variation of the refractive index or the cavity length
+therefore produces a proportional shift of the emission frequency,
 \begin{equation}
-    \frac{\Delta f}{f} \simeq -\frac{\Delta L_c}{L_c} .
+    \frac{\Delta f}{f} \simeq -\frac{\Delta n_r}{n_r} - \frac{\Delta L_c}{L_c} .
     \label{eq:shift}
 \end{equation}
 
-An increase of the temperature enlarges the cavity because of thermal
-expansion, and this decreases the frequency of the resonant modes. The
-temperature acts on the whole cavity and has a strong effect, so it is the
-coarse control that we use to tune the laser frequency over a wide range. The
-current has a similar but much smaller effect: a higher injection current
-increases the power dissipated in the diode by the Joule effect, which heats
-the semiconductor and enlarges the cavity in the same way. This is the control
-that we use for the local sweep of the frequency. According to Eq.~\eqref{eq:thermistor}, a temperature of
-$25\,^{\circ}\mathrm{C}$ corresponds to $10\,\mathrm{k}\Omega$, resistence that we set before collecting the following data.
+In diode lasers, both $n_r$ and $L_c$ vary with temperature and current, and the
+change in the refractive index typically provides the dominant contribution
+alongside thermal expansion of the cavity. An increase in temperature generally
+increases both $n_r$ and $L_c$, lowering the frequency of the resonant modes.
+Because the temperature acts on the entire cavity and has a strong effect, it
+serves as the coarse control used to tune the laser frequency over a wide range.
+The injection current produces a similar but much smaller effect: a higher
+injection current increases the power dissipated in the diode by the Joule
+effect, which heats the semiconductor and modifies both $n_r$ and $L_c$ in the
+same way. This serves as the control used for the local sweep of the frequency.
+According to Eq.~\eqref{eq:thermistor}, a temperature of
+$25\,^{\circ}\mathrm{C}$ corresponds to a resistance of $10\,\mathrm{k}\Omega$,
+which we set before collecting the following data.
 
 Our next goal was to obtain the output power of the laser as a function of the
 driving current, and from it the threshold current. Keeping the temperature
 constant, we measured the output power with a power meter, without exceeding
 the current limit of the laser. We used two different sampling steps: from
 $100\,\mathrm{mA}$ to $200\,\mathrm{mA}$, in the linear region, a step of
-$10\,\mathrm{mA}$ is enough to determine the slope, while from
+$10\,\mathrm{mA}$ was enough to determine the slope, while from
 $25\,\mathrm{mA}$ to $75\,\mathrm{mA}$ we used a finer step of
 $5\,\mathrm{mA}$ to resolve the onset of laser emission.
 
 \begin{figure}[H]
   \centering
+  % TODO: verify filename (Polt_P_I.png vs. Plot_P_I.png)
   \includegraphics[width=0.48\textwidth]{./spectroscopy/Polt_P_I.png}
   \caption{Laser output power as a function of the injection current, with the
   fit and the threshold current (dashed line). Error bars: $0.1\,\mathrm{mA}$
@@ -239,31 +252,31 @@ $5\,\mathrm{mA}$ to resolve the onset of laser emission.
   \label{fig:PI}
 \end{figure}
 
-All the data are reported in a single plot, shown in Fig.~\ref{fig:PI}, and are
-fitted with the linear function
+All the data are reported in a single plot, shown in Fig.~\ref{fig:PI}, and were
+fitted with the piecewise-linear function
 \begin{equation}
     P = P_0 + a \max \left( 0 ,\, I - I_{\mathrm{th}} \right) ,
     \label{eq:PI}
 \end{equation}
 where $P_0$ is the power below threshold and $a$ is the slope above it. The
-threshold current obtained from the fit is
+threshold current obtained from the fit was
 $I_{\mathrm{th}} = (52.9 \pm 0.7)\,\mathrm{mA}$.
 
-This completes the characterisation of the laser, and we are now ready for the description of the spectroscopy procedure.
+This completes the characterization of the laser, and we now move to the
+description of the spectroscopy procedure.
 
 \subsection{Data acquisition}
 
-First, we need to set the laser frequency at the frequency of the cesium
-transition, initially in the Doppler configuration only. We therefore have to
-tune the laser, using the cesium transition itself to understand when we are
-at the right value: at that point, the detector receives less light because of
-the absorption by cesium.
+First, we needed to tune the laser frequency to the cesium transition,
+initially in the Doppler configuration only. We therefore used the cesium
+transition itself to recognize when we reached the right value: at resonance,
+the detector receives less light because of the absorption by cesium.
 
-To do this, we introduce a function generator, which applies a small
-triangular modulation to the laser injection current. It also provides the
+To do this, we introduced a function generator, which applied a small
+triangular modulation to the laser injection current. It also provided the
 trigger to the oscilloscope, giving a more stable display of the detector
-signal. The result is a periodic frequency scan around our operating point.
-Starting from a current of $136.39\,\mathrm{mA}$, we apply a triangular wave
+signal. The result was a periodic frequency scan around our operating point.
+Starting from a current of $136.39\,\mathrm{mA}$, we applied a triangular wave
 with a peak-to-peak amplitude $V_{PP} = 12\,\mathrm{V}$ and a frequency of
 $11\,\mathrm{Hz}$.
 
@@ -275,10 +288,10 @@ current above threshold and below the maximum limit. The frequency of the ramp
 sets instead how often the scan is repeated: it has to be high enough to give
 a stable trace on the oscilloscope, but not so high as to distort the signal.
 
-With this setting, we see the triangular shape on the oscilloscope, because
+With this setting, we observed the triangular shape on the oscilloscope, because
 the variation of the current changes the laser power as well as its
-frequency. We then act on the coarser control of the frequency, which is the
-temperature: we change the input resistance, and hence the temperature, with
+frequency. We then acted on the coarser control of the frequency, namely the
+temperature: we varied the input resistance, and hence the temperature, with
 the goal of bringing the laser to the frequency of the cesium transition. We
 found the peaks at
 \begin{equation}
@@ -289,9 +302,11 @@ found the peaks at
 and we kept the setup in that position.
 
 Once the four peaks were visible, we framed all of them within a single ramp
-by adjusting the oscilloscope, and we saved both the AC and DC signals. The AC
-signal is useful because, with the offset removed, it allows a better vertical
-resolution of the oscilloscope.
+by adjusting the oscilloscope, and we saved both the AC and DC signals. In
+principle, the AC signal is useful because, with the offset removed, it allows
+a better vertical resolution of the oscilloscope; the actual comparison of the
+two channels and the choice made for the analysis are discussed in Section~3.4.1
+(``Raw acquired spectra and DC channel selection'').
 
 At this point, under these current and temperature conditions, we measured
 the pump and probe powers at the entrance of the cell again, since they had
@@ -302,11 +317,11 @@ obtained
     P_{\mathrm{pump}} = 1.445\,\mathrm{mW} ,
     \label{eq:powers_working}
 \end{equation}
-which corresponds to a $16\%$--$84\%$ splitting. We have to note that the
-probe power is higher than the $200\,\mu\mathrm{W}$ limit, so saturation
-effects will affect our results.
+which corresponds to a $16\%$--$84\%$ splitting. Note that the probe power
+exceeded the $200\,\mu\mathrm{W}$ practical reference value, making saturation
+effects even more significant and likely to affect our results.
 
-For the data analysis, we also need the length of the cesium cell crossed by
+For the data analysis, we also needed the length of the cesium cell crossed by
 the laser, $L$, and the initial temperature of the cesium,
 $T_{\mathrm{Cs}}$, measured with a thermometer:
 \begin{equation}
@@ -315,16 +330,17 @@ $T_{\mathrm{Cs}}$, measured with a thermometer:
     \label{eq:cell_parameters}
 \end{equation}
 
-Having completed the Doppler measurement, we now look for the Lorentzian
-peaks inside the Gaussian ``hole''. To do this, we remove the wall blocking
-the pump beam and use the degrees of freedom of the mirrors to obtain the best
-possible alignment between pump and probe, until the sub-Doppler effect is
-visible on the oscilloscope. At this point, we have both the AC and DC signals
-for both the Doppler and the sub-Doppler measurements.
+Having completed the Doppler measurement, we next looked for the narrow
+Lorentzian peaks inside the Doppler-broadened absorption dips. To do this, we
+removed the beam block obstructing the pump beam and used the degrees of freedom
+of the mirrors to obtain the best possible alignment between pump and probe,
+until the sub-Doppler effect became visible on the oscilloscope. At this point,
+we had both the AC and DC signals for both the Doppler and the sub-Doppler
+measurements.
 
-Finally, we use a resistor to warm up the cesium cell and, in steps of about
-$5\,^{\circ}\mathrm{C}$, we save all the results. We recorded data at 23, 29,
-34, 39 and $44\,^{\circ}\mathrm{C}$.
+Finally, we used a resistive heater to warm up the cesium cell and, in steps of
+about $5\,^{\circ}\mathrm{C}$, we saved all the results. We recorded data at
+23, 29, 34, 39, and $44\,^{\circ}\mathrm{C}$.
 
 \section{Spectra and frequency calibration}
 \label{sec:spectra_calibration}
