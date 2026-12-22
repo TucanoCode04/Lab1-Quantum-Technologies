@@ -75,26 +75,26 @@ These angles refer to the nominal polarization rotation indicated on the mounts,
 
 \subsection{Detection and Control Electronics}
 
-The Torlabs EDU-QCRY1 kit uses a classical laser source and optical sensors, togather with electronic circuitry, that simulates Single-Photon events.
+The Thorlabs EDU-QCRY1 kit uses a classical laser source and optical sensors, together with electronic circuitry that simulates single-photon events.
 
-At each receiving station, the PBS redirect the transmitted and reflected light towards two optical sensors, associated to bit 0 and bit 1, respectivly.
+At each receiving station, the PBS redirects the transmitted and reflected light towards two optical sensors, associated with bit 0 and bit 1, respectively.
 
-When the preparation and the measurement bases coincide, the light is ideally directed to a single output port, producing the corrisponding deterministic bit value.
+When the preparation and the measurement bases coincide, the light is ideally directed to a single output port, producing the corresponding deterministic bit value.
 
-When the bases differ, the indicent light is devided equally between the two PBS outputs. In measurement mode the electronics randomly activates one of the two detectors, reproducing the $50\%$ probability of obtaining either measurement outcome in the ideal Single-Photon case.
+When the bases differ, the incident light is divided equally between the two PBS outputs. In measurement mode the electronics randomly activates one of the two detectors, reproducing the $50\%$ probability of obtaining either measurement outcome in the ideal single-photon case.
 
 Therefore, the kit reproduces the measurement statistics of the BB84 protocol without performing genuine single-photon detection.
 
-For further details on the operating modes and electronic simulation of single-photon detection, reference the Thorlabs EDU-QCRY1 user manual~\cite{thorlabs_EDU_QCRY1}.
+For further details on the operating modes and electronic simulation of single-photon detection, refer to the Thorlabs EDU-QCRY1 user manual~\cite{thorlabs_EDU_QCRY1}.
 
 The two optical sensors were aligned with the transmitted and reflected output beams of the PBS, respectively, to ensure that the light emerging from each port reached the corresponding detector.
 
 
 \section{Alice and Bob}
 
-In the first part of the experiment, the BB84 protocol was demonstrated without an eavedropper, using Alice's preparation station and Bob's receiving station.
+In the first part of the experiment, the BB84 protocol was demonstrated without an eavesdropper, using Alice's preparation station and Bob's receiving station.
 
-The obejective was to generate a shared bit sequence through polarization encoding, evaluating the agreement between Alice's and Bob's results, and demonstrate the use of the resulting key in a One-Time-Pad (OTP) encryption scheme.
+The objective was to generate a shared bit sequence through polarization encoding, evaluate the agreement between Alice's and Bob's results, and demonstrate the use of the resulting key in a One-Time-Pad (OTP) encryption scheme.
 
 
 
@@ -102,11 +102,11 @@ The obejective was to generate a shared bit sequence through polarization encodi
 
 At Alice's station, two random number generators were used: one to generate the bit values ($0$ or $1$) and another to select the preparation basis ($Z$ or $X$).
 
-For each transmission, the combination of the generated bit and basis dertermined the polarization state to be prepared, according to the encoding convention reported in Table~\ref{tab:bb84_encoding}.
+For each transmission, the combination of the generated bit and basis determined the polarization state to be prepared, according to the encoding convention reported in Table~\ref{tab:bb84_encoding}.
 
-The selected state was then prepared using Alice's calibrated HWP, as described in section~\ref{sec:hwp}, by selecting the predefined position of the rotating mount.
+The selected state was then prepared using Alice's calibrated HWP, as described in Section~\ref{sec:hwp}, by selecting the predefined position of the rotating mount.
 
-The random choices of basis and bits are reported in Table ~\ref{tab:alice_key}.
+The random choices of basis and bits are reported in Table~\ref{tab:alice_key}.
 
 
 \begin{table}[htbp]
@@ -181,13 +181,13 @@ The random choices of basis and bits are reported in Table ~\ref{tab:alice_key}.
 
 \subsection{Bob's receiver}
 
-At Bob's station, a random number generator was used to indipendantly select the measurement basis for each transmission round, as for Alice's station.
+At Bob's station, a random number generator was used to independently select the measurement basis for each transmission round, as for Alice's station.
 
-The $0^\circ$ setting was used to measure in the rectilinear basis ($Z$), while the $45^\circ$ settings allowed measurement in the diagonal ($X$) basis.
+The $0^\circ$ setting was used to measure in the rectilinear basis ($Z$), while the $45^\circ$ setting allowed measurement in the diagonal ($X$) basis.
 
 The measurement outcome was read from the detector and recorded as a classical bit, according to the encoding convention introduced in Table~\ref{tab:bb84_encoding}.
 
-Bob's selected measurement bases and recorded bit values for the 52 experimental rounds are reported in Table~\ref{tab:bob_key}
+Bob's selected measurement bases and recorded bit values for the 52 experimental rounds are reported in Table~\ref{tab:bob_key}.
 
 \begin{table}[htbp]
     \centering
@@ -263,11 +263,11 @@ Bob's selected measurement bases and recorded bit values for the 52 experimental
 \subsection{Basis Sifting}
 \label{sec:bb84_sifting_results}
 
-After completing the 52 transmission rounds, Alice and Bob compared thir recorded preparation and measurement bases, reported in Tables~\ref{tab:alice_key} and~\ref{tab:bob_key}.
+After completing the 52 transmission rounds, Alice and Bob compared their recorded preparation and measurement bases, reported in Tables~\ref{tab:alice_key} and~\ref{tab:bob_key}.
 
-Only the rounds in which thir bases coincided were retained, this porcedure yielded 21 sifted bits, whose original round indices are reported in Table~\ref{tab:sifted_key}.
+Only the rounds in which their bases coincided were retained; this procedure yielded 21 sifted bits, whose original round indices are reported in Table~\ref{tab:sifted_key}.
 
-The observed fraction of retained round was
+The observed fraction of retained rounds was
 
 \begin{equation}
     f_{\mathrm{sift}} = \frac{21}{52}
@@ -327,9 +327,9 @@ The outcome of this verification determined whether the key could be accepted fo
 \label{sec:bb84_qber_results}
 
 In a practical BB84 implementation, Alice and Bob publicly compare a subset of their sifted bits to estimate the QBER.
-Theese bits are then discarted from the final key, while the remaining bits may be used for subsequent key processing.
+These bits are then discarded from the final key, while the remaining bits may be used for subsequent key processing.
 
-In our experiment, due to the limited number of sifted  and the demonstrative nature of the experiment, it was decided to compare the entire 21-bit sifted sequence to evaluate the observed error rate.
+In our experiment, due to the limited number of sifted bits and the demonstrative nature of the experiment, it was decided to compare the entire 21-bit sifted sequence to evaluate the observed error rate.
 
 The QBER was calculated using the definition introduced in Section~\ref{sec:bb84_qber_theory}.
 

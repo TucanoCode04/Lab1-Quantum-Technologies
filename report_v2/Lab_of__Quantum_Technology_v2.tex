@@ -1,0 +1,163 @@
+\documentclass[10pt,letterpaper]{report}
+
+
+% Encoding and language
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+
+% Page layout
+\usepackage[margin=0.75in]{geometry}
+
+% Mathematics
+\usepackage{amsmath,amssymb}
+
+% Figures
+\usepackage{graphicx}
+
+% Tables (captions above)
+\usepackage{caption}
+\captionsetup[table]{position=top}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[table]{xcolor}
+
+% Lists
+\usepackage{enumitem}
+
+% Float placement
+\usepackage{float}
+
+% Hyperlinks
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}  %pakcage for spectroscopy report
+\usepackage{booktabs} %pakcage for spectroscopy report
+\usepackage{graphicx} %pakcage for spectroscopy report
+\usepackage{multirow} %pakcage for spectroscopy report
+
+% Code listings (SPAD appendix)
+\usepackage{listings}
+% Clean style for Python code in Appendix B
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codeframe}{RGB}{210, 215, 220}
+\definecolor{codekw}{RGB}{0, 75, 155}
+\definecolor{codecomment}{RGB}{65, 130, 80}
+\definecolor{codestring}{RGB}{165, 45, 45}
+\definecolor{codenum}{RGB}{130, 135, 140}
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    framesep=6pt,
+    xleftmargin=12pt,
+    xrightmargin=4pt,
+    basicstyle=\ttfamily\scriptsize,
+    keywordstyle=\color{codekw}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numbers=left,
+    numberstyle=\tiny\color{codenum},
+    numbersep=8pt,
+    stepnumber=1,
+    tabsize=4,
+    keepspaces=true,
+    showstringspaces=false,
+    breaklines=true,
+    breakatwhitespace=true,
+    captionpos=t,
+    aboveskip=10pt,
+    belowskip=10pt
+}
+\lstset{style=pythonstyle}
+\renewcommand{\lstlistingname}{Listing}
+
+% Highlight matching measurement bases
+\newcolumntype{Y}{>{\columncolor{yellow!18}}c}
+% Highlight discrepancies between Alice and Bob
+\newcolumntype{E}{>{\columncolor{red!12}}c}
+
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\labelitemii}{--}
+
+% Bold, unnumbered run-in-free paragraph heading
+\newcommand{\parhead}[1]{\par\medskip\noindent\textbf{#1}\par\nobreak\smallskip}
+
+\begin{document}
+
+%======================== TITLE PAGE ========================
+\pagenumbering{Alph}
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+    \includegraphics[width=0.3\textwidth]{logopoli.png}\par
+    \vspace{1cm}
+    {\LARGE\scshape Laboratory of Quantum Technology\par}
+    \vspace{0.8cm}
+    {\large A.A. 2026-2027\par}
+    \vspace{0.5cm}
+    \rule{\textwidth}{0.6pt}\par
+    \vspace{0.2cm}
+    {\Large\scshape Report\par}
+    \vspace{0.1cm}
+    \rule{\textwidth}{0.6pt}\par
+    \vspace{2cm}
+    {\large
+    \makebox[0.6\textwidth]{Antonini Samuele\dotfill S363753}\par\smallskip
+    \makebox[0.6\textwidth]{Acca Francesco\dotfill S360541}\par\smallskip
+    \makebox[0.6\textwidth]{Donati Davide\dotfill S352165}\par\smallskip
+    \makebox[0.6\textwidth]{Fernando Nirvan\dotfill S361492}\par\smallskip
+    \makebox[0.6\textwidth]{Girotto Giacomo\dotfill S361610}\par\smallskip
+    \makebox[0.6\textwidth]{Riola Leonardo Antonio\dotfill S353851}\par
+    }
+    \vfill
+\end{titlepage}
+\pagenumbering{arabic}
+
+%======================== TOC ========================
+\tableofcontents
+\clearpage
+
+%======================== CHAPTER 1 ========================
+
+\chapter{Introduction}
+
+The laboratory activities address different aspects of quantum technologies: the BB84 key-distribution protocol, the security implications of detector backflash, single-photon detector characterization, and cesium vapor spectroscopy.
+This chapter briefly presents the four experiments; the physical principles required to interpret each of them are introduced in the corresponding chapter.
+
+\parhead{Experiment I: BB84 Demonstration (Chapter~\ref{chap:bb84})}
+The BB84 protocol establishes a shared secret key between Alice and Bob by encoding randomly generated bits into polarization states belonging to two mutually unbiased bases.
+It is demonstrated with the Thorlabs EDU-QCRY1 kit, first without and then with an eavesdropper (Eve).
+
+\parhead{Experiment II: Backflash Characterization (Chapter~\ref{chap:backflash})}
+During an avalanche a Single-Photon Avalanche Diode (SPAD) can emit photons that travel back into the optical fiber and can leak information to Eve.
+This backflash is measured with Single-Photon Optical Time-Domain Reflectometry (SP-OTDR) to obtain the information leakage of the detector.
+
+\parhead{Experiment III: SPAD Characterization (Chapter~\ref{chap:spad})}
+Single-photon detectors are essential components of a QKD system, but real devices exhibit finite detection efficiency.
+The detection efficiency of a SPAD is measured using the substitution method.
+
+\parhead{Experiment IV: Cesium Vapor Spectroscopy (Chapter~\ref{chap:spectroscopy})}
+The density and the temperature of a cesium gas contained in a glass cell are determined by means of Doppler-broadened and sub-Doppler laser spectroscopy, at different temperatures of the cell.
+
+
+\include{bb84/bb84}
+\include{BackFlash/backflash}
+\include{SPAD/spad}
+
+
+
+
+%\include{spectroscopy/intro&setup}
+%\include{spectroscopy/data_analysis}
+\include{spectroscopy/spectroscopy_full}
+
+\appendix
+\include{SPAD/spad_appendix}
+
+\bibliographystyle{unsrt}
+\bibliography{references,qt_references}
+\end{document}

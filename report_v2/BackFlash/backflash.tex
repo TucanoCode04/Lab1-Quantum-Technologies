@@ -1,0 +1,268 @@
+\chapter{Experiment II: Backflash Characterization}
+\label{chap:backflash}
+
+
+%==================================================================
+\section{Introduction}
+\label{sec:bf_intro}
+
+In a QKD receiver, an eavesdropper (Eve) should not be able to know which of Bob's detectors clicked.
+Real single-photon avalanche diodes (SPADs), however, can leak this information: during an avalanche they emit photons, originating from the relaxation of the hot carriers generated in the multiplication region~\cite{meda2017}, and some of them travel back into the input fiber.
+These \textit{backflash} photons leave Bob's apparatus at a time and, in a multi-detector receiver, from a port that reveal the detection outcome, opening a side channel for Eve (Figure~\ref{fig:backflash_security}).
+In this experiment we consider the case in which Eve gains information from the backflash without introducing errors in the transmission, i.e.\ a zero-error attack~\cite{meda2017}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\linewidth]{BackFlash/figures/fig_backflash_security.png}
+    \caption{Backflash side-channel attack: photons emitted by Bob's detectors travel back to Eve.}
+    \label{fig:backflash_security}
+\end{figure}
+
+The backflash is measured with Single-Photon Optical Time-Domain Reflectometry (SP-OTDR, Figure~\ref{fig:sp_otdr_setup}): weak laser pulses trigger avalanches in the Detector Under Test (DUT), and a circulator sends the backward-propagating light to a reference SPAD.
+Correlating the arrival times of both detectors with the laser pulses separates the backflash from reflections and dark counts.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{BackFlash/figures/fig_sp_otdr_setup.png}
+    \caption{SP-OTDR setup for backflash characterization.}
+    \label{fig:sp_otdr_setup}
+\end{figure}
+
+The figure of merit is the information leakage $P_L$, the probability that an avalanche of the DUT sends a backflash photon into the fiber:
+\begin{equation}
+    P_L = \frac{N_{\mathrm{bf}}}{N_{\mathrm{DUT}}\,\eta_{\mathrm{CH}}\,\eta_{\mathrm{OTDR}}},
+    \label{eq:information_leakage}
+\end{equation}
+where $N_{\mathrm{bf}}$ is the net number of backflash counts on the reference SPAD, $N_{\mathrm{DUT}}$ the number of DUT detections, $\eta_{\mathrm{CH}}$ the transmission from the DUT to the reference SPAD and $\eta_{\mathrm{OTDR}}$ the detection efficiency of the reference SPAD.
+Dividing by $\eta_{\mathrm{CH}}$ and $\eta_{\mathrm{OTDR}}$ corrects for the losses of our measurement chain: $P_L$ is the number of backflash photons that leave the DUT per detection, i.e.\ what an eavesdropper with an ideal detector ($\eta = 100\%$) at Bob's input could collect, which is the worst case for security.
+The goal of this experiment is to identify the backflash in the time histograms and measure $P_L$ for the DUT.
+
+%==================================================================
+\section{Experimental Setup and Procedure}
+\label{sec:bf_setup}
+
+\subsection{Optical Setup}
+The measurement follows the SP-OTDR scheme of Figure~\ref{fig:sp_otdr_setup}.
+The optical path is, in order:
+\begin{itemize}
+    \item \textbf{Laser}: Hamamatsu PLP-10 picosecond light pulser (controller C10196, laser diode head M10306, 1550~nm), triggered at 1~MHz; an isolator at its output prevents light from going back into the laser.
+    \item \textbf{Variable optical attenuator} (OZ Optics), set to 57~dB to bring the pulses to the single-photon level.
+    \item \textbf{Band-pass filter} selecting 1550~nm.
+    \item \textbf{Optical circulator}: port~1 $\rightarrow$ port~2 sends the pulses to the DUT; the light coming back from the DUT (reflections and backflash) enters port~2 and exits port~3 towards the reference SPAD (``Output'').
+    \item \textbf{Detectors}: free-running InGaAs/InP SPADs by ID Quantique; DUT and reference SPAD are the same model in two different versions.
+    \item \textbf{Time tagger} (Swabian Instruments Time Tagger), recording the laser trigger, the DUT clicks and the reference-SPAD clicks.
+\end{itemize}
+Optical powers were measured with a Thorlabs PM60 fiber power meter.
+Angled (APC) connectors were used where possible to reduce back reflections, and the fiber tips were cleaned, since dirt adds attenuation and reflections.
+
+\subsection{How the Histograms Are Built}
+Every laser trigger defines a time zero. The time tagger measures the delay of each detector click with respect to the last trigger and adds it to a histogram of 1206 bins of 100~ps, i.e.\ a window of 120.6~ns after each pulse.
+With a repetition rate of 1~MHz (one pulse every 1~$\mu$s) the remaining $\approx$879~ns of each period are not recorded.
+In 10~s the contributions of $10^7$ pulses are summed bin by bin, so a histogram is \emph{not} a time trace of the acquisition but the distribution of arrival delays after a pulse.
+That the shorter window loses only dark counts was checked by acquiring the same 10~s with a bin width long enough to cover the whole period: the totals were 138\,783 (DUT) and 5\,130 (reference), against 113\,773 and 1\,355 in the 120.6~ns window. Adding the dark counts expected in the discarded 879~ns (rate $\times\,0.879\times10$~s) gives 135\,500 and 5\,000, in agreement within a few percent.
+
+\subsection{Acquisition Parameters}
+The mean photon number per pulse at the DUT is
+\begin{equation}
+    \mu = \frac{P\,10^{-A/10}}{f\,hc/\lambda} = \frac{5.97\times10^{-9}\,\mathrm{W}\times10^{-5.7}}{10^{6}\,\mathrm{s^{-1}}\times1.28\times10^{-19}\,\mathrm{J}} \approx 0.09.
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{Acquisition parameters of the backflash measurement.}
+\label{tab:bf_parameters}
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+Wavelength & 1550~nm \\
+Laser repetition rate $f$ & 1~MHz \\
+Laser power before the VOA & 5.97~nW \\
+VOA attenuation & 57~dB \\
+Mean photon number per pulse $\mu$ & $\approx 0.09$ \\
+Acquisition time per file $t_{acq}$ & 10~s ($10^7$ pulses) \\
+Histogram bin width / number of bins & 100~ps / 1206 (120.6~ns) \\
+Repeated acquisitions & 12 (DUT ON), 12 (DUT OFF), 1 (with isolator) \\
+Reference-SPAD efficiency $\eta_{\mathrm{OTDR}}$ & $0.196 \pm 0.004$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Measured Configurations}
+Three configurations were measured:
+\begin{itemize}
+    \item \textbf{DUT ON}: the DUT is biased above breakdown and detects the laser photons; its avalanches can emit backflash.
+    \item \textbf{DUT OFF}: same optical setup with the DUT not biased; no avalanche, hence no backflash. Only reflections and dark counts reach the reference SPAD.
+    \item \textbf{DUT ON with isolator}: a fiber isolator inserted between circulator port~2 and the DUT lets the pulses reach the DUT but blocks all the light travelling back from it.
+\end{itemize}
+In addition, a single histogram was acquired while connecting and disconnecting the fiber at the DUT input, to identify the reflections of the DUT package (Section~\ref{sec:bf_histograms}).
+
+%==================================================================
+\section{Channel Transmission $\eta_{\mathrm{CH}}$}
+\label{sec:bf_etach}
+
+$\eta_{\mathrm{CH}}$ is the transmission of the path followed by the backflash photons, from the DUT (circulator port~2) to the reference SPAD (port~3).
+It was measured with a second laser and the power meter: five readings with a reference fiber only, then five readings after adding the DUT--reference path (Table~\ref{tab:bf_etach}).
+
+\begin{table}[htbp]
+\centering
+\caption{Power readings for the channel transmission.}
+\label{tab:bf_etach}
+\begin{tabular}{ccc}
+\toprule
+$P_{\mathrm{before}}$ (mW) & $P_{\mathrm{after}}$ (mW) & $\eta_i = P_{\mathrm{after}}/P_{\mathrm{before}}$ \\
+\midrule
+1.476 & 1.099 & 0.7446 \\
+1.490 & 1.081 & 0.7255 \\
+1.473 & 1.086 & 0.7373 \\
+1.473 & 1.081 & 0.7339 \\
+1.484 & 1.081 & 0.7284 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The transmission is the mean of the five ratios, with the standard uncertainty of the mean (Type~A):
+\begin{equation}
+    \eta_{\mathrm{CH}} = \frac{1}{5}\sum_{i=1}^{5}\eta_i = 0.7339, \qquad
+    u(\eta_{\mathrm{CH}}) = \frac{s}{\sqrt{5}} = 0.0034,
+\end{equation}
+i.e.\ $\eta_{\mathrm{CH}} = 0.734 \pm 0.003$, corresponding to a loss of 1.34~dB.
+
+%==================================================================
+\section{Analysis of the Time Histograms}
+\label{sec:bf_histograms}
+
+Figure~\ref{fig:bf_overlay} compares the reference-SPAD histograms of the three configurations, normalised per acquisition.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{BackFlash/figures/fig4_overlay.png}
+    \caption{Reference-SPAD histograms per acquisition for DUT ON (mean of 12), DUT OFF (mean of 12) and DUT ON with isolator (1 acquisition). Left: full window. Right: zoom on the reflection (grey) and on the backflash window (orange).}
+    \label{fig:bf_overlay}
+\end{figure}
+
+\subsection{Background}
+Outside the peaks the histograms are flat at $0.415$ counts per bin per acquisition, the same in all configurations within 2\%.
+A rate $R$ gives $R\,f\,\Delta t\,t_{acq} = R\times10^{-3}$ counts per bin per acquisition, so this corresponds to $\approx$415~counts/s, in agreement with the dark count rate of 400~counts/s read on the reference SPAD with the laser off.
+
+\subsection{Internal Reflection}
+Both DUT ON and DUT OFF show a sharp peak at $\approx$91.8~ns (bins 916--921). Being present also with the DUT off, it is laser light reflected back, not backflash.
+Its origin is identified with the dedicated histogram of Figure~\ref{fig:bf_internal}: two reflections appear, at 81.9~ns (input connector of the DUT) and at 91.9~ns, separated by $\Delta t = 10.0$~ns.
+The DUT package contains a fiber pigtail of $L = 1$~m; a round trip in it takes
+\begin{equation}
+    \Delta t = \frac{2 L n}{c} = \frac{2 \times 1\,\mathrm{m} \times 1.468}{2.998\times10^{8}\,\mathrm{m/s}} = 9.79\,\mathrm{ns},
+\end{equation}
+in agreement with the measured 10.0~ns within the 100~ps bin. The peak at 91.9~ns is therefore the reflection at the end of the internal fiber, on the SPAD chip.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{BackFlash/figures/fig6_internal_reflection.png}
+    \caption{Internal-reflection check: reflections at the input connector and at the chip end of the 1~m internal fiber.}
+    \label{fig:bf_internal}
+\end{figure}
+
+\subsection{Backflash}
+With the DUT ON a second peak appears $\approx$0.7~ns after the chip reflection (bins 922--933, 92.2--93.4\,ns), absent with the DUT OFF.
+It comes from the same place as the chip reflection (the SPAD), slightly later: this is the light emitted by the avalanche.
+
+\subsection{Isolator Check}
+With the isolator (Figure~\ref{fig:bf_isolator}) both peaks disappear and only the flat background remains, confirming that they are light coming back from the DUT. The DUT detection peak moves from 64.0~ns to 74.6~ns (Figure~\ref{fig:bf_dut}), because the isolator pigtails add $\approx$2.2~m of fiber in front of the DUT.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.49\linewidth]{BackFlash/figures/fig3_output_isolator.png}
+    \includegraphics[width=0.49\linewidth]{BackFlash/figures/fig8_DUT_clicks.png}
+    \caption{Left: reference SPAD with the isolator, only background. Right: DUT detections with and without the isolator.}
+    \label{fig:bf_isolator}
+    \label{fig:bf_dut}
+\end{figure}
+
+%==================================================================
+\section{Extraction of $N_{\mathrm{bf}}$ and $N_{\mathrm{DUT}}$}
+\label{sec:bf_counts}
+
+\subsection{Backflash Counts}
+For each DUT-ON acquisition, $N_{\mathrm{bf}}$ is the number of counts in the backflash window (bins 922--933, $n_{win}=12$ bins) minus the background estimated from the flat region of the same histogram (bins 100--800, $n_{bg}=701$ bins):
+\begin{equation}
+    N_{\mathrm{bf}} = N_{raw} - \frac{n_{win}}{n_{bg}}\,N_{bg}, \qquad
+    u(N_{\mathrm{bf}}) = \sqrt{N_{raw} + \left(\frac{n_{win}}{n_{bg}}\right)^2 N_{bg}},
+\end{equation}
+where $N_{raw}$ and $N_{bg}$ are Poisson distributed, $u = \sqrt{N}$.
+The window starts at bin 922, where the reflection of the DUT-OFF histogram is back to the background level, so that no reflected light is counted.
+Figure~\ref{fig:bf_difference} shows the excess counts DUT ON $-$ DUT OFF.
+Summed over the 12 acquisitions, $N_{\mathrm{bf}} = 2231 \pm 48$, i.e.\ $\approx 186$ per acquisition.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{BackFlash/figures/fig5_difference_ON_OFF.png}
+    \caption{DUT ON $-$ DUT OFF around the reflection (grey) and the backflash window (orange), sum of 12 acquisitions.}
+    \label{fig:bf_difference}
+\end{figure}
+
+\subsection{DUT Detections}
+$N_{\mathrm{DUT}}$ is the total number of counts in the DUT histogram of the same acquisition, $u(N_{\mathrm{DUT}}) = \sqrt{N_{\mathrm{DUT}}}$: $\approx 1.14\times10^5$ per acquisition ($1\,365\,278$ in total), i.e.\ 11.4~kcounts/s, one click every $\approx 88$ pulses.
+
+%==================================================================
+\section{Information Leakage}
+\label{sec:bf_pl}
+
+$P_L$ is computed for each of the 12 acquisitions with Eq.~\eqref{eq:information_leakage}.
+The uncertainties are treated in three steps:
+\begin{enumerate}
+    \item \textbf{Type A, on each point}: Poisson uncertainty of the counts of that acquisition,
+    \begin{equation}
+        \frac{u(P_{L,i})}{P_{L,i}} = \sqrt{\left(\frac{u(N_{\mathrm{bf},i})}{N_{\mathrm{bf},i}}\right)^2 + \frac{1}{N_{\mathrm{DUT},i}}} \approx 7\%.
+    \end{equation}
+    \item \textbf{Statistical fit}: a constant is fitted to the 12 values (weighted mean, $w_i = 1/u_i^2$), giving $P_L$ and its Type~A uncertainty $u_A = 1/\sqrt{\sum w_i}$.
+    \item \textbf{Type B}: $\eta_{\mathrm{CH}}$ and $\eta_{\mathrm{OTDR}}$ are the same for all acquisitions, so they cannot average out and are added only at the end,
+    $u_B/P_L = \sqrt{(u_{\eta_{\mathrm{CH}}}/\eta_{\mathrm{CH}})^2 + (u_{\eta_{\mathrm{OTDR}}}/\eta_{\mathrm{OTDR}})^2} = 2.1\%$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{BackFlash/figures/fig7_PL_per_acquisition.png}
+    \caption{$P_L$ of each acquisition with its Type~A uncertainty, fitted constant, $\pm u_A$ (dark band) and $\pm u_{tot}$ (light band).}
+    \label{fig:bf_pl}
+\end{figure}
+
+The fit gives $\chi^2/\mathrm{dof} = 1.01$: the scatter of the 12 acquisitions is fully explained by counting statistics. The result is
+\begin{equation}
+    P_L = (1.130 \pm 0.024_A \pm 0.024_B)\times10^{-2} = (1.130 \pm 0.034)\times10^{-2},
+\end{equation}
+i.e.\ about one backflash photon every 88 avalanches leaves the DUT towards the fiber.
+
+%==================================================================
+\section{Discussion}
+\label{sec:bf_discussion}
+
+\subsection{Backflash Hidden Under the Reflection}
+The window starts after the reflection, so any backflash emitted at the same time as the reflection is not counted: the result is a lower bound.
+Summed over the 12 acquisitions, the reflection peak (bins 916--921) contains 8027 counts with the DUT ON and 5508 with the DUT OFF, and counting the whole excess ON $-$ OFF from bin 916 would give $P_L \approx 2.4\times10^{-2}$.
+Looking at the single acquisitions, the reflection counts are stable with the DUT ON (615--698 per acquisition), while with the DUT OFF they decrease from 625 in the first acquisition to $\approx$410 in the last ones.
+Compared with the first DUT-OFF acquisition, the excess under the reflection is $44 \pm 26$ counts per acquisition.
+Part of the excess under the reflection with the DUT ON may be backflash emitted at the same time as the reflection, but with the drift of the DUT-OFF run it cannot be separated from the reflection with these data, so the upper bound is only indicative.
+Meda et al.\ also report that the reflectivity of the SPAD surface depends on the applied bias~\cite{meda2017}.
+
+\subsection{Normalisation $N_{\mathrm{DUT}}$}
+$N_{\mathrm{DUT}}$ includes the dark counts of the DUT (2.6\% of the total, $\approx$2.5~kcounts/s, consistent with 2.7~kcounts/s read with the laser off). Using only the photon peak would raise $P_L$ by 2.6\%, to $1.16\times10^{-2}$.
+
+\subsection{Comparison with the Literature}
+The same method was used by Meda et al.~\cite{meda2017} on two gated InGaAs/InP SPADs, with an IdQuantique ID220 as reference detector and a repetition rate of 50~kHz.
+Assuming conservatively $\eta_{\mathrm{CH}}\eta_{\mathrm{OTDR}} = 0.05$, they obtained $P_L = 9.8\%$ for a prototype module (detection efficiency $>35\%$, gate width 20~ns) and $P_L = 6\%$ for the commercial IdQuantique ID201 (efficiency 10\%, gate width 100~ns), and they observed that $P_L$ increases with the excess bias voltage (from 15\% to 35\% detection efficiency).
+Our value, $P_L = 1.13\%$ for a free-running detector with measured $\eta_{\mathrm{CH}}$ and $\eta_{\mathrm{OTDR}}$, is of the same order of magnitude but lower.
+They also found that each detector type has its own backflash temporal profile, which can reveal the model and manufacturer.
+
+\subsection{Countermeasures}
+With the isolator between the circulator and the DUT, both the backflash and the reflections disappear from the reference histogram (Figure~\ref{fig:bf_isolator}).
+Meda et al.\ propose passive optical components at the input of the receiver: isolators (attenuating the backflash by $\approx 30$~dB), circulators and spectral filters, keeping in mind that the backflash is broadband (it extends at least over 1530--1600~nm); a 1~nm filter at 1550~nm would reduce $P_L$ of their prototype from 9.8\% to 0.12\%.
+Superconducting nanowire detectors are expected not to emit backflash at all~\cite{meda2017}.
+
+%==================================================================
+\section{Conclusions}
+\label{sec:bf_conclusions}
+
+The SP-OTDR measurement identified the backflash of the DUT as a peak $\approx 0.7$~ns after the reflection at the chip, at the end of the 1~m internal fiber, present only when the DUT is biased and removed by an isolator.
+From 12 acquisitions of 10~s we obtain an information leakage
+$P_L = (1.130 \pm 0.034)\times10^{-2}$ backflash photons per detection, a lower bound since the backflash overlapping with the reflection is not counted.
+The uncertainty is dominated equally by counting statistics and by the reference-detector efficiency.
+The value is of the same order as, but lower than, the 6--10\% reported by Meda et al.\ for gated detectors, and with the isolator the backflash peak disappears from the reference histogram.

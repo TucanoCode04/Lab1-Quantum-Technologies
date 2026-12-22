@@ -1,0 +1,3 @@
+# Lets BibTeX find qt_references.bib when building into the build/ folder
+# (latexmk runs bibtex inside build/, MiKTeX needs ';' as path separator).
+$ENV{'BIBINPUTS'} = '..;.;' . ($ENV{'BIBINPUTS'} || '');

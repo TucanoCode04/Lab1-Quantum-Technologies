@@ -33,6 +33,44 @@
 \usepackage{graphicx} %pakcage for spectroscopy report
 \usepackage{multirow} %pakcage for spectroscopy report
 
+% Code listings (SPAD appendix)
+\usepackage{listings}
+% Clean style for Python code in Appendix B
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codeframe}{RGB}{210, 215, 220}
+\definecolor{codekw}{RGB}{0, 75, 155}
+\definecolor{codecomment}{RGB}{65, 130, 80}
+\definecolor{codestring}{RGB}{165, 45, 45}
+\definecolor{codenum}{RGB}{130, 135, 140}
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    framesep=6pt,
+    xleftmargin=12pt,
+    xrightmargin=4pt,
+    basicstyle=\ttfamily\scriptsize,
+    keywordstyle=\color{codekw}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numbers=left,
+    numberstyle=\tiny\color{codenum},
+    numbersep=8pt,
+    stepnumber=1,
+    tabsize=4,
+    keepspaces=true,
+    showstringspaces=false,
+    breaklines=true,
+    breakatwhitespace=true,
+    captionpos=t,
+    aboveskip=10pt,
+    belowskip=10pt
+}
+\lstset{style=pythonstyle}
+\renewcommand{\lstlistingname}{Listing}
+
 % Highlight matching measurement bases
 \newcolumntype{Y}{>{\columncolor{yellow!18}}c}
 % Highlight discrepancies between Alice and Bob
@@ -44,7 +82,7 @@
 \renewcommand{\labelitemii}{--}
 
 % Bold, unnumbered run-in-free paragraph heading
-\newcommand{\parhead}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\parhead}[1]{\par\medskip\noindent\textbf{#1}\par\nobreak\smallskip}
 
 \begin{document}
 
@@ -71,8 +109,7 @@
     \makebox[0.6\textwidth]{Donati Davide\dotfill S352165}\par\smallskip
     \makebox[0.6\textwidth]{Fernando Nirvan\dotfill S361492}\par\smallskip
     \makebox[0.6\textwidth]{Girotto Giacomo\dotfill S361610}\par\smallskip
-    \makebox[0.6\textwidth]{Riola Leonardo Antonio\dotfill S353851}\par\smallskip
-    \makebox[0.6\textwidth]{Fedele Stefania Pia\dotfill S375486}\par
+    \makebox[0.6\textwidth]{Riola Leonardo Antonio\dotfill S353851}\par
     }
     \vfill
 \end{titlepage}
@@ -87,7 +124,7 @@
 \chapter{Introduction and Theoretical Foundations}
 
 The laboratory activities address different aspects of quantum communication:
-the BB84 key-distribution protocol, single-photon detector characterization, and the security implications of detector backflash.
+the BB84 key-distribution protocol, single-photon detector characterization, the security implications of detector backflash, and cesium vapor spectroscopy.
 This chapter introduces only the physical principles required to interpret the experimental procedures and results presented in the subsequent chapters.
 
 
@@ -114,7 +151,7 @@ Alice and Bob must also check for errors in their measurements, which may indica
 \subsection{Polarization Encoding and Basis Sifting}
 \label{sec:bb84_encoding_theory}
 
-In polarizatin encoded BB84, Alice selects randomly abd indipendantly both a bit and one of the two mutually unbiased bases:
+In polarization-encoded BB84, Alice selects randomly and independently both a bit and one of the two mutually unbiased bases:
 the rectilinear basis $Z=\{|H\rangle, |V\rangle\}$ and the diagonal basis $X=\{|+\rangle, |-\rangle\}$.
 
 The diagonal states are defined as
@@ -123,7 +160,7 @@ The diagonal states are defined as
     |-\rangle = \frac{|H\rangle - |V\rangle}{\sqrt{2}}.
 \end{equation}
 
-The bit encoding in this laboratry is given in Table~\ref{tab:bb84_encoding}. We denoted the $Z$ and $X$ basis by $+$ and $\times$, respectively, in the experimental data.
+The bit encoding in this laboratory is given in Table~\ref{tab:bb84_encoding}. We denoted the $Z$ and $X$ basis by $+$ and $\times$, respectively, in the experimental data.
 
 \begin{table} [htbp]
     \centering
@@ -143,14 +180,14 @@ The bit encoding in this laboratry is given in Table~\ref{tab:bb84_encoding}. We
 \subsection{Basis Sifting}
 \label{sec:bb84_basis_sifting}
 
-Bob indipendently selects one of the two measurement bases for each transmitted state.
-When his basis matches Alice's preparation basis, the encoded bit is recovered with certan probability in the ideal case.
+Bob independently selects one of the two measurement bases for each transmitted state.
+When his basis matches Alice's preparation basis, the encoded bit is recovered with certainty in the ideal case.
 Conversely, when the two bases differ, the two possible measurement outcomes are equally likely, each with probability $1/2$.
 
-After the transmission, ALice and Bob publicly compare their basis choices without revealing the corrispnding bit values.
+After the transmission, Alice and Bob publicly compare their basis choices without revealing the corresponding bit values.
 They discard all positions where different bases were used and retain the remaining bits, forming the \textit{sifted key}.
 
-Since both bases are selected indipendantly with equal probability, approximatly $50\%$ of the transmitted bits are expected to survive this procedure.
+Since both bases are selected independently with equal probability, approximately $50\%$ of the transmitted bits are expected to survive this procedure.
 
 
 % \begin{figure}[htbp]
@@ -158,7 +195,7 @@ Since both bases are selected indipendantly with equal probability, approximatly
 % \end{figure}
 
 
-\subsection{Error Detectiion and Intercept-Resend Attack}
+\subsection{Error Detection and Intercept-Resend Attack}
 \label{sec:bb84_qber_theory}
 
 BB84 does not prevent Eve from intercepting the transmitted quantum states.
@@ -295,71 +332,9 @@ where $D_t$ represents the detector dead time.
 By measuring the detection efficiency at different count rates, $\eta_0(\lambda)$ can be estimated from the intercept of a linear fit in the low-count-rate regime.
 
 
-\section{Backflash Propagation and Detection Security}
-
-\subsection{Backflash Emission and Security Risks}
-
-Although BB84 can reveal certain eavesdropping attacks through an increase in the QBER, real SPAD detectors may introduce additional security vulnerabilities.
-
-During the avalanche process, the SPAD can emit photons that propagate backwards into the optical fiber. These are called \textit{backflash photons}.
-Eve could potentially detect these photons and deduce which of Bob's detectors registered a click, without necessarily introducing additional errors in the quantum communication channel.
-
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.80\linewidth]
-        {figures/fig_backflash_security.png}
-    \caption{Schematic representation of a potential backflash side-channel attack in a QKD system.}
-    \label{fig:backflash_security}
-\end{figure}
-
-
-\subsection{Experimental Setup: SP-OTDR}
-
-
-
-The backflash emission is characterized using a Single-Photon Optical Time-Domain Reflectometry (SP-OTDR) setup as shown in Figure~\ref{fig:sp_otdr_setup}.
-
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\linewidth]
-        {figures/fig_sp_otdr_setup.png}
-    \caption{Experimental SP-OTDR setup for backflash characterization using pulsed laser sources, optical circulators, reference SPADs and time-tagging electronics.}
-    \label{fig:sp_otdr_setup}
-\end{figure}
-
-
-A pulsed laser source is attenuated to the single-photon level and directed towards the Detector Under Test (DUT). When a photon triggers an avalanche, the DUT may emit backflash photons that propagate backwards through the optical fiber.
-An optical circulator redirects the backward propagating light towards a reference InGaAs/InP SPAD detector. By recording the detection times of both detectors, temporal correlations can be analyzed to identify the backflash signal and distinguish it from background events and optical reflections.
-
-\subsection{Information Leakage Estimation}
-
-The backflash emission can be quantified by analyzing the temporal correlations between the DUT and the reference detector.
-
-After subtracting the background contribution, the information leakage parameter can be estimated as
-
-\begin{equation}
-    P_L =
-    \frac{N_{\mathrm{bf}}}
-    {N_{\mathrm{DUT}} \eta_{\mathrm{CH}}
-    \eta_{\mathrm{OTDR}}}
-    \label{eq:information_leakage}
-\end{equation}
-
-where:
-\begin{itemize}
-    \item $N_{\mathrm{bf}}$ is the net number of detected backflash photons.
-
-    \item $N_{\mathrm{DUT}}$ is the total number of valid detections registered by the DUT.
-
-    \item $\eta_{\mathrm{CH}}$ accounts for the optical transmission losses between the DUT and the reference detector.
-
-    \item $\eta_{\mathrm{OTDR}}$ is the detection efficiency of the reference SPAD.
-\end{itemize}
-
-
 \include{bb84/bb84}
+\include{SPAD/spad}
+\include{BackFlash/backflash}
 
 
 
@@ -368,6 +343,9 @@ where:
 %\include{spectroscopy/data_analysis}
 \include{spectroscopy/spectroscopy_full}
 
+\appendix
+\include{SPAD/spad_appendix}
+
 \bibliographystyle{unsrt}
-\bibliography{references} 
+\bibliography{references,qt_references}
 \end{document}

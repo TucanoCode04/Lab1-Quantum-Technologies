@@ -47,55 +47,6 @@
 
 \begin{document}
 
-\documentclass[titlepage]{report}
-\usepackage[margin=2cm]{geometry}
-\usepackage{amsmath}
-\usepackage{graphicx}
-\usepackage{arydshln}
-\usepackage{caption}
-\usepackage{booktabs}
-\usepackage{multirow}
-\usepackage{listings}
-\usepackage{xcolor}
-
-% Clean style for Python code in Appendix B
-\definecolor{codebg}{RGB}{248, 249, 250}
-\definecolor{codeframe}{RGB}{210, 215, 220}
-\definecolor{codekw}{RGB}{0, 75, 155}
-\definecolor{codecomment}{RGB}{65, 130, 80}
-\definecolor{codestring}{RGB}{165, 45, 45}
-\definecolor{codenum}{RGB}{130, 135, 140}
-
-\lstdefinestyle{pythonstyle}{
-    language=Python,
-    backgroundcolor=\color{codebg},
-    frame=single,
-    rulecolor=\color{codeframe},
-    framesep=6pt,
-    xleftmargin=12pt,
-    xrightmargin=4pt,
-    basicstyle=\ttfamily\scriptsize,
-    keywordstyle=\color{codekw}\bfseries,
-    commentstyle=\color{codecomment}\itshape,
-    stringstyle=\color{codestring},
-    numbers=left,
-    numberstyle=\tiny\color{codenum},
-    numbersep=8pt,
-    stepnumber=1,
-    tabsize=4,
-    keepspaces=true,
-    showstringspaces=false,
-    breaklines=true,
-    breakatwhitespace=true,
-    captionpos=t,
-    aboveskip=10pt,
-    belowskip=10pt
-}
-\lstset{style=pythonstyle}
-\renewcommand{\lstlistingname}{Listing}
-
-\begin{document}
-
 \begin{titlepage}
     \centering
 %    \includegraphics[scale=0.7]{Images/polito.logo.png}\\[1.0 cm]
@@ -137,7 +88,7 @@ single photon.
     \label{fig:spad_avalanche}
 \end{figure}
 
-The SPAD however is not an ideal photo-detector, but it exhibit the following characteristics that reduces its performance:
+The SPAD however is not an ideal photo-detector, but it exhibits the following characteristics that reduce its performance:
 
 \begin{itemize}
 
@@ -169,7 +120,7 @@ To determine the detection efficiency, we used the \textbf{Substitution Method},
 
 A continuous laser beam is emitted by a laser and split into two paths. One goes to a reference power meter and the other one goes to a Variable Optical Attenuator (VOA) which reduces the power to a low single-photon flux, whose output will go to the Device Under Test (DUT) which is the SPAD.
 
-The DUT provides the number of clicks of the detected photons, while the power meter measures the corresponding power that is used as a reference. After obtaining the number of photon detected and the corresponding power measured, the efficiency, is calculated by the formula \ref{eq:spad_efficiency2}:
+The DUT provides the number of clicks of the detected photons, while the power meter measures the corresponding power that is used as a reference. After obtaining the number of photons detected and the corresponding power measured, the efficiency is calculated by the formula \ref{eq:spad_efficiency2}:
 \begin{equation}%eventualmente toglierla e fare riferimento a quella nell'introduzione
     \eta\left(\lambda, \frac{N}{t}\right)
     =
@@ -193,7 +144,7 @@ where:
 \subsubsection{Zero-flux efficiency}
 The detection efficiency always tends to decrease with respect to the incident photon rate. The \textbf{Zero-flux efficiency} ($\eta_0$) is then defined as the value of the detection efficiency when the photon flux tends to zero. So it is also an upper limit for the DUT's efficiency.
 
-If the incident photon rate is significantly lower than the maximum detection rate ($\frac Nt << \frac 1 D_t$) then the behavior of the efficiency with respect to the photon rate can be approximated as linear and follow the formula \ref{eq:zero_flux_efficiency} below.
+If the incident photon rate is significantly lower than the maximum detection rate ($\frac{N}{t} \ll \frac{1}{D_t}$) then the behavior of the efficiency with respect to the photon rate can be approximated as linear and follow the formula \ref{eq:zero_flux_efficiency} below.
 
 \begin{equation}
     \eta\left(\lambda,\frac{N}{t}\right)
@@ -203,11 +154,11 @@ If the incident photon rate is significantly lower than the maximum detection ra
     \label{eq:zero_flux_efficiency}
 \end{equation}
 
-This relation can be exploit as a linear fit for the experimental data.
+This relation can be exploited as a linear fit for the experimental data.
 
 \vspace{1cm}
 \section{Experimental Setup}
-The experimental setup used to perform the experiment is slightly different from the theoretical one. In particular, we were provided of a beam splitter to split the two paths and some fixed attenuations. The full explanation of the components is in the next section while the full scheme is depicted in Figure \ref{fig:final_scheme}.
+The experimental setup used to perform the experiment is slightly different from the theoretical one. In particular, we were provided with a beam splitter to split the two paths and some fixed attenuations. The full explanation of the components is in the next section while the full scheme is depicted in Figure \ref{fig:final_scheme}.
 
 \begin{figure}[htbp]
     \centering
@@ -239,38 +190,38 @@ Here the instruments used to perform the experiment are reported:
 \subsection{Setup}
 The first thing to characterize was the beam splitter, since it is asymmetric and we needed the 1\% branch to go to the detector, in order to have almost no additional attenuation on the power meter and an additional one of $20\text{dB}$ on the SPAD. 
 
-Thus we linked the input of the BS with the laser and one at a time one of the two output fiber of the BS to the power meter. The two fiber gives the results of $13.17nW$ and $2.714 \mu W$, so we conclude that the second output was the one with the 99\% of output power and so that it had to connect to the power meter in the final scheme. Then the other one was the fiber of the DUT branch.
+Thus we linked the input of the BS with the laser and one at a time one of the two output fibers of the BS to the power meter. The two fibers gave $13.17\,\text{nW}$ and $2.714\,\mu\text{W}$, so we conclude that the second output was the one with the 99\% of output power and so that it had to connect to the power meter in the final scheme. Then the other one was the fiber of the DUT branch.
 
-One this is done we could already connect the time tagger to the SPAD output, but then we needed to take care of the attenuation. 
+Once this was done we could already connect the time tagger to the SPAD output, but then we needed to take care of the attenuation. 
 
 \subsubsection{Attenuation}
-One of the core aspect of the experiment was the attenuation. This had two major role in the experiment: lowering down the number of incident photons from the laser to the SPAD and tune the measured count rate.%TODO spiegare meglio
+One of the core aspects of the experiment was the attenuation. This had two major roles in the experiment: lowering the number of incident photons from the laser to the SPAD and tuning the measured count rate.%TODO spiegare meglio
 
-As mentioned above the theoretical upper limit for the DUT's detection rate was around $100k cps$, but if we had lowered the power until the incident photon rate close to that value, the detector would probably not have been able to detect all of them. The reason is that even though the mean rate is theoretically sufficient, in order to detect all of the photons they should be spaced exactly $10 \mu s$ between each other, and this is highly unlikely.
+As mentioned above the theoretical upper limit for the DUT's detection rate was around $100\,\text{kcps}$, but if we had lowered the power until the incident photon rate was close to that value, the detector would probably not have been able to detect all of them. The reason is that even though the mean rate is theoretically sufficient, in order to detect all of the photons they should be spaced exactly $10\,\mu\text{s}$ between each other, and this is highly unlikely.
 
-This is why we decided to take the data up to a maximum of almost $10k cps$ in order to be on order of magnitude below the theoretical limit. So the attenuation needed to take this into account. The corresponding power of this count rate for a laser beam of $\lambda = 1550nm$ would be about:
+This is why we decided to take the data up to a maximum of almost $10\,\text{kcps}$ in order to be one order of magnitude below the theoretical limit. So the attenuation needed to take this into account. The corresponding power of this count rate for a laser beam of $\lambda = 1550\,\text{nm}$ would be about:
 \begin{equation}
-    10 k\frac {click}s \times h\frac c\lambda \sim 1.282 \times 10^{-15}W \sim 1fW
+    10\,\text{k}\frac{\text{click}}{\text{s}} \times h\frac{c}{\lambda} \sim 1.282 \times 10^{-15}\,\text{W} \sim 1\,\text{fW}
 \end{equation}
 
 that is in the order of femtowatt ($10^{-15}$), requiring an attenuation of at least $\sim120\text{dB}$ in order to lower the laser power on the order of magnitude of $1\text{mW}$. So the amount provided by the VOA (maximum $60\text{dB}$) would have been not enough. This is why we required additional attenuators for the execution of our experiment.%TODO migliorare
 
-Also the power meter needed an attenuation since we would rather to not stay closer to the limit of the linear regime of $5\text{mW}$. 
+Also the power meter needed an attenuation since we would rather not stay close to the limit of the linear regime of $5\text{mW}$. 
 
-Given those two objective we chose where to put the fixed attenuators in the two branches and evaluate the total attenuation of both. The first fixed attenuator of $25\text{dB}$ was placed at the input of the beam splitter, so that both branches gets the effect. With this the power measured was about $2-3 \mu W$, which was acceptable for our purpose.
+Given those two objectives we chose where to put the fixed attenuators in the two branches and evaluate the total attenuation of both. The first fixed attenuator of $25\text{dB}$ was placed at the input of the beam splitter, so that both branches get the effect. With this the power measured was about $2$--$3\,\mu\text{W}$, which was acceptable for our purpose.
 
-Then we connected our last attenuator at the input port of the VOA as showed in the scheme. The total fixed attenuation for the SPAD was at the end around $72\text{dB}$. Adding the variable attenuation this resulted in a total of maximum $132\text{dB}$, which is enough from what we compute before for the only SPAD path. However what we were interested on for the efficiency computation is the attenuation with respect to the power meter. So we had to subtract from the total all the common attenuation before the beam splitter (one fixed attenuator and one optical fiber).
+Then we connected our last attenuator at the input port of the VOA as shown in the scheme. The total fixed attenuation for the SPAD was at the end around $72\text{dB}$. Adding the variable attenuation this resulted in a total of maximum $132\text{dB}$, which is enough from what we computed before for the only SPAD path. However what we were interested in for the efficiency computation is the attenuation with respect to the power meter. So we had to subtract from the total all the common attenuation before the beam splitter (one fixed attenuator and one optical fiber).
 
-The final evaluation of the attenuation would than be:
+The final evaluation of the attenuation would then be:
 \begin{itemize}
-    \item Fixed attenuators $\times2$: $25dB\times(2 - 1)$
+    \item Fixed attenuators $\times2$: $25\,\text{dB}\times(2 - 1)$
     \item Beam splitter 1\% output: $20\text{dB}$
-    \item Fibers $\times4$: $0.5dB \times (4-1)$%TODO ricontrollare
+    \item Fibers $\times4$: $0.5\,\text{dB} \times (4-1)$%TODO ricontrollare
     \item Total fixed attenuation: $46.5\text{dB}$
     \item Variable Optical Attenuator: $0-60\text{dB}$
 \end{itemize}
 
-Once establish this aspect we could connect all the components together as in the experimental scheme above \ref{fig:final_scheme}. Then we were ready to start the experimental procedure
+Once this aspect was established, we could connect all the components together as in the experimental scheme above \ref{fig:final_scheme}. Then we were ready to start the experimental procedure.
 
 \vspace{1cm}
 \section{Experimental Procedure}
@@ -392,7 +343,7 @@ The six efficiency values and the individual uncertainty contributions are repor
 \label{subsec:spad_odr}
 
 Once the six efficiencies are found, the next step is to extract the \emph{zero-flux efficiency} $\eta_0$, i.e., the value corresponding to $N/t = 0$.
-Setting $R_i = \bar{N}_i / t$ and using the low-count-rate approximation ($R_i \ll 1/D_t$), Eq.~(\ref{eq:eta_lin}) is represented by the straight line:
+Setting $R_i = \bar{N}_i / t$ and using the low-count-rate approximation ($R_i \ll 1/D_t$), Eq.~(\ref{eq:zero_flux_efficiency}) is represented by the straight line:
 \begin{equation}
     \eta(R_i) = \eta_0 (1 - D_t R_i) = m R_i + q,
     \qquad m = -\eta_0 D_t,\quad q = \eta_0.

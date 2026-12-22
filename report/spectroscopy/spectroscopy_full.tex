@@ -56,6 +56,7 @@ detector when the laser reaches the corresponding frequency, which allows us to
 identify the resonance frequencies.
 
 \section{Doppler and sub-Doppler spectroscopy}
+\label{sec:doppler_theory}
 
 We also have to consider that the atoms in the gas are in thermal motion. As a
 consequence, an atom with velocity $\vec{v}$ sees a Doppler-shifted laser frequency,
@@ -94,10 +95,12 @@ $\sigma_D$ and its area $A = \int \kappa_{ge}(\omega_L)\, d\omega_L$. The gas
 temperature is proportional to the square of the width,
 \begin{equation}
   T = \frac{M c^2}{k_B\, \omega_{ge}^2}\, \sigma_D^2 ,
+  \label{eq:temp_theory}
 \end{equation}
 while the atomic density is proportional to the area,
 \begin{equation}
   n = \frac{2(2I+1)\,\varepsilon_0 \hbar c}{\pi\, \omega_{ge}\, S_{ge}}\, A ,
+  \label{eq:density_theory}
 \end{equation}
 where $M$ is the atomic mass, $I = 7/2$ is the nuclear spin and $S_{ge}$ is the line
 strength of the transition. The measured density is then compared with the value
@@ -305,7 +308,7 @@ Once the four peaks were visible, we framed all of them within a single ramp
 by adjusting the oscilloscope, and we saved both the AC and DC signals. In
 principle, the AC signal is useful because, with the offset removed, it allows
 a better vertical resolution of the oscilloscope; the actual comparison of the
-two channels and the choice made for the analysis are discussed in Section~3.4.1
+two channels and the choice made for the analysis are discussed in Section~\ref{subsec:raw_spectra}
 (``Raw acquired spectra and DC channel selection'').
 
 At this point, under these current and temperature conditions, we measured
@@ -592,8 +595,10 @@ From the relation derived in Section~\ref{sec:doppler_theory} (Eq.~\eqref{eq:den
     n_i = \frac{\mathcal{A}_{i,\omega}}{\pi L}\,\frac{16\,\varepsilon_0 \hbar c}{\omega_{ge}\, S_{ge}},
     \label{eq:density_inversion}
 \end{equation}
+\begin{sloppypar}
 where $\omega_{ge} = 2\pi(\nu_0 + \mu_i)$ is the transition angular frequency and $S_{ge} = c_F^2\,|\langle L_g \| e\vec{r} \| L_e \rangle|^2$ is the transition line strength with $|\langle L_g \| e\vec{r} \| L_e \rangle|^2 = 9\pi \varepsilon_0 \hbar c^3 \Gamma / \omega_{ge}^3$ ($\Gamma/2\pi = 4.5612\text{ MHz}$) and transition strength factors $c_F^2 = \{7/12,\, 5/12,\, 7/36,\, 7/12\}$.
 The uncertainty on each individual estimate is obtained by standard error propagation, combining the fit uncertainty on $\mathcal{A}_i$, the optical path length uncertainty $u(L) = 0.08\text{ cm}$ ($L = 7.50\text{ cm}$), and the local frequency-calibration uncertainty $u(m_p)/m_p$:
+\end{sloppypar}
 \begin{equation}
     \frac{u(n_i)}{n_i} = \sqrt{\left(\frac{u(\mathcal{A}_i)}{\mathcal{A}_i}\right)^2 + \left(\frac{u(L)}{L}\right)^2 + \left(\frac{u(m_p)}{m_p}\right)^2}.
     \label{eq:density_uncertainty}
