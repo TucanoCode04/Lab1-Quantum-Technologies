@@ -70,7 +70,7 @@ Figures 3.2, 4.3, 5.1 and 5.2 stay as they are. Their size and captions were adj
 
 # Part 1. Experiment I (BB84) and Chapter 1
 
-Pages: "p. N" is the number **printed** on the page. The file is `pages/p-(N+1).png` (example: printed p. 5 = `p-06.png`).
+Pages: "p. N" is the number **printed** on the page.
 Lines without a file name are in `bb84/bb84.tex`. "main.tex" is `Lab_of__Quantum_Technology_v2.tex`.
 "Kit manual" = Thorlabs EDU-QCRY1 manual, MTN005660-D02, Rev C, 1 Dec 2020 (text read). "Slides" = `2026_Qcomm_polito.pdf`.
 
@@ -89,8 +89,8 @@ Lines without a file name are in `bb84/bb84.tex`. "main.tex" is `Lab_of__Quantum
 - Now: 40.4%, 0%, 38.1% with no uncertainty.
 - Problem: slides 30-32 ("What will you evaluate? Uncertainties!") ask for them. Three digits with no uncertainty also suggest a precision that 21 events cannot give.
 - Calculation (binomial):
-  - sifting: sqrt(0.404*0.596/52) = 6.8% -> (40 +/- 7)%
-  - QBER with Eve: sqrt(0.381*0.619/21) = 10.6% -> (38 +/- 11)%; 95% Clopper-Pearson interval 18%-62%
+  - sifting: sqrt(0.404\*0.596/52) = 6.8% -> (40 +/- 7)%
+  - QBER with Eve: sqrt(0.381\*0.619/21) = 10.6% -> (38 +/- 11)%; 95% Clopper-Pearson interval 18%-62%
   - QBER without Eve: 0/21 does not mean "exactly 0": 95% one-sided upper limit = 1 - 0.05^(1/21) = 13.3%
 - Fix: add these values in the equations or in the next sentence, and one sentence in the theory: "The number of errors follows a binomial distribution, so the standard uncertainty is $\sqrt{Q(1-Q)/N_{\mathrm{comp}}}$." (For 0/21 this formula gives 0, so quote the upper limit instead.)
 
@@ -98,7 +98,7 @@ Lines without a file name are in `bb84/bb84.tex`. "main.tex" is `Lab_of__Quantum
 - Problem: the conclusion is right, but no calculation is shown.
 - Calculation:
   - sifting: expected 26 +/- 3.6; observed 21, i.e. 1.4 sigma; P(21 or fewer) = 10.6%
-  - Eve: expected 21*0.25 = 5.25 errors, sigma = sqrt(21*0.25*0.75) = 1.98; observed 8, i.e. 1.4 sigma; P(8 or more) = 13.0%
+  - Eve: expected 21\*0.25 = 5.25 errors, sigma = sqrt(21\*0.25\*0.75) = 1.98; observed 8, i.e. 1.4 sigma; P(8 or more) = 13.0%
 - Fix, line 377: "For 52 rounds the expected number of matching bases is $26 \pm 3.6$; the observed 21 is $1.4\sigma$ below, so it is statistically consistent with 50%." Line 812: "For 21 bits and an error probability of 0.25, the expected number of errors is $5.3 \pm 2.0$; the observed 8 is $1.4\sigma$ above it (probability of 8 or more errors: 13%)."
 
 **BB-04. Bob's random outcomes are unbalanced, and this is not mentioned** - pp. 7-8, 12, `bb84.tex:186, 188, 738, 816`
@@ -145,7 +145,7 @@ Lines without a file name are in `bb84/bb84.tex`. "main.tex" is `Lab_of__Quantum
 
 **BB-11. The most direct test of the theory is not reported** - pp. 11-12, lines 643-646, 736-738
 - Line 738 says different bases were "potentially introducing discrepancies", with no number. From your tables: in the 8 rounds with the same basis there are 0 errors; in the 13 rounds with different bases there are 8 errors (62%, expected 50%, i.e. 6.5 +/- 1.8).
-- This explains the 38.1%: Eve chose the wrong basis in 13/21 = 62% of the rounds (expected 50%), and Bob was wrong in 8/13 = 62% (expected 50%). 0.619*0.615 = 0.381.
+- This explains the 38.1%: Eve chose the wrong basis in 13/21 = 62% of the rounds (expected 50%), and Bob was wrong in 8/13 = 62% (expected 50%). 0.619\*0.615 = 0.381.
 - Fix, line 738: "All eight errors occurred in the 13 rounds in which Eve used the wrong basis, i.e. 62% of them, compared with the expected 50%."
 
 **BB-12. Eve's knowledge of the key is not reported** - p. 11, lines 643-646
@@ -432,7 +432,7 @@ Line numbers refer to `BackFlash/backflash.tex` unless another file is named.
 # Part 3. Experiment III, SPAD Characterization (Chapter 4) and Appendix A
 
 Page numbers are the ones printed on the page. The chapter is p. 22 to p. 32, the appendix p. 49 to p. 54, the bibliography p. 55.
-Line numbers refer to `snap/report_v2/SPAD/spad.tex` ("spad") and `spad_appendix.tex` ("app").
+Line numbers refer to `SPAD/spad.tex` ("spad") and `spad_appendix.tex` ("app").
 
 ## Summary
 
