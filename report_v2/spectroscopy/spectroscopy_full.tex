@@ -18,7 +18,7 @@ vapor density increases dramatically.
 
 \section{Theoretical Description}
 
-Our first assumption is to treat the cesium atom as a two-level system, with a
+As a first approximation, the cesium atom is treated as a two-level system, with a
 ground state $g$ and an excited state $e$, separated by a transition of angular
 frequency $\omega_{ge} = (E_e - E_g)/\hbar$. When the atom interacts with a
 laser of frequency $\omega_L$ close to $\omega_{ge}$, it can absorb a photon and
@@ -47,10 +47,10 @@ transitions (Figure~\ref{fig:levels}). In the weak-probe limit, each transition
 can be modeled as an effective two-level absorption line (whereas at higher
 intensities hyperfine optical pumping becomes relevant).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[scale=0.6]{./spectroscopy/Cesio_better.png}
-  \caption{Energy levels of the hyperfine structure of $^{133}$Cs for the D$_1$ line.}
+  \includegraphics[width=0.5\textwidth]{./spectroscopy/Cesio_better.png}
+  \caption{Energy levels of the hyperfine structure of $^{133}$Cs for the D$_1$ line. Level data from Ref.~\cite{steck}.}
   \label{fig:levels}
 \end{figure}
 
@@ -67,7 +67,7 @@ consequence, an atom with velocity $\vec{v}$ sees a Doppler-shifted laser freque
   \omega_L' = \omega_L - \vec{k}\cdot\vec{v} .
 \end{equation}
 Indeed, atoms moving toward the laser source absorb at a laser frequency lower than
-the resonance one, while atoms moving away from it absorb at a higher frequency.
+the resonance frequency, while atoms moving away from it absorb at a higher frequency.
 Therefore, only the velocity component along the beam contributes to the shift.
 Since this component follows a Maxwell--Boltzmann distribution, each transition is
 broadened into a Gaussian profile,
@@ -100,7 +100,7 @@ temperature is proportional to the square of the width,
   T = \frac{M c^2}{k_B\, \omega_{ge}^2}\, \sigma_D^2 ,
   \label{eq:temp_theory}
 \end{equation}
-while the atomic density is proportional to the area,
+while the atomic density is proportional to the area (see also Ref.~\cite{siddons2008} for the case of rubidium),
 \begin{equation}
   n = \frac{2(2I+1)\,\varepsilon_0 \hbar c}{\pi\, \omega_{ge}\, S_{ge}}\, A ,
   \label{eq:density_theory}
@@ -149,20 +149,19 @@ $I_{\mathrm{sat}}$. Nevertheless, in the experimental procedure $200\,\mu\mathrm
 served as a practical reference value to limit saturation, and at this stage
 the probe power remained below it.
 
-We designed our setup from the beginning to be suitable also for the
+The setup is shown in Figure~\ref{fig:setup}. We designed it from the beginning to be suitable also for the
 sub-Doppler measurement, since for the Doppler measurement it was sufficient to
 block the pump beam with a beam block. The setup therefore had to accommodate
 both beams. The probe was aligned by means of two mirrors so that it passed
-through the cesium cell and then impinged on the photodiode detector. The pump
+through the cesium cell and then impinged on the photodetector. The pump
 was instead directed by one mirror placed near the detector, so that it passed
 through the cesium cell along the same line as the probe, but in the opposite
 direction.
 
-% TODO: insert the picture of the setup and uncomment \includegraphics
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.6\textwidth]{./spectroscopy/Setup.jpg}
-    \caption{Experimental setup.}
+    \includegraphics[width=0.95\textwidth, trim=24bp 39bp 87bp 33bp, clip]{./spectroscopy/Setup.jpg}
+    \caption{Setup for Doppler and sub-Doppler spectroscopy: optical path (solid arrows) and electrical signals (dashed arrows).}
     \label{fig:setup}
 \end{figure}
 
@@ -194,9 +193,9 @@ and therefore
 \end{equation}
 where $T$ is expressed in kelvin and $R$ in ohm. The coefficients of the
 thermistor are reported in Table~\ref{tab:coefficients}.
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
-    \caption{Coefficients of the thermistor.}
+    \caption{Coefficients of the thermistor in Eq.~\eqref{eq:steinhart}, from the laser datasheet.}
     \label{tab:coefficients}
     \begin{tabular}{cc}
         \toprule
@@ -204,7 +203,7 @@ thermistor are reported in Table~\ref{tab:coefficients}.
         \midrule
         $A$ & $1.129241 \times 10^{-3}$ \\
         $B$ & $2.341077 \times 10^{-4}$ \\
-        $C$ & $0.87755 \times 10^{-7}$ \\
+        $C$ & $8.7755 \times 10^{-8}$ \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -248,10 +247,9 @@ $10\,\mathrm{mA}$ was enough to determine the slope, while from
 $25\,\mathrm{mA}$ to $75\,\mathrm{mA}$ we used a finer step of
 $5\,\mathrm{mA}$ to resolve the onset of laser emission.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  % TODO: verify filename (Polt_P_I.png vs. Plot_P_I.png)
-  \includegraphics[width=0.48\textwidth]{./spectroscopy/Polt_P_I.png}
+  \includegraphics[width=0.55\textwidth]{spectroscopy/figures/laser_power.pdf}
   \caption{Laser output power as a function of the injection current, with the
   fit and the threshold current (dashed line). Error bars: $0.1\,\mathrm{mA}$
   on the current and $3\%$ on the power.}
@@ -291,7 +289,7 @@ operating point, and therefore how wide the resulting frequency sweep is. It
 must be large enough for the four absorption peaks, which span about
 $10\,\mathrm{GHz}$, to be visible within the same ramp, while keeping the
 current above threshold and below the maximum limit. The frequency of the ramp
-sets instead how often the scan is repeated: it has to be high enough to give
+instead sets how often the scan is repeated: it has to be high enough to give
 a stable trace on the oscilloscope, but not so high as to distort the signal.
 
 With this setting, we observed the triangular shape on the oscilloscope, because
@@ -305,7 +303,7 @@ found the peaks at
     T_{\mathrm{laser}} \approx 29.7\,^{\circ}\mathrm{C} ,
     \label{eq:temp_res}
 \end{equation}
-and we kept the setup in that position.
+and these settings were kept.
 
 Once the four peaks were visible, we framed all of them within a single ramp
 by adjusting the oscilloscope, and we saved both the AC and DC signals. In
@@ -336,8 +334,8 @@ $T_{\mathrm{Cs}}$, measured with a thermometer:
     \label{eq:cell_parameters}
 \end{equation}
 
-Having completed the Doppler measurement, we next looked for the narrow
-Lorentzian peaks inside the Doppler-broadened absorption dips. To do this, we
+Having completed the Doppler measurement, we next looked for the
+Lamb dips. To do this, we
 removed the beam block obstructing the pump beam and used the degrees of freedom
 of the mirrors to obtain the best possible alignment between pump and probe,
 until the sub-Doppler effect became visible on the oscilloscope. At this point,
@@ -353,16 +351,13 @@ about $5\,^{\circ}\mathrm{C}$, we saved all the results. We recorded data at
 \subsection{Raw Acquired Spectra and DC Channel Selection}
 \label{subsec:raw_spectra}
 
-For each cell temperature investigated ($23\,^\circ\text{C}$, $29\,^\circ\text{C}$, $34\,^\circ\text{C}$, $39\,^\circ\text{C}$, and $44\,^\circ\text{C}$), two oscilloscope traces were recorded under identical laser operating conditions, modulation parameters, and trigger settings: a Doppler-broadened absorption spectrum (pump beam blocked) and a saturated-absorption (sub-Doppler) spectrum (counterpropagating pump beam unblocked). In both cases, the analysis was restricted to the descending branch of the triangular current modulation ramp ($t \approx 250.3\text{--}294.5\text{ ms}$). Along this ramp, decreasing the laser injection current reduces both the emitted optical power and the diode cavity temperature, which shortens the emission wavelength $\lambda$ and therefore sweeps the optical frequency $\nu = c/\lambda$ monotonically in the increasing direction.
+For each cell temperature investigated ($23\,^\circ\text{C}$, $29\,^\circ\text{C}$, $34\,^\circ\text{C}$, $39\,^\circ\text{C}$, and $44\,^\circ\text{C}$), two oscilloscope traces were recorded under identical laser operating conditions, modulation parameters, and trigger settings: a Doppler-broadened absorption spectrum (pump beam blocked) and a saturated-absorption (sub-Doppler) spectrum (counter-propagating pump beam unblocked). In both cases, the analysis was restricted to the descending branch of the triangular current modulation ramp ($t \approx 250.3\text{--}294.5\text{ ms}$). Along this ramp, decreasing the laser injection current reduces both the emitted optical power and the diode cavity temperature, which shortens the emission wavelength $\lambda$ and therefore sweeps the optical frequency $\nu = c/\lambda$ monotonically in the increasing direction.
 
-Figure~\ref{fig:raw_spectra} shows the raw photodetector voltage as a function of time for both the sub-Doppler and Doppler acquisitions at room temperature ($23\,^\circ\text{C}$), together with the fitted off-resonant baseline. Although the photodetector output was simultaneously recorded on an AC-coupled oscilloscope channel (\texttt{CH3}) in addition to the DC-coupled channel (\texttt{CH1}), the entire analysis was carried out using the DC signal alone. By applying a suitable vertical offset on \texttt{CH1}, both channels were operated at the exact same vertical scale ($50\text{ mV/div}$ for the $23\text{--}39\,^\circ\text{C}$ datasets and $100\text{ mV/div}$ for the $44\,^\circ\text{C}$ dataset), resulting in an identical vertical quantization step ($2\text{ mV}$ and $4\text{ mV}$, respectively). Combining AC and DC data would therefore have provided no gain in vertical resolution.
+Figure~\ref{fig:raw_spectra} shows the raw photodetector voltage as a function of time for both the sub-Doppler and Doppler acquisitions at room temperature ($23\,^\circ\text{C}$), together with the fitted off-resonant baseline. Although the photodetector output was simultaneously recorded on an AC-coupled oscilloscope channel (\texttt{CH3}) in addition to the DC-coupled channel (\texttt{CH1}), the entire analysis was carried out using the DC signal alone. By applying a suitable vertical offset on \texttt{CH1}, both channels were operated at the same vertical scale ($50\text{ mV/div}$ for the $23\text{--}39\,^\circ\text{C}$ datasets and $100\text{ mV/div}$ for the $44\,^\circ\text{C}$ dataset), resulting in an identical vertical quantization step ($2\text{ mV}$ and $4\text{ mV}$, respectively). Combining AC and DC data would therefore have provided no gain in vertical resolution.
 
 \begin{figure}[htbp]
     \centering
-    % INSERT PICTURE HERE: Raw descending-ramp voltage vs. time for both Sub-Doppler (top)
-    % and Doppler (bottom) spectra at 23 °C, with the quadratic baseline fit overlaid
-    % (e.g., plots/23C/1_raw_ramp_23C.png).
-    \includegraphics[width=0.88\textwidth]{../Spectroscopy/plots/23C/1_raw_ramp_23C.png}
+    \includegraphics[width=0.75\textwidth]{spectroscopy/figures/raw_ramp_23C.pdf}
     \caption{Raw DC photodetector voltage along the descending current ramp for the sub-Doppler (top) and Doppler (bottom) acquisitions at $23\,^\circ\text{C}$. The dashed red curves represent the second-order polynomial baselines fitted to the off-resonant regions.}
     \label{fig:raw_spectra}
 \end{figure}
@@ -387,14 +382,11 @@ where $\kappa(\omega_L)$ is the frequency-dependent absorption coefficient and $
     \ln T(\omega_L) = -\kappa(\omega_L)\, L.
     \label{eq:log_transmittance}
 \end{equation}
-Figure~\ref{fig:lnT_time} displays the resulting $\ln T(t)$ traces for both the sub-Doppler and Doppler spectra at $23\,^\circ\text{C}$, where the baseline sits flat at zero away from resonance and the four hyperfine absorption features appear as negative dips.
+Figure~\ref{fig:lnT_time} displays the resulting $\ln T(t)$ traces for both the sub-Doppler and Doppler spectra at $23\,^\circ\text{C}$, where the baseline is zero away from resonance and the four hyperfine absorption features appear as negative dips.
 
 \begin{figure}[htbp]
     \centering
-    % INSERT PICTURE HERE: Natural logarithm of normalized transmittance ln(T) = -K*L
-    % vs. time for both Sub-Doppler (top) and Doppler (bottom) spectra at 23 °C
-    % (e.g., plots/23C/2_lnT_vs_time_23C.png).
-    \includegraphics[width=0.88\textwidth]{../Spectroscopy/plots/23C/2_lnT_vs_time_23C.png}
+    \includegraphics[width=0.75\textwidth]{spectroscopy/figures/lnT_vs_time_23C.pdf}
     \caption{Logarithmic transmittance $\ln T(t) = -\kappa L$ as a function of time for the sub-Doppler (top) and Doppler (bottom) spectra at $23\,^\circ\text{C}$ after baseline normalization.}
     \label{fig:lnT_time}
 \end{figure}
@@ -417,15 +409,12 @@ where $c_0$ is a small residual baseline offset, $A_g$, $t_g$, and $\sigma_t$ ar
 
 \begin{figure}[htbp]
     \centering
-    % INSERT PICTURE HERE: 2x2 grid showing the four isolated sub-Doppler absorption dips
-    % fitted with the Gaussian + Lorentzian model (Eq. 4) and vertical dashed lines marking t0
-    % (e.g., plots/23C/3_subdoppler_fit_23C.png).
-    \includegraphics[width=0.92\textwidth]{../Spectroscopy/plots/23C/3_subdoppler_fit_23C.png}
+    \includegraphics[width=0.8\textwidth]{spectroscopy/figures/subdoppler_fit_23C.pdf}
     \caption{Individual Gaussian-plus-Lorentzian fits to the four saturated-absorption transitions at $23\,^\circ\text{C}$. The vertical green dashed lines indicate the extracted Lamb-dip centers $t_0$.}
     \label{fig:subdoppler_fits}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \caption{Extracted sub-Doppler Lamb-dip center times $t_0$ at $23\,^\circ\text{C}$ and corresponding $^{133}\text{Cs}$ $D_1$ reference frequency detunings $\Delta\nu_{\text{ref}}$ from the line centroid $\nu_0 = 335.116048807\text{ THz}$~\cite{steck}.}
     \label{tab:subdoppler_times}
@@ -444,7 +433,7 @@ where $c_0$ is a small residual baseline offset, $A_g$, $t_g$, and $\sigma_t$ ar
 \subsection{Local Per-Pair Time-to-Frequency Calibration}
 \label{subsec:freq_calibration}
 
-To convert the oscilloscope time axis into relative optical frequency detuning $\Delta\nu = \nu_L - \nu_0$, the known $^{133}\text{Cs}$ $D_1$ transition frequencies from Daniel A.\ Steck~\cite{steck} were used as absolute references (Table~\ref{tab:subdoppler_times}). Both the $F=4$ doublet ($F=4 \to F'=3,4$) and the $F=3$ doublet ($F=3 \to F'=3,4$) share the same excited-state hyperfine splitting between $F'=3$ and $F'=4$:
+To convert the oscilloscope time axis into relative optical frequency detuning $\Delta\nu = \nu_L - \nu_0$, the known $^{133}\text{Cs}$ $D_1$ transition frequencies from Ref.~\cite{steck} were used as absolute references (Table~\ref{tab:subdoppler_times}). Both the $F=4$ doublet ($F=4 \to F'=3,4$) and the $F=3$ doublet ($F=3 \to F'=3,4$) share the same excited-state hyperfine splitting between $F'=3$ and $F'=4$:
 \begin{equation}
     \Delta\nu_{\text{exc}} = (1.167680 \pm 0.000078)\text{ GHz}.
     \label{eq:excited_splitting}
@@ -488,11 +477,8 @@ Figure~\ref{fig:freq_calibrated} shows the resulting frequency-calibrated Dopple
 
 \begin{figure}[htbp]
     \centering
-    % INSERT PICTURE HERE: Frequency-calibrated Doppler spectrum at 23 °C (both doublets
-    % plotted against detuning \Delta\nu in GHz) with vertical dashed lines at the four
-    % Steck reference frequencies (e.g., plots/23C/4_raw_vs_freq_23C.png).
-    \includegraphics[width=0.90\textwidth]{../Spectroscopy/plots/23C/4_raw_vs_freq_23C.png}
-    \caption{Frequency-calibrated Doppler absorption spectrum of the $^{133}\text{Cs}$ $D_1$ line at $23\,^\circ\text{C}$ obtained via local per-pair linearization. The vertical dashed lines indicate the reference hyperfine transition detunings from~\cite{steck}, showing close agreement with the experimental absorption minima.}
+    \includegraphics[width=0.75\textwidth]{spectroscopy/figures/calibrated_23C.pdf}
+    \caption{Frequency-calibrated Doppler absorption spectrum of the $^{133}\text{Cs}$ $D_1$ line at $23\,^\circ\text{C}$ obtained via local per-pair linearization. Left: $F=4$ doublet; right: $F=3$ doublet. The vertical lines indicate the reference hyperfine transition detunings from Ref.~\cite{steck}, showing close agreement with the experimental absorption minima.}
     \label{fig:freq_calibrated}
 \end{figure}
 
@@ -531,9 +517,9 @@ while the peak absorption coefficient at line center is retrieved as $\kappa_{i,
 
 Allowing an independent width $\sigma_{D,i}$ for each transition makes it possible to inspect transition-dependent broadening effects across lines of different absorption strength. Figure~\ref{fig:gauss_fit_23C} shows the resulting double-Gaussian fits for both hyperfine doublets at $23\,^\circ\text{C}$, together with vertical dashed lines marking the reference transition detunings from~\cite{steck}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{../Spectroscopy/plots/23C/5_gauss_fit_23C.png}
+    \includegraphics[width=0.95\textwidth]{spectroscopy/figures/gauss_fit_23C.pdf}
     \caption{Per-pair double-Gaussian fits (solid red curves) to the calibrated Doppler absorption spectra $\ln T(\Delta\nu) = -\kappa L$ of the $^{133}\text{Cs}$ $D_1$ line at $23\,^\circ\text{C}$ for the $F=4$ (left) and $F=3$ (right) doublets. Vertical dashed lines indicate the reference detunings from~\cite{steck}.}
     \label{fig:gauss_fit_23C}
 \end{figure}
@@ -541,13 +527,13 @@ Allowing an independent width $\sigma_{D,i}$ for each transition makes it possib
 \subsection{Extracted Linewidths and Absorption Coefficients}
 \label{subsec:doppler_results}
 
-Table~\ref{tab:gauss_23C} lists the complete set of parameters extracted from the double-Gaussian fits at $23\,^\circ\text{C}$, including the fitted centers $\mu_i$, Gaussian standard deviations $\sigma_{D,i}$ (and corresponding full widths at half-maximum $\text{FWHM}_D = 2\sqrt{2\ln 2}\,\sigma_{D,i}$), integrated optical depths $\mathcal{A}_i$, and peak absorption coefficients $\kappa_{i,\text{peak}}$. The quoted uncertainties on $\sigma_{D,i}$ combine the fit covariance error with the local calibration-factor uncertainty $u(m_p)/m_p$ from Table~\ref{tab:calib_all_temps}, while the uncertainties on $\kappa_{i,\text{peak}}$ include the cell-length uncertainty $u(L) = 0.08\text{ cm}$.
+Table~\ref{tab:gauss_23C} lists the complete set of parameters extracted from the double-Gaussian fits at $23\,^\circ\text{C}$, including the fitted centers $\mu_i$, Gaussian standard deviations $\sigma_{D,i}$ (and corresponding full widths at half-maximum $\text{FWHM}_D = 2\sqrt{2\ln 2}\,\sigma_{D,i}$), integrated optical depths $\mathcal{A}_i$, and peak absorption coefficients $\kappa_{i,\text{peak}}$. The quoted uncertainties on $\sigma_{D,i}$ combine the fit uncertainty (from the covariance matrix) with the local calibration-factor uncertainty $u(m_p)/m_p$ from Table~\ref{tab:calib_all_temps}, while the uncertainties on $\kappa_{i,\text{peak}}$ include the cell-length uncertainty $u(L) = 0.08\text{ cm}$.
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \caption{Double-Gaussian fit parameters for the four $^{133}\text{Cs}$ $D_1$ hyperfine transitions at $23\,^\circ\text{C}$ ($\sigma_D^{\text{th}} = 152.15\text{ MHz}$). Statistical fit uncertainties on the integrated areas $\mathcal{A}_i$ are below $5 \times 10^{-5}\text{ GHz}$ (and below $10^{-4}\text{ GHz}$ on $\mu_i$ for $F=3 \to F'=4$).}
     \label{tab:gauss_23C}
-    \resizebox{\textwidth}{!}{%
+    \small
     \begin{tabular}{lccccc}
         \toprule
         Transition & $\mu_i$ (GHz) & $\sigma_{D,i}$ (MHz) & $\text{FWHM}_D$ (MHz) & $\mathcal{A}_i$ (GHz) & $\kappa_{i,\text{peak}}$ ($\text{m}^{-1}$) \\
@@ -558,32 +544,33 @@ Table~\ref{tab:gauss_23C} lists the complete set of parameters extracted from th
         $F=3 \to F'=3$ & $+4.4907 \pm 0.0001$ & $158.72 \pm 0.14$ & $373.76 \pm 0.32$ & $0.0431$ & $1.44 \pm 0.02$ \\
         $F=3 \to F'=4$ & $+5.6591 \pm 0.0001$ & $160.00 \pm 0.06$ & $376.77 \pm 0.15$ & $0.1041$ & $3.46 \pm 0.04$ \\
         \bottomrule
-    \end{tabular}}
+    \end{tabular}
 \end{table}
 
 Applying the same per-pair double-Gaussian procedure to all heated-cell acquisitions ($29\text{--}44\,^\circ\text{C}$) yields the summary reported in Table~\ref{tab:gauss_all_temps}. Two key trends emerge from the retrieved parameters:
 \begin{enumerate}
-    \item Rather than increasing monotonically with nominal cell temperature as $\sqrt{T}$, the mean linewidth remains nearly flat around $160\text{ MHz}$ and slightly decreases at $44\,^\circ\text{C}$ ($\bar{\sigma}_D = 159.47 \pm 4.60\text{ MHz}$), approaching the theoretical value $\sigma_D^{\text{th}}(44\,^\circ\text{C}) = 157.46\text{ MHz}$ within $+1.3\%$. As discussed in Section~\ref{subsec:temperature}, this behavior is consistent with probe-induced power broadening that progressively diminishes as the vapor becomes optically thicker at higher temperatures.
+    \item Rather than increasing monotonically with nominal cell temperature as $\sqrt{T}$, the mean linewidth remains nearly flat around $160\text{ MHz}$ and slightly decreases at $44\,^\circ\text{C}$ ($\bar{\sigma}_D = 159.5 \pm 4.6\text{ MHz}$), approaching the theoretical value $\sigma_D^{\text{th}}(44\,^\circ\text{C}) = 157.46\text{ MHz}$ within $+1.3\%$. As discussed in Section~\ref{subsec:temperature}, this behavior is consistent with probe-induced power broadening that progressively diminishes as the vapor becomes optically thicker at higher temperatures.
     \item Conversely, the peak absorption coefficients $\kappa_{i,\text{peak}}$ and integrated areas $\mathcal{A}_i$ grow strongly and monotonically with temperature across all four transitions, increasing by a factor of $5.5\text{--}5.9$ between $23\,^\circ\text{C}$ and $44\,^\circ\text{C}$ (raising the peak optical depth $\kappa L$ from $0.26\text{--}0.32$ at $23\,^\circ\text{C}$ to $1.52\text{--}1.88$ at $44\,^\circ\text{C}$ on the two strongest lines).
 \end{enumerate}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \caption{Summary of double-Gaussian Doppler widths $\sigma_{D,i}$ for each hyperfine transition, their four-line mean $\bar{\sigma}_D \pm \text{std}$, and representative peak absorption coefficients ($F=3 \to F'=4$) across all measured cell temperatures, compared with the theoretical Doppler width $\sigma_D^{\text{th}} = \nu_0\sqrt{k_B T / (M c^2)}$.}
     \label{tab:gauss_all_temps}
-    \resizebox{\textwidth}{!}{%
+    \small
+    \setlength{\tabcolsep}{4pt}
     \begin{tabular}{cccccccc}
         \toprule
         Nominal $T$ & $\sigma_D^{\text{th}}$ & $\sigma_D$ ($4\to 3$) & $\sigma_D$ ($4\to 4$) & $\sigma_D$ ($3\to 3$) & $\sigma_D$ ($3\to 4$) & $\bar{\sigma}_D \pm \text{std}$ & $\kappa_{\text{peak}}$ ($3\to 4$) \\
         ($^\circ\text{C}$) & (MHz) & (MHz) & (MHz) & (MHz) & (MHz) & (MHz) & ($\text{m}^{-1}$) \\
         \midrule
-        23 & 152.15 & $167.39 \pm 0.07$ & $152.74 \pm 0.09$ & $158.72 \pm 0.14$ & $160.00 \pm 0.06$ & $159.71 \pm 6.02$ & $3.46 \pm 0.04$ \\
-        29 & 153.69 & $168.39 \pm 0.05$ & $153.64 \pm 0.07$ & $160.67 \pm 0.12$ & $161.19 \pm 0.05$ & $160.97 \pm 6.03$ & $7.02 \pm 0.08$ \\
-        34 & 154.95 & $167.86 \pm 0.06$ & $152.91 \pm 0.09$ & $160.75 \pm 0.11$ & $160.26 \pm 0.05$ & $160.44 \pm 6.11$ & $10.00 \pm 0.11$ \\
-        39 & 156.21 & $165.66 \pm 0.04$ & $154.81 \pm 0.06$ & $161.13 \pm 0.09$ & $160.36 \pm 0.05$ & $160.49 \pm 4.45$ & $13.86 \pm 0.15$ \\
-        44 & 157.46 & $164.66 \pm 0.06$ & $153.64 \pm 0.09$ & $160.91 \pm 0.13$ & $158.67 \pm 0.06$ & $159.47 \pm 4.60$ & $20.27 \pm 0.22$ \\
+        23 & 152.15 & $167.39 \pm 0.07$ & $152.74 \pm 0.09$ & $158.72 \pm 0.14$ & $160.00 \pm 0.06$ & $159.7 \pm 6.0$ & $3.46 \pm 0.04$ \\
+        29 & 153.69 & $168.39 \pm 0.05$ & $153.64 \pm 0.07$ & $160.67 \pm 0.12$ & $161.19 \pm 0.05$ & $161.0 \pm 6.0$ & $7.02 \pm 0.08$ \\
+        34 & 154.95 & $167.86 \pm 0.06$ & $152.91 \pm 0.09$ & $160.75 \pm 0.11$ & $160.26 \pm 0.05$ & $160.4 \pm 6.1$ & $10.00 \pm 0.11$ \\
+        39 & 156.21 & $165.66 \pm 0.04$ & $154.81 \pm 0.06$ & $161.13 \pm 0.09$ & $160.36 \pm 0.05$ & $160.5 \pm 4.5$ & $13.86 \pm 0.15$ \\
+        44 & 157.46 & $164.66 \pm 0.06$ & $153.64 \pm 0.09$ & $160.91 \pm 0.13$ & $158.67 \pm 0.06$ & $159.5 \pm 4.6$ & $20.27 \pm 0.22$ \\
         \bottomrule
-    \end{tabular}}
+    \end{tabular}
 \end{table}
 
 These extracted integrated areas and Gaussian widths provide the direct inputs for the vapor density and temperature analysis presented in Section~\ref{sec:density_discussion}.
@@ -593,21 +580,21 @@ These extracted integrated areas and Gaussian widths provide the direct inputs f
 \subsection{Atomic Vapor Density}
 The integrated optical depths $\mathcal{A}_i$ extracted from the per-pair double-Gaussian fits in Section~\ref{sec:doppler_analysis} can now be used to determine the atomic density $n$ of the $^{133}\text{Cs}$ vapor, which represents the primary quantitative goal of the experiment.
 
-From the relation derived in Section~\ref{sec:doppler_theory} (Eq.~\eqref{eq:density_theory}), the atomic number density is proportional to the frequency-integrated absorption coefficient $A = \int \kappa_{ge}(\omega_L)\, d\omega_L$. Because our double-Gaussian fit is performed on $\ln T(\Delta\nu) = -\kappa(\Delta\nu)L$ in linear frequency (GHz), the fitted amplitude $\mathcal{A}_i = \int \kappa_i(\nu)L\,d\nu$ (Eq.~\eqref{eq:integrated_area}) relates to $A$ via $A = \mathcal{A}_{i,\omega}/L$, where $\mathcal{A}_{i,\omega} = 2\pi \times 10^9\,\mathcal{A}_i$. Substituting this into Eq.~\eqref{eq:density_theory} with nuclear spin $I = 7/2$ (so $2(2I+1) = 16$) yields an independent density estimate from each of the four hyperfine lines:
+From the relation given in Section~\ref{sec:doppler_theory} (Eq.~\eqref{eq:density_theory}), the atomic number density is proportional to the frequency-integrated absorption coefficient $A = \int \kappa_{ge}(\omega_L)\, d\omega_L$. Because our double-Gaussian fit is performed on $\ln T(\Delta\nu) = -\kappa(\Delta\nu)L$ in linear frequency (GHz), the fitted amplitude $\mathcal{A}_i = \int \kappa_i(\nu)L\,d\nu$ (Eq.~\eqref{eq:integrated_area}) relates to $A$ via $A = \mathcal{A}_{i,\omega}/L$, where $\mathcal{A}_{i,\omega} = 2\pi \times 10^9\,\mathcal{A}_i$. Substituting this into Eq.~\eqref{eq:density_theory} with nuclear spin $I = 7/2$ (so $2(2I+1) = 16$) yields an independent density estimate from each of the four hyperfine lines:
 \begin{equation}
     n_i = \frac{\mathcal{A}_{i,\omega}}{\pi L}\,\frac{16\,\varepsilon_0 \hbar c}{\omega_{ge}\, S_{ge}},
     \label{eq:density_inversion}
 \end{equation}
 \begin{sloppypar}
 where $\omega_{ge} = 2\pi(\nu_0 + \mu_i)$ is the transition angular frequency and $S_{ge} = c_F^2\,|\langle L_g \| e\vec{r} \| L_e \rangle|^2$ is the transition line strength with $|\langle L_g \| e\vec{r} \| L_e \rangle|^2 = 9\pi \varepsilon_0 \hbar c^3 \Gamma / \omega_{ge}^3$ ($\Gamma/2\pi = 4.5612\text{ MHz}$) and transition strength factors $c_F^2 = \{7/12,\, 5/12,\, 7/36,\, 7/12\}$.
-The uncertainty on each individual estimate is obtained by standard error propagation, combining the fit uncertainty on $\mathcal{A}_i$, the optical path length uncertainty $u(L) = 0.08\text{ cm}$ ($L = 7.50\text{ cm}$), and the local frequency-calibration uncertainty $u(m_p)/m_p$:
+The uncertainty on each individual estimate is obtained by standard propagation of uncertainty, combining the fit uncertainty on $\mathcal{A}_i$, the optical path length uncertainty $u(L) = 0.08\text{ cm}$ ($L = 7.50\text{ cm}$), and the local frequency-calibration uncertainty $u(m_p)/m_p$:
 \end{sloppypar}
 \begin{equation}
     \frac{u(n_i)}{n_i} = \sqrt{\left(\frac{u(\mathcal{A}_i)}{\mathcal{A}_i}\right)^2 + \left(\frac{u(L)}{L}\right)^2 + \left(\frac{u(m_p)}{m_p}\right)^2}.
     \label{eq:density_uncertainty}
 \end{equation}
 
-To benchmark the experimental densities, theoretical equilibrium values were computed from the empirical vapor-pressure relations of J.~B.~Taylor and I.~Langmuir~\cite{taylor_langmuir} for solid ($T < 302\text{ K}$) and liquid ($T > 302\text{ K}$) cesium reservoirs:
+To benchmark the experimental densities, theoretical equilibrium values were computed from the empirical vapor-pressure relations of Taylor and Langmuir~\cite{taylor_langmuir} for solid ($T < 302\text{ K}$) and liquid ($T > 302\text{ K}$) cesium reservoirs:
 \begin{align}
     \log_{10} P_S &= 12.6709 - 1.00\,\log_{10} T - \frac{4150}{T} & &(T < 302\text{ K}), \label{eq:tl_solid} \\
     \log_{10} P_L &= 13.178 - 1.35\,\log_{10} T - \frac{4041}{T} & &(T > 302\text{ K}), \label{eq:tl_liquid}
@@ -620,7 +607,7 @@ where $P_{S,L}$ is in Pascals and $T$ is the absolute temperature in Kelvin. Ass
 
 Table~\ref{tab:density_23C} lists the four independent density estimates obtained at room temperature ($23\,^\circ\text{C}$), while Table~\ref{tab:density_temp_all} compares the mean experimental density $n_{\text{mean}} \pm \text{std}$ (averaged over all four transitions) with the Taylor--Langmuir prediction $n_{\text{th}}$ across all five measured temperatures.
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \caption{Independent atomic vapor density estimates $n_i$ retrieved from each of the four $^{133}\text{Cs}$ $D_1$ hyperfine transitions at $23\,^\circ\text{C}$, compared with the ideal-gas Taylor--Langmuir value $n_{\text{th}}(23\,^\circ\text{C}) = 3.755 \times 10^{10}\text{ cm}^{-3}$.}
     \label{tab:density_23C}
@@ -628,12 +615,12 @@ Table~\ref{tab:density_23C} lists the four independent density estimates obtaine
         \toprule
         Transition & Strength factor $c_F^2$ & Experimental density $n_i$ ($\text{cm}^{-3}$) \\
         \midrule
-        $F=4 \to F'=3$ & $7/12$  & $(5.886 \pm 0.063) \times 10^{9}$ \\
-        $F=4 \to F'=4$ & $5/12$  & $(4.416 \pm 0.047) \times 10^{9}$ \\
-        $F=3 \to F'=3$ & $7/36$  & $(5.758 \pm 0.062) \times 10^{9}$ \\
-        $F=3 \to F'=4$ & $7/12$  & $(4.636 \pm 0.049) \times 10^{9}$ \\
+        $F=4 \to F'=3$ & $7/12$  & $(5.89 \pm 0.06) \times 10^{9}$ \\
+        $F=4 \to F'=4$ & $5/12$  & $(4.42 \pm 0.05) \times 10^{9}$ \\
+        $F=3 \to F'=3$ & $7/36$  & $(5.76 \pm 0.06) \times 10^{9}$ \\
+        $F=3 \to F'=4$ & $7/12$  & $(4.64 \pm 0.05) \times 10^{9}$ \\
         \midrule
-        \multicolumn{2}{l}{\textbf{Mean $\pm$ standard deviation ($n_{\text{mean}} \pm \text{std}$)}} & $\mathbf{(5.174 \pm 0.755) \times 10^{9}}$ \\
+        \multicolumn{2}{l}{\textbf{Mean $\pm$ standard deviation ($n_{\text{mean}} \pm \text{std}$)}} & $\mathbf{(5.17 \pm 0.76) \times 10^{9}}$ \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -645,34 +632,34 @@ Table~\ref{tab:density_23C} lists the four independent density estimates obtaine
     \begin{tabular}{ccccc}
         \toprule
         Nominal $T$ & $P_{\text{th}}$ & $n_{\text{th}}$ & $n_{\text{mean}} \pm \text{std}$ & Ratio \\
-        ($^\circ\text{C}$) & (Pa) & ($\text{cm}^{-3}$) & ($\text{cm}^{-3}$) & $n_{\text{mean}}/n_{\text{th}}$ \\
+        ($^\circ\text{C}$) & ($10^{-4}$ Pa) & ($10^{10}\text{ cm}^{-3}$) & ($10^{10}\text{ cm}^{-3}$) & $n_{\text{mean}}/n_{\text{th}}$ \\
         \midrule
-        23 & $1.535 \times 10^{-4}$ & $3.755 \times 10^{10}$ & $(5.174 \pm 0.755) \times 10^{9}$  & $0.138$ \\
-        29 & $2.855 \times 10^{-4}$ & $6.843 \times 10^{10}$ & $(1.073 \pm 0.164) \times 10^{10}$ & $0.157$ \\
-        34 & $4.609 \times 10^{-4}$ & $1.087 \times 10^{11}$ & $(1.514 \pm 0.236) \times 10^{10}$ & $0.139$ \\
-        39 & $7.327 \times 10^{-4}$ & $1.700 \times 10^{11}$ & $(2.062 \pm 0.294) \times 10^{10}$ & $0.121$ \\
-        44 & $1.147 \times 10^{-3}$ & $2.620 \times 10^{11}$ & $(2.955 \pm 0.430) \times 10^{10}$ & $0.113$ \\
+        23 & \phantom{0}$1.535$ & \phantom{0}$3.755$ & $0.517 \pm 0.076$ & $0.138$ \\
+        29 & \phantom{0}$2.855$ & \phantom{0}$6.843$ & $1.07 \pm 0.16$ & $0.157$ \\
+        34 & \phantom{0}$4.609$ & $10.87$ & $1.51 \pm 0.24$ & $0.139$ \\
+        39 & \phantom{0}$7.327$ & $17.00$ & $2.06 \pm 0.29$ & $0.121$ \\
+        44 & $11.47$ & $26.20$ & $2.96 \pm 0.43$ & $0.113$ \\
         \bottomrule
     \end{tabular}
 \end{table}
 
 Two clear physical conclusions emerge from Tables~\ref{tab:density_23C} and~\ref{tab:density_temp_all} and from the comparison plot in Figure~\ref{fig:density_vs_temp}:
 \begin{enumerate}
-    \item \textbf{Systematic underestimation and transition-to-transition spread:} across all five temperatures, the experimental densities lie systematically below the ideal-gas Taylor--Langmuir prediction by a nearly constant factor of $\sim 6\text{--}9$ (weighted mean scaling factor $\alpha = 0.129 \pm 0.009$). In addition, the two transitions ending on $F'=3$ ($F=4 \to 3$ and $F=3 \to 3$) consistently yield higher values than those ending on $F'=4$ ($F=4 \to 4$ and $F=3 \to 4$).
+    \item \textbf{Systematic underestimation and transition-to-transition spread:} across all five temperatures, the experimental densities lie systematically below the ideal-gas Taylor--Langmuir prediction by a nearly constant factor of $\sim 6\text{--}9$ (weighted mean scaling factor $\alpha = 0.129 \pm 0.009$). In addition, the two transitions ending on $F'=3$ ($F=4 \to F'=3$ and $F=3 \to F'=3$) consistently yield higher values than those ending on $F'=4$ ($F=4 \to F'=4$ and $F=3 \to F'=4$).
 
     Both effects are mainly attributed to probing the vapor outside the weak-probe regime. Equation~\eqref{eq:density_theory} assumes that the probe intensity is much smaller than the saturation intensity ($I \ll I_{\text{sat}}$, where $I_{\text{sat}} = \frac{\pi}{3}\frac{hc}{\lambda^3\tau}$ for an ideal two-level transition~\cite{foot} and $I_{\text{sat}} \approx 2.5\text{ mW/cm}^2$ for isotropic light on the $^{133}\text{Cs}$ $D_1$ line~\cite{steck}). When $I \gtrsim I_{\text{sat}}$, the absorption coefficient is reduced according to~\cite{foot}
     \begin{equation}
         \kappa(\omega, I) = \frac{N\,\sigma(\omega)}{1 + I / I_s(\omega)},
         \label{eq:saturated_kappa}
     \end{equation}
-    because a significant fraction of atoms is pumped into the excited state and no longer contributes to absorption. In a multi-level alkali atom such as $^{133}\text{Cs}$, this two-level saturation is further reinforced by \emph{hyperfine optical pumping}: atoms excited from one ground state hyperfine level ($F=3$ or $F=4$) can spontaneously decay into the other, off-resonant ground state level, depleting the absorbing population during their transit across the beam. Because the probability of decaying into the dark ground state differs between $F'=3$ and $F'=4$, this accounts for the systematic spread among the four transitions in Table~\ref{tab:density_23C}.
+    because a significant fraction of atoms is pumped into the excited state and no longer contributes to absorption. In a multi-level alkali atom such as $^{133}\text{Cs}$, this two-level saturation is further reinforced by \emph{hyperfine optical pumping}: atoms excited from one ground state hyperfine level ($F=3$ or $F=4$) can spontaneously decay into the other, off-resonant ground-state level, depleting the absorbing population during their transit across the beam. Because the probability of decaying into the dark ground state differs between $F'=3$ and $F'=4$, this accounts for the systematic spread among the four transitions in Table~\ref{tab:density_23C}.
 
     \item \textbf{Faithful exponential temperature scaling:} despite the overall attenuation offset $\alpha$, the experimental vapor density grows monotonically by a factor of $5.71$ from $23\,^\circ\text{C}$ to $44\,^\circ\text{C}$ (compared to $6.98$ theoretically), closely reproducing the exponential trend predicted by the Taylor--Langmuir equations. As shown in Figure~\ref{fig:density_vs_temp}, the experimental points run parallel to the ideal curve on a semi-logarithmic scale and agree within uncertainties with the rescaled theoretical curve $\alpha\,n_{\text{th}}(T)$ across the entire temperature range. Because $n_i$ depends on the \emph{total integrated area} of the absorption dip rather than on $\sigma_D$ alone, the exponential rise of the atomic density dominates the trend and makes vapor density a far more robust observable than Doppler thermometry.
 \end{enumerate}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.98\textwidth]{../Spectroscopy/density_vs_temperature.png}
+    \includegraphics[width=0.98\textwidth]{spectroscopy/figures/density_vs_temperature.pdf}
     \caption{Experimental $^{133}\text{Cs}$ vapor density $n_{\text{mean}} \pm \text{std}$ as a function of nominal cell temperature compared with the ideal-gas Taylor--Langmuir prediction (Eqs.~\eqref{eq:tl_solid}--\eqref{eq:ideal_gas}). Left: semi-logarithmic plot highlighting the nearly constant attenuation factor ($\alpha = 0.129$) and parallel exponential growth. Right: linear-scale comparison between experimental data and the rescaled theoretical curve $\alpha\,n_{\text{th}}(T)$.}
     \label{fig:density_vs_temp}
 \end{figure}
@@ -688,23 +675,22 @@ From each Gaussian standard deviation $\sigma_{D,i}$ extracted by the per-pair d
 
 The resulting Doppler temperatures retrieved from all four hyperfine transitions, together with their four-line average $T_{\text{mean}} \pm \text{std}$ and deviation from the nominal cell temperature, are summarized in Table~\ref{tab:doppler_temps}.
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
-    \caption{Spectroscopic vapor temperatures retrieved from the per-pair double-Gaussian widths $\sigma_{D,i}$ for all four $^{133}\text{Cs}$ $D_1$ transitions, their mean $T_{\text{mean}} \pm \text{std}$, and the deviation from the nominal cell temperature across all five datasets.}
+    \caption{Spectroscopic vapor temperatures retrieved from the per-pair double-Gaussian widths $\sigma_{D,i}$ for all four $^{133}\text{Cs}$ $D_1$ transitions, their mean $T_{\text{mean}} \pm \text{std}$, and the deviation from the nominal cell temperature across all five datasets. All temperatures are in $^\circ\text{C}$.}
     \label{tab:doppler_temps}
-    \resizebox{\textwidth}{!}{%
+    \small
     \begin{tabular}{ccccccc}
         \toprule
         Nominal $T$ & $T$ ($4\to 3$) & $T$ ($4\to 4$) & $T$ ($3\to 3$) & $T$ ($3\to 4$) & $T_{\text{mean}} \pm \text{std}$ & $T_{\text{mean}} - T_{\text{nom}}$ \\
-        ($^\circ\text{C}$) & ($^\circ\text{C}$) & ($^\circ\text{C}$) & ($^\circ\text{C}$) & ($^\circ\text{C}$) & ($^\circ\text{C}$) & ($^\circ\text{C}$) \\
         \midrule
-        23 & $85.27 \pm 0.28$ & $25.29 \pm 0.38$ & $49.12 \pm 0.53$ & $54.34 \pm 0.26$ & $53.51 \pm 24.67$ & $+30.51$ \\
-        29 & $89.60 \pm 0.22$ & $28.84 \pm 0.30$ & $57.09 \pm 0.48$ & $59.20 \pm 0.22$ & $58.68 \pm 24.83$ & $+29.68$ \\
-        34 & $87.29 \pm 0.24$ & $25.95 \pm 0.33$ & $57.39 \pm 0.45$ & $55.39 \pm 0.20$ & $56.51 \pm 25.06$ & $+22.51$ \\
-        39 & $77.91 \pm 0.18$ & $33.43 \pm 0.26$ & $58.99 \pm 0.39$ & $55.82 \pm 0.18$ & $56.53 \pm 18.23$ & $+17.53$ \\
-        44 & $73.68 \pm 0.25$ & $28.82 \pm 0.37$ & $58.07 \pm 0.54$ & $48.92 \pm 0.22$ & $52.37 \pm 18.74$ & $+8.37$ \\
+        23 & $85.3 \pm 0.3$ & $25.3 \pm 0.4$ & $49.1 \pm 0.5$ & $54.3 \pm 0.3$ & $53.5 \pm 24.7$ & $+30.5$ \\
+        29 & $89.6 \pm 0.2$ & $28.8 \pm 0.3$ & $57.1 \pm 0.5$ & $59.2 \pm 0.2$ & $58.7 \pm 24.8$ & $+29.7$ \\
+        34 & $87.3 \pm 0.2$ & $26.0 \pm 0.3$ & $57.4 \pm 0.5$ & $55.4 \pm 0.2$ & $56.5 \pm 25.1$ & $+22.5$ \\
+        39 & $77.9 \pm 0.2$ & $33.4 \pm 0.3$ & $59.0 \pm 0.4$ & $55.8 \pm 0.2$ & $56.5 \pm 18.2$ & $+17.5$ \\
+        44 & $73.7 \pm 0.3$ & $28.8 \pm 0.4$ & $58.1 \pm 0.5$ & $48.9 \pm 0.2$ & $52.4 \pm 18.7$ & $+8.4$ \\
         \bottomrule
-    \end{tabular}}
+    \end{tabular}
 \end{table}
 
 Two notable discrepancies emerge from Table~\ref{tab:doppler_temps}: (i) at room temperature ($23\,^\circ\text{C}$), the extracted widths overestimate the vapor temperature ($T_{\text{mean}} = 53.5\,^\circ\text{C}$, with individual lines ranging from $25.3\,^\circ\text{C}$ to $85.3\,^\circ\text{C}$), and (ii) across the $23\text{--}44\,^\circ\text{C}$ heating series, $T_{\text{mean}}$ does not increase monotonically, instead peaking at $58.7\,^\circ\text{C}$ ($29\,^\circ\text{C}$ nominal) and decreasing to $52.4\,^\circ\text{C}$ at $44\,^\circ\text{C}$. Both features are physically consistent with the saturation regime already identified in the density analysis:

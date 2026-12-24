@@ -27,6 +27,10 @@
 
 % Float placement
 \usepackage{float}
+\usepackage{placeins} % \FloatBarrier in the appendix
+
+% References: prints also DOI and URL
+\usepackage[numbers,sort&compress]{natbib}
 
 % Hyperlinks
 \usepackage[hidelinks]{hyperref}
@@ -74,9 +78,9 @@
 \renewcommand{\lstlistingname}{Listing}
 
 % Highlight matching measurement bases
-\newcolumntype{Y}{>{\columncolor{yellow!18}}c}
+\newcolumntype{Y}{>{\columncolor{yellow!40}}c}
 % Highlight discrepancies between Alice and Bob
-\newcolumntype{E}{>{\columncolor{red!12}}c}
+\newcolumntype{E}{>{\columncolor{red!25}}c}
 
 
 \setlength{\parindent}{0pt}
@@ -95,9 +99,11 @@
     \vspace*{0.5cm}
     \includegraphics[width=0.3\textwidth]{logopoli.png}\par
     \vspace{1cm}
-    {\LARGE\scshape Laboratory of Quantum Technology\par}
+    {\LARGE\scshape Labs of Quantum Technologies\par}
     \vspace{0.8cm}
     {\large A.A. 2026-2027\par}
+    \vspace{0.3cm}
+    {\large Group 2\par}
     \vspace{0.5cm}
     \rule{\textwidth}{0.6pt}\par
     \vspace{0.2cm}
@@ -114,6 +120,7 @@
     \makebox[0.6\textwidth]{Riola Leonardo Antonio\dotfill S353851}\par
     }
     \vfill
+    {\large 23 December 2026\par}
 \end{titlepage}
 \pagenumbering{arabic}
 
@@ -158,6 +165,7 @@ The density and the temperature of a cesium gas contained in a glass cell are de
 \appendix
 \include{SPAD/spad_appendix}
 
-\bibliographystyle{unsrt}
+\bibliographystyle{unsrtnat}
+\setlength{\bibsep}{4pt}
 \bibliography{references,qt_references}
 \end{document}

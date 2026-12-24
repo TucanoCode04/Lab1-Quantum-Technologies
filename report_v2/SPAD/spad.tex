@@ -7,27 +7,27 @@ In this experiment, we will focus on characterizing the performance of a Single-
 
 \subsection{Theoretical Concept}
 To implement the BB84 protocol, a detector capable of registering individual photons is required.
-A commonly used device is the SPAD (Single Photon Avalanche Diode), a semiconductor photodiode
-reverse-biased above its breakdown voltage. When the photon is absorbed in the active region, it can create an electron-hole pair. The resulting charge carriers are accelerated by the strong
+A commonly used device is the SPAD, a semiconductor photodiode
+reverse-biased above its breakdown voltage~\cite{migdall2013}. When a photon is absorbed in the active region, it can create an electron-hole pair. The resulting charge carriers are accelerated by the strong
 electric field in the multiplication region. Here,
 the electric field is at its maximum and the carriers are accelerated so much that they trigger a self-sustaining impact
-ionization avalanche. This translates into a macroscopic output current, making us able to detect the
-single photon.
+ionization avalanche. This translates into a macroscopic output current, which makes the
+single photon detectable (Figure~\ref{fig:spad_avalanche_spad}).
 
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.4\linewidth]
         {SPAD/figures/Spad_physics.png}
-    \caption{Comparison of avalanche multiplication in linear APD operation (top) and Geiger-mode SPAD operation (bottom).}
+    \caption{Comparison of avalanche multiplication in linear APD operation (top) and Geiger-mode SPAD operation (bottom). From the course slides~\cite{course_slides}.}
     \label{fig:spad_avalanche_spad}
 \end{figure}
 
-The SPAD however is not an ideal photo-detector, but it exhibits the following characteristics that reduce its performance:
+However, the SPAD is not an ideal photodetector: it exhibits the following characteristics that reduce its performance~\cite{migdall2013}:
 
 \begin{itemize}
 
-    \item \textbf{Geiger Mode and Quenching:} The SPAD works in Geiger Mode. Since the arrival of a single photon can trigger a macroscopic avalanche current, any subsequent photon arriving during the avalanche has no additional measurable effect, meaning the device cannot count the exact number of simultaneous photons. 
+    \item \textbf{Geiger Mode and Quenching:} The SPAD works in Geiger mode. Since the arrival of a single photon can trigger a macroscopic avalanche current, any subsequent photon arriving during the avalanche has no additional measurable effect, meaning the device cannot count the exact number of simultaneous photons. 
         For this reason, a quenching circuit (often a passive circuit using a resistor) is necessary to stop the avalanche by decreasing the voltage below the breakdown threshold, and then restore the overvoltage.
         During quenching and resetting, the detector is temporarily unable to register new photons. This dead time sets an upper limit on the achievable count rate.
 
@@ -41,26 +41,26 @@ The SPAD however is not an ideal photo-detector, but it exhibits the following c
 \end{itemize}
 
 \subsection{Detection Efficiency}
-A core characteristic for the SPAD is the \textbf{Detection Efficiency}. It is defined as the probability that an incident photon successfully produces a click. This has a lot of relevance for the QKD protocols because they need the information to be always transmitted correctly. The aim of our experiment was to measure the detection efficiency of a given SPAD.
+A key characteristic of the SPAD is the \emph{detection efficiency}. It is defined as the probability that an incident photon successfully produces a click~\cite{bienfang2023}. This has a lot of relevance for the QKD protocols because they need the information to be always transmitted correctly. The aim of our experiment was to measure the detection efficiency of a given SPAD.
 
 \subsubsection{Substitution Method}
-To determine the detection efficiency, we used the \textbf{Substitution Method}, which compares the count rate of the DUT with the optical power of a proportional reference laser beam. Optical power is chosen as the reference quantity because its unit (the watt) is a derived SI unit, allowing traceability to the SI through a known primary standard, whereas the ``number of photons'' is not. The theoretical scheme is depicted in Figure~\ref{fig:substitution_method2}
+To determine the detection efficiency, we used the \emph{substitution method}~\cite{lopez2020,migdall2002}, which compares the count rate of the DUT with the optical power of a proportional reference laser beam. Optical power is chosen as the reference quantity because its unit (the watt) is a derived SI unit, allowing traceability to the SI through a known primary standard, whereas the ``number of photons'' is not. The theoretical scheme is depicted in Figure~\ref{fig:substitution_method2}.
 \begin{figure}[htbp]%eventualmente toglierla e riferirsi alla prima immagine
     \centering
     \includegraphics[width=0.5\linewidth]
         {SPAD/figures/Ideal_Setup.png}
-    \caption{Theoretical setup for SPAD detection efficiency characterization using the substitution method.}
+    \caption{Theoretical setup for SPAD detection efficiency characterization using the substitution method. The SI-traceable reference is the power meter. From the course slides~\cite{course_slides}.}
     \label{fig:substitution_method2}
 \end{figure}
 
-A continuous laser beam is emitted by a laser and split into two paths. One goes to a reference power meter and the other one goes to a Variable Optical Attenuator (VOA) which reduces the power to a low single-photon flux, whose output will go to the Device Under Test (DUT) which is the SPAD.
+A continuous-wave laser beam is split into two paths. One path goes to a reference power meter; the other goes to a Variable Optical Attenuator (VOA), which reduces the power to the single-photon level, and then to the Device Under Test (DUT), i.e., the SPAD.
 
 The DUT provides the number of clicks of the detected photons, while the power meter measures the corresponding power that is used as a reference. After obtaining the number of photons detected and the corresponding power measured, the efficiency is calculated by Eq.~\eqref{eq:spad_efficiency2}:
 \begin{equation}%eventualmente toglierla e fare riferimento a quella nell'introduzione
     \eta\left(\lambda, \frac{N}{t}\right)
     =
     \frac{hc\,(N-N_{\mathrm{env}})}
-    {\lambda t \tau C\,(P-P_{\mathrm{env}})}
+    {\lambda t \tau C\,(P-P_{\mathrm{env}})},
     \label{eq:spad_efficiency2}
 \end{equation}
 
@@ -77,26 +77,26 @@ where:
 \end{itemize}
 
 \subsubsection{Zero-Flux Efficiency}
-The detection efficiency always tends to decrease with respect to the incident photon rate, since more photons arrive during the detector dead time. The \textbf{Zero-flux efficiency} ($\eta_0$) is then defined as the value of the detection efficiency when the photon flux tends to zero. So it is also an upper limit for the DUT's efficiency.
+The detection efficiency decreases as the incident photon rate increases, since more photons arrive during the detector dead time. The \emph{zero-flux efficiency} ($\eta_0$) is then defined as the value of the detection efficiency when the photon flux tends to zero~\cite{bienfang2023}. It is therefore also an upper limit for the DUT's efficiency.
 
-If the incident photon rate is significantly lower than the maximum detection rate ($\frac{N}{t} \ll \frac{1}{D_t}$) then the behavior of the efficiency with respect to the photon rate can be approximated as linear and follow Eq.~\eqref{eq:zero_flux_efficiency_spad} below.
+If the incident photon rate is significantly lower than the maximum detection rate ($\frac{N}{t} \ll \frac{1}{D_t}$) the behavior of the efficiency with respect to the photon rate is approximately linear and follows Eq.~\eqref{eq:zero_flux_efficiency_spad} below.
 
 \begin{equation}
     \eta\left(\lambda,\frac{N}{t}\right)
     =
     \eta_0(\lambda)
-    \left(1-\frac{D_t N}{t}\right)
+    \left(1-\frac{D_t N}{t}\right),
     \label{eq:zero_flux_efficiency_spad}
 \end{equation}
 
 where $D_t$ represents the detector dead time. This relation holds under non-paralyzable dead-time considerations and neglecting background contributions, and it can be exploited as a linear fit for the experimental data: by measuring the detection efficiency at different count rates, $\eta_0(\lambda)$ can be estimated from the intercept of the fit in the low-count-rate regime.
 
 \section{Experimental Setup}
-The experimental setup used to perform the experiment is slightly different from the theoretical one. In particular, we were provided with a beam splitter to split the two paths and some fixed attenuations. The full explanation of the components is in the next section while the full scheme is depicted in Figure~\ref{fig:final_scheme}.
+The experimental setup used to perform the experiment is slightly different from the theoretical one. In particular, we were provided with a beam splitter to split the two paths and some fixed attenuators. The components are described in Section~\ref{subsec:spad_instr}, while the full scheme is depicted in Figure~\ref{fig:final_scheme}.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.75\linewidth]
+    \includegraphics[width=0.9\linewidth]
         {SPAD/figures/Setup.jpeg}
     \caption{Experimental setup for SPAD detection efficiency characterization using the substitution method.}
     \label{fig:final_scheme}
@@ -104,55 +104,56 @@ The experimental setup used to perform the experiment is slightly different from
 
 
 \subsection{Instrumentation}
-Here the instruments used to perform the experiment are reported:
+\label{subsec:spad_instr}
+The following instruments were used:
 \begin{itemize}
 %TODO mancano il tipo specifico di dispositivo che è stato usato. 
 %TODO (Samuele): PROBABILMENTE è un InGaAs/InP free-running SPAD (dice Gemini che al 99% è cosi) 
-    \item \textbf{SPAD:} It was a multi-channel single photon avalanche diode. Its dead time was on the order of $10\,\mu\text{s}$, so its upper limit for the count rate was about $100\,\text{kcps}$.
-    \item \textbf{Laser:} The laser for our experiment generates a beam with a wavelength of $1550\,\text{nm}$ with a type B uncertainty of $0.1\,\text{nm}$, which corresponds to near infrared (NIR) in the electromagnetic spectrum. The emitted beam has a power in the order of milliwatts (mW), so it must be attenuated before going into the single photon detector.
-    \item \textbf{Beam Splitter 99:1:} The beam splitter was composed of two inputs and two outputs. Its aim was to split the power of the laser beam, channeling the two parts one to the power meter ($99\%$) and the other to the DUT ($1\%$, providing $20\,\text{dB}$ of attenuation). Since we needed just one input fiber to connect the laser, the other one was covered by an optical terminator.
-    \item \textbf{Power meter:} This was the power meter used as a reference for the efficiency calculation. According to its specifications it works in the linear regime up to $5\,\text{mW}$, however we decided to work well below that limit in order to avoid non-linear behavior when close to the limit.
-    \item \textbf{Variable optical attenuator:} Our VOA reached up to $60\,\text{dB}$ of attenuation. Like in the theoretical scheme we put it in the DUT path.
-    \item \textbf{Fixed attenuators:} The attenuation provided by the VOA (up to $60\,\text{dB}$) and the beam splitter ($20\,\text{dB}$) alone wasn't enough to reach the single-photon regime, so we also needed fixed attenuators ($25\,\text{dB}$ on the DUT path), as well as fixed attenuation to keep the power meter well inside its linear regime.%TODO la motivazione è un po' strana, perchè è quella che ci ha dato il tipo quando ha elencato tutti i materiali, però non menzionava l'attenuazione del beam splitter. inoltre gli attenuatori sono usati anche per il power meter
+    \item \textbf{SPAD:} A multi-channel single-photon avalanche diode. Its dead time was on the order of $10\,\mu\text{s}$, so its upper limit for the count rate was about $100\,\text{kcps}$.
+    \item \textbf{Laser:} The laser for our experiment generated a beam with a wavelength of $1550\,\text{nm}$ with a Type-B uncertainty of $0.1\,\text{nm}$, which corresponds to near infrared (NIR) in the electromagnetic spectrum. The emitted beam had a power on the order of milliwatts (mW), so it had to be attenuated before reaching the single-photon detector.
+    \item \textbf{Beam Splitter 99:1:} The beam splitter had two inputs and two outputs. Its aim was to split the power of the laser beam, channeling the two parts one to the power meter ($99\%$) and the other to the DUT ($1\%$, providing $20\,\text{dB}$ of attenuation). Since we needed just one input fiber to connect the laser, the other one was covered by an optical terminator.
+    \item \textbf{Power meter:} This was the power meter used as a reference for the efficiency calculation. According to its specifications it works in the linear regime up to $5\,\text{mW}$; the power was kept well below this limit to avoid non-linear behavior.
+    \item \textbf{Variable optical attenuator:} Our VOA reached up to $60\,\text{dB}$ of attenuation. As in the theoretical scheme, it was placed in the DUT path.
+    \item \textbf{Fixed attenuators:} The attenuation provided by the VOA (up to $60\,\text{dB}$) and the beam splitter ($20\,\text{dB}$) alone was not enough to reach the single-photon regime, so we also needed fixed attenuators ($25\,\text{dB}$ on the DUT path), as well as fixed attenuation to keep the power meter well inside its linear regime.%TODO la motivazione è un po' strana, perchè è quella che ci ha dato il tipo quando ha elencato tutti i materiali, però non menzionava l'attenuazione del beam splitter. inoltre gli attenuatori sono usati anche per il power meter
 %TODO (Samuele): Ho riprovato a scrivere i fixed attenuators così, penso siano queste le motivazioni ma non so se vanno bene. 
-    \item \textbf{Time tagger:} In order to be able to read the amount of clicks of the detector we also needed a time tagger. This device was able to detect the macroscopic current generated by the DUT and communicate with a software to sum all the clicks and display the resulting count. It had a nominal resolution of $34\,\text{ps}$.%TODO Eventualmente aggiungere dettagli sul software
-    \item \textbf{Optical fibers:} They were used to connect all the other components in the experiment. However, since some devices had a FC/UPC connection and others an FC/APC one (whose $8^\circ$ angled end-face reduces back-reflections and prevents direct mating with flat/domed UPC connectors), we needed both fibers with UPC or APC ends and hybrid UPC/APC patch cords or adapters. Each fiber-to-fiber connection introduced a nominal insertion loss of about $0.5\,\text{dB}$.
+    \item \textbf{Time tagger:} In order to be able to read the number of clicks of the detector we also needed a time tagger. This device was able to detect the macroscopic current generated by the DUT and communicate with software to sum all the clicks and display the resulting count. It had a nominal resolution of $34\,\text{ps}$.%TODO Eventualmente aggiungere dettagli sul software
+    \item \textbf{Optical fibers:} They were used to connect all the other components in the experiment. However, since some devices had an FC/UPC connector and others an FC/APC one (whose $8^\circ$ angled end-face reduces back-reflections and prevents direct mating with flat/domed UPC connectors), we needed both fibers with UPC or APC ends and hybrid UPC/APC patch cords or adapters. Each fiber-to-fiber connection introduced a nominal insertion loss of about $0.5\,\text{dB}$.
     %TODO si possono aggiungere dettagli tecnici e giustificare perchè gli abbiamo assegnato arbitrariamente 0.5dB
 \end{itemize}
 %TODO (Samuele): Ho aggiunto anche i tipi di connettori che ci eravamo segnati 
 
 \subsection{Setup}
-The first thing to characterize was the beam splitter, since it is asymmetric and we needed the 1\% branch to go to the detector, in order to have almost no additional attenuation on the power meter and an additional one of $20\text{dB}$ on the SPAD. 
+The first thing to characterize was the beam splitter, since it is asymmetric and we needed the 1\% branch to go to the detector, in order to have almost no additional attenuation on the power meter and an additional one of $20\,\text{dB}$ on the SPAD. 
 
-Thus we linked the input of the BS with the laser and one at a time one of the two output fibers of the BS to the power meter. The two fibers gave $13.17\,\text{nW}$ and $2.714\,\mu\text{W}$, so we conclude that the second output was the one with the 99\% of output power and so that it had to connect to the power meter in the final scheme. Then the other one was the fiber of the DUT branch.
+The laser was connected to the input of the beam splitter, and the two outputs were measured one at a time with the power meter. The two fibers gave $13.17\,\text{nW}$ and $2.714\,\mu\text{W}$, so we concluded that the second output was the one with 99\% of the output power and therefore had to be connected to the power meter in the final scheme. The other one was the fiber of the DUT branch.
 
 Once this was done we could already connect the time tagger to the SPAD output, but then we needed to take care of the attenuation. 
 
 \subsubsection{Attenuation}
 One of the core aspects of the experiment was the attenuation. This had two major roles in the experiment: lowering the number of incident photons from the laser to the SPAD and tuning the measured count rate.%TODO spiegare meglio
 
-As mentioned above the theoretical upper limit for the DUT's detection rate was around $100\,\text{kcps}$, but if we had lowered the power until the incident photon rate was close to that value, the detector would probably not have been able to detect all of them. The reason is that even though the mean rate is theoretically sufficient, in order to detect all of the photons they should be spaced exactly $10\,\mu\text{s}$ between each other, and this is highly unlikely.
+As mentioned above, the theoretical upper limit for the DUT's detection rate was around $100\,\text{kcps}$, but if we had lowered the power until the incident photon rate was close to that value, the detector would probably not have been able to detect all of them. The reason is that even though the mean rate is theoretically sufficient, in order to detect all of the photons they should be spaced exactly $10\,\mu\text{s}$ between each other, and this is highly unlikely.
 
 This is why we decided to take the data up to a maximum of almost $10\,\text{kcps}$ in order to be one order of magnitude below the theoretical limit. So the attenuation needed to take this into account. The corresponding power of this count rate for a laser beam of $\lambda = 1550\,\text{nm}$ would be about:
 \begin{equation}
-    10\,\text{k}\frac{\text{click}}{\text{s}} \times h\frac{c}{\lambda} \sim 1.282 \times 10^{-15}\,\text{W} \sim 1\,\text{fW}
+    10\,\text{k}\frac{\text{click}}{\text{s}} \times h\frac{c}{\lambda} \sim 1.282 \times 10^{-15}\,\text{W} \sim 1\,\text{fW},
 \end{equation}
 
-that is in the order of femtowatt ($10^{-15}$), requiring an attenuation of at least $\sim120\text{dB}$ in order to lower the laser power on the order of magnitude of $1\text{mW}$. So the amount provided by the VOA (maximum $60\text{dB}$) would have been not enough. This is why we required additional attenuators for the execution of our experiment.%TODO migliorare
+that is, on the order of $1\,\text{fW}$ ($10^{-15}\,\text{W}$), requiring an attenuation of at least $\sim120\,\text{dB}$ to reduce a laser power on the order of $1\,\text{mW}$. The amount provided by the VOA (maximum $60\,\text{dB}$) would not have been enough. This is why we required additional attenuators for the execution of our experiment.%TODO migliorare
 
-Also the power meter needed an attenuation since we would rather not stay close to the limit of the linear regime of $5\text{mW}$. 
+The power meter also needed attenuation, to stay far from the limit of the linear regime of $5\,\text{mW}$.
 
-Given those two objectives we chose where to put the fixed attenuators in the two branches and evaluate the total attenuation of both. The first fixed attenuator of $25\text{dB}$ was placed at the input of the beam splitter, so that both branches get the effect. With this the power measured was about $2$--$3\,\mu\text{W}$, which was acceptable for our purpose.
+Given those two objectives we chose where to put the fixed attenuators in the two branches and evaluated the total attenuation of both. The first fixed attenuator of $25\,\text{dB}$ was placed at the input of the beam splitter, so that both branches get the effect. With this attenuator, the measured power was about $2$--$3\,\mu\text{W}$, which was acceptable for our purpose.
 
-Then we connected our last attenuator at the input port of the VOA as shown in the scheme. The total fixed attenuation for the SPAD was at the end around $72\text{dB}$. Adding the variable attenuation this resulted in a total of maximum $132\text{dB}$, which is enough from what we computed before for the only SPAD path. However what we were interested in for the efficiency computation is the attenuation with respect to the power meter. So we had to subtract from the total all the common attenuation before the beam splitter (one fixed attenuator and one optical fiber).
+Then we connected our last attenuator at the input port of the VOA as shown in the scheme. The total fixed attenuation of the SPAD path was about $72\,\text{dB}$. Adding the variable attenuation, this resulted in a maximum total of $132\,\text{dB}$, which is enough from what we computed before for the SPAD path alone. However, what we were interested in for the efficiency computation is the attenuation with respect to the power meter. So we had to subtract from the total all the common attenuation before the beam splitter (one fixed attenuator and one optical fiber).
 
-The final evaluation of the attenuation would then be:
+The final evaluation of the attenuation is:
 \begin{itemize}
     \item Fixed attenuators $\times2$: $25\,\text{dB}\times(2 - 1)$
-    \item Beam splitter 1\% output: $20\text{dB}$
+    \item Beam splitter 1\% output: $20\,\text{dB}$
     \item Fibers $\times4$: $0.5\,\text{dB} \times (4-1)$%TODO ricontrollare
-    \item Total fixed attenuation: $46.5\text{dB}$
-    \item Variable Optical Attenuator: $0-60\text{dB}$
+    \item Total fixed attenuation: $46.5\,\text{dB}$
+    \item Variable Optical Attenuator: $0$--$60\,\text{dB}$
 \end{itemize}
 
 Once this aspect was established, we could connect all the components together as in the experimental scheme above (Figure~\ref{fig:final_scheme}). Then we were ready to start the experimental procedure.
@@ -163,7 +164,7 @@ With the setup ready, we started the measurements. Since synchronization was ess
 
 We recorded the reference power at every run instead of only once at the beginning because the average laser power could drift by about $0.1\,\text{mW}$ over the duration of the experiment (corresponding to $\sim 0.3\,\mu\text{W}$ at the power meter), which would otherwise bias the results. This drift is clearly visible in the measured data: the average power decreased from the first to the middle attenuation levels and then returned close to its initial value in the second half.
 
-Following this procedure, we recorded $10$ repeated measurements for the environmental background and for each VOA attenuation level, each with an acquisition time of $1\,\text{s}$ and a conservative uncertainty of $1\,\text{ms}$ due to the graphical interface (as its internal timing was not known). Taking more repetitions would have reduced the statistical uncertainty, but due to time constraints we limited each set to $10$ runs—enough to estimate the Type-A uncertainty. All raw data are reported in Appendix~\ref{app:spad_data}.%TODO inserire riferimento alla tabella (o alla tabrutta se si preferisce)
+Following this procedure, we recorded $10$ repeated measurements for the environmental background and for each VOA attenuation level, each with an acquisition time of $1\,\text{s}$ and a conservative uncertainty of $1\,\text{ms}$ due to the graphical interface (as its internal timing was not known). Taking more repetitions would have reduced the statistical uncertainty, but due to time constraints we limited each set to $10$ runs—enough to estimate the Type-A uncertainty. All raw data are reported in Appendix~\ref{app:spad_data} (Tables~\ref{tab:raw_power}, \ref{tab:raw_counts} and~\ref{tab:raw_env}).%TODO inserire riferimento alla tabella (o alla tabrutta se si preferisce)
 
 \subsection{Environment Measurement}
 The first step was to measure the environmental background counts and power ($N_{\text{env}}$ and $P_{\text{env}}$) with the laser turned off. In all runs, the measured power was close to $0\,\text{W}$, while the recorded dark counts were around $750\text{--}800$.
@@ -201,7 +202,7 @@ Data analysis was carried out following the guidelines of the \emph{Guide to the
 \subsection{Classification of Uncertainties}
 \label{subsec:spad_class}
 
-Regarding the uncertainties, Type-A uncertainties are those evaluated by statistical analysis of repeated measurements obtained under defined measurement conditions, whereas Type-B uncertainties are all those evaluated by non-statistical means. As required by the GUM, both uncertainties are expressed as ``Standard Uncertainties'', i.e., with a coverage factor $k = 1$ ($1\sigma$, which for a Gaussian distribution corresponds to a confidence level of $68.3\%$).
+Regarding the uncertainties, Type-A uncertainties are those evaluated by statistical analysis of repeated measurements obtained under defined measurement conditions, whereas Type-B uncertainties are all those evaluated by non-statistical means. As required by the GUM, both uncertainties are expressed as standard uncertainties, i.e., with a coverage factor $k = 1$ ($1\sigma$, which for a Gaussian distribution corresponds to a confidence level of $68.3\%$).
 
 \subsubsection{Type-B Uncertainties and Physical Constants}
 \label{subsubsec:spad_typeB}
@@ -275,7 +276,7 @@ The six efficiency values and the individual uncertainty contributions are repor
 \subsection{ODR Linear Regression and Zero-Flux Efficiency $\eta_0$}
 \label{subsec:spad_odr}
 
-Once the six efficiencies are found, the next step is to extract the \emph{zero-flux efficiency} $\eta_0$, i.e., the value corresponding to $N/t = 0$.
+Once the six efficiencies have been calculated, the next step is to extract the \emph{zero-flux efficiency} $\eta_0$, i.e., the value corresponding to $N/t = 0$.
 Setting $R_i = \bar{N}_i / t$ and using the low-count-rate approximation ($R_i \ll 1/D_t$), Eq.~\eqref{eq:zero_flux_efficiency_spad} is represented by the straight line:
 \begin{equation}
     \eta(R_i) = \eta_0 (1 - D_t R_i) = m R_i + q,
@@ -285,7 +286,8 @@ Setting $R_i = \bar{N}_i / t$ and using the low-count-rate approximation ($R_i \
 A linear regression can thus be performed on the six data points $(R_i, \eta_i)$ to determine the vertical intercept $q$, which corresponds directly to $\eta_0$.
 
 %TODO: In realtà l'ODR si usa quando le incertezze nelle ascisse non sono trascurabili, ma nel nostro caso lo sono (e lo sappiamo perchè già le abbiamo le incertezze), quindi come motivazione lascio sottointeso che abbiamo voluto prenderle uguale per essere più precisi.
-For the linear regression fit, we chose the \emph{Orthogonal Distance Regression} (ODR) method via \texttt{scipy.odr}~\cite{SciPy2020,ODRPACK} in order to also take into account the uncertainties on $R_i$. The goal of ODR is to minimize the sum of squared orthogonal distances $S$ from the data points $i$ to the regression line. To do so, unlike ordinary least squares, it accounts for uncertainties on both axes (both the efficiency uncertainties and those on $R_i = \bar{N}_i/t$): for each point $(R_i, \eta_i)$, it introduces two small shifts $\delta_i$ (along $x$) and $\varepsilon_i$ (along $y$) that bring point $i$ onto the line $\eta_i + \varepsilon_i = m(R_i + \delta_i) + q$. The algorithm then iteratively computes $(m, q)$ and $\delta_i$ that minimize the objective function $S$:
+For the linear regression, we chose the \emph{Orthogonal Distance Regression} (ODR) method via \texttt{scipy.odr}~\cite{SciPy2020,ODRPACK} in order to also take into account the uncertainties on $R_i$. The goal of ODR is to minimize the sum of squared orthogonal distances $S$ from the data points $i$ to the regression line (as shown in Eq.~(\ref{eq:spad_odr_obj}), the distance is normalized by $u_A(R_i)$ and $u_A(\eta_i)$, meaning that $S$ measures how many ``uncertainty bars'' the points lie away from the line). 
+To do so, unlike ordinary least squares, it accounts for uncertainties on both axes (both the efficiency uncertainties and those on $R_i = \bar{N}_i/t$): for each point $(R_i, \eta_i)$, it introduces two small shifts $\delta_i$ (along $x$) and $\varepsilon_i$ (along $y$) that bring point $i$ onto the line $\eta_i + \varepsilon_i = m(R_i + \delta_i) + q$. The algorithm then iteratively computes $(m, q)$ and $\delta_i$ that minimize the objective function $S$:
 \begin{equation}
     S(m, q, \delta_1, \dots, \delta_6) = \sum_{i=1}^{6} \left[ \left(\frac{\delta_i}{u_A(R_i)}\right)^2 + \left(\frac{\varepsilon_i}{u_A(\eta_i)}\right)^2 \right],
     \label{eq:spad_odr_obj}
@@ -304,6 +306,7 @@ Once the regression is complete, the Type-B component is added back to obtain th
     u_{\text{tot}}(\eta_0) = \sqrt{u_A^2(\eta_0) + u_{B,\max}^2}.
     \label{eq:spad_ueta0_tot}
 \end{equation}
+For further details regarding the $u_A$ uncertainties and the $\chi_{red}^2$ parameter used in the code, see Section~\ref{sec:spad_results}.
 
 \subsection{Estimation of the Dead Time $D_t$}
 \label{subsec:spad_d}
@@ -342,62 +345,61 @@ This procedure is implemented in Listing~\ref{lst:spad_dt}, while the numerical 
 
 The result of the linear regression is shown in Figure~\ref{fig:Final_plot} (generated by Listing~\ref{lst:spad_plot}), while the corresponding values of the regression slope, the zero-flux efficiency, and the dead time, with their uncertainties, are reported in Table~\ref{tab:spad_fit_results}. Table~\ref{tab:spad_eff} shows the average count rate and the average SPAD efficiency for each of the 6 attenuation levels. Each individual variable's contribution to the SPAD efficiency uncertainty is reported in Table~\ref{tab:spad_budget}.
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
-\includegraphics[width=1\textwidth]{SPAD/figures/Plot.png}
-\caption{Linear Regression}
+\includegraphics[width=0.75\textwidth]{SPAD/figures/zero_flux_efficiency_fit.pdf}
+\caption{Detection efficiency of the SPAD versus count rate for the six VOA attenuations. Dark blue: Type-A uncertainty; light blue: total uncertainty; red: ODR linear fit; green: zero-flux efficiency $\eta_0$. All uncertainties are standard uncertainties ($k = 1$).}
 \label{fig:Final_plot}
 \end{figure}
 
-\begin{table}[htbp]
+\begin{table}[!htb]
 \centering
 \caption{Average count rate $\bar{N}_i / t$ and average SPAD efficiencies $\eta_i$ with their standard uncertainties ($k = 1$) at the 6 VOA attenuation levels. Total uncertainties are computed from unrounded values.}
 \label{tab:spad_eff}
 \small
 \begin{tabular}{crrrrrr}
 \toprule
-$A_{\text{VOA}}$ [dB] & $N_i/t$ [Hz] & $u_A(N_i/t)$ [Hz] & $\eta_i$ & $u_A(\eta_i)$ & $u_B(\eta_i)$ & $u_{\text{tot}}(\eta_i)$ \\
+$A_{\text{VOA}}$ (dB) & $\bar{N}_i/t$ (Hz) & $u_A(\bar{N}_i/t)$ (Hz) & $\eta_i$ & $u_A(\eta_i)$ & $u_B(\eta_i)$ & $u_{\text{tot}}(\eta_i)$ \\
 \midrule
-53 &  1215.0 &  7.2 & 0.163 & 0.004  & 0.004 & 0.006 \\
-50 &  1565.6 & 10.6 & 0.157 & 0.003  & 0.004 & 0.005 \\
-47 &  2197.3 & 17.6 & 0.149 & 0.002  & 0.004 & 0.005 \\
-44 &  4004.5 & 23.6 & 0.166 & 0.001  & 0.004 & 0.005 \\
-41 &  7024.0 & 35.7 & 0.159 & 0.001  & 0.004 & 0.004 \\
-38 & 13001.4 & 38.8 & 0.144 & 0.0005 & 0.004 & 0.004 \\
+53 &  1215.0 &  7.2 & 0.1627 & 0.0041 & 0.0043 & 0.0060 \\
+50 &  1565.6 & 10.6 & 0.1574 & 0.0027 & 0.0041 & 0.0051 \\
+47 &  2197.3 & 17.6 & 0.1485 & 0.0021 & 0.0039 & 0.0048 \\
+44 &  4004.5 & 23.6 & 0.1657 & 0.0013 & 0.0043 & 0.0045 \\
+41 &  7024.0 & 35.7 & 0.1588 & 0.0010 & 0.0042 & 0.0045 \\
+38 & 13001.4 & 38.8 & 0.1443 & 0.0005 & 0.0038 & 0.0044 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[!htb]
 \centering
-\caption{Individual uncertainty contributions $|\partial \eta / \partial x_j|\,u(x_j)$ ($k = 1$) for each VOA attenuation level, for both Type-A and Type-B uncertainties.}
+\caption{Individual uncertainty contributions $|\partial \eta / \partial x_j|\,u(x_j)$ ($k = 1$), in units of $10^{-3}$, for each VOA attenuation level, for both Type-A and Type-B uncertainties. The last column is the share of the Type-B variance.}
 \label{tab:spad_budget}
-\resizebox{\textwidth}{!}{%
+\small
 \begin{tabular}{lcrrrrrrr}
 \toprule
 \textbf{Variable} & \textbf{Type} & \textbf{53\,dB} & \textbf{50\,dB} & \textbf{47\,dB} & \textbf{44\,dB} & \textbf{41\,dB} & \textbf{38\,dB} & \textbf{\% var.~B} \\
 \midrule
-$N$              & A & $3 \times 10^{-3}$ & $2 \times 10^{-3}$ & $2 \times 10^{-3}$ & $1 \times 10^{-3}$ & $9 \times 10^{-4}$ & $5 \times 10^{-4}$ & -- \\
-$N_{\text{env}}$ & A & $3 \times 10^{-3}$ & $2 \times 10^{-3}$ & $8 \times 10^{-4}$ & $4 \times 10^{-4}$ & $2 \times 10^{-4}$ & $9 \times 10^{-5}$ & -- \\
-$P$              & A & $7 \times 10^{-4}$ & $8 \times 10^{-5}$ & $5 \times 10^{-4}$ & $1 \times 10^{-4}$ & $3 \times 10^{-4}$ & $1 \times 10^{-4}$ & -- \\
-$P_{\text{env}}$ & A & $5 \times 10^{-8}$ & $6 \times 10^{-8}$ & $5 \times 10^{-8}$ & $6 \times 10^{-8}$ & $6 \times 10^{-8}$ & $5 \times 10^{-8}$ & -- \\
+$N$              & A & 2.77 & 2.16 & 1.86 & 1.22 & 0.91 & 0.46 & -- \\
+$N_{\text{env}}$ & A & 2.92 & 1.55 & 0.80 & 0.39 & 0.19 & 0.09 & -- \\
+$P$              & A & 0.67 & 0.08 & 0.51 & 0.14 & 0.28 & 0.13 & -- \\
+$P_{\text{env}}$ & A & $<0.01$ & $<0.01$ & $<0.01$ & $<0.01$ & $<0.01$ & $<0.01$ & -- \\
 \midrule
-\textbf{Total Type~A} ($u_A$) & A & $4 \times 10^{-3}$ & $3 \times 10^{-3}$ & $2 \times 10^{-3}$ & $1 \times 10^{-3}$ & $1 \times 10^{-3}$ & $5 \times 10^{-4}$ & -- \\
+\textbf{Total Type~A} ($u_A$) & A & 4.08 & 2.66 & 2.09 & 1.28 & 0.97 & 0.49 & -- \\
 \midrule
-$\lambda$ & B & $1 \times 10^{-5}$ & $1 \times 10^{-5}$ & $1 \times 10^{-5}$ & $1 \times 10^{-5}$ & $1 \times 10^{-5}$ & $9 \times 10^{-6}$ & $0.001\%$ \\
-$t$       & B & $2 \times 10^{-4}$ & $2 \times 10^{-4}$ & $1 \times 10^{-4}$ & $2 \times 10^{-4}$ & $2 \times 10^{-4}$ & $1 \times 10^{-4}$ & $0.145\%$ \\
-$\tau$    & B & $3 \times 10^{-3}$ & $3 \times 10^{-3}$ & $3 \times 10^{-3}$ & $3 \times 10^{-3}$ & $3 \times 10^{-3}$ & $3 \times 10^{-3}$ & $57.971\%$ \\
-$C$       & B & $3 \times 10^{-3}$ & $3 \times 10^{-3}$ & $3 \times 10^{-3}$ & $3 \times 10^{-3}$ & $3 \times 10^{-3}$ & $2 \times 10^{-3}$ & $41.884\%$ \\
+$\lambda$ & B & 0.01 & 0.01 & 0.01 & 0.01 & 0.01 & 0.01 & $<0.1\%$ \\
+$t$       & B & 0.16 & 0.16 & 0.15 & 0.17 & 0.16 & 0.14 & $0.1\%$ \\
+$\tau$    & B & 3.25 & 3.15 & 2.97 & 3.31 & 3.18 & 2.89 & $58\%$ \\
+$C$       & B & 2.77 & 2.68 & 2.53 & 2.82 & 2.70 & 2.45 & $42\%$ \\
 \midrule
-\textbf{Total Type~B} ($u_B$) & B & $4 \times 10^{-3}$ & $4 \times 10^{-3}$ & $4 \times 10^{-3}$ & $4 \times 10^{-3}$ & $4 \times 10^{-3}$ & $4 \times 10^{-3}$ & $100\%$ \\
+\textbf{Total Type~B} ($u_B$) & B & 4.27 & 4.14 & 3.90 & 4.35 & 4.17 & 3.79 & $100\%$ \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[!htb]
 \centering
-\caption{Results of the ODR linear regression.}
+\caption{Results of the ODR linear regression of the detection efficiency versus count rate (Figure~\ref{fig:Final_plot}).}
 \label{tab:spad_fit_results}
 \small
 \begin{tabular}{llc}
@@ -406,7 +408,6 @@ $C$       & B & $3 \times 10^{-3}$ & $3 \times 10^{-3}$ & $3 \times 10^{-3}$ & $
 \midrule
 Slope $m$ & Type~A & $(-1.7 \pm 0.5) \times 10^{-6}\,\text{s}$ \\
 Zero-flux efficiency $\eta_0$ & Total (A + B) & $0.167 \pm 0.007$ \\
-\quad (percentage) & Total (A + B) & $(16.7 \pm 0.7)\%$ \\
 Dead time $D_t$ & Type~A & $(10 \pm 3)\,\mu\text{s}$ \\
 \bottomrule
 \end{tabular}
@@ -423,14 +424,18 @@ This means that, as the attenuation decreases, the number of photons reaching th
 \subsection{Uncertainties}
 \label{subsec:spad_uncertainties}
 
-Analyzing now the uncertainty of the efficiencies at the different attenuations, we observe that, going from $53$ to $38\,\text{dB}$, $u_A(\eta)$ decreases from $0.004$ to $0.0005$, even though the number of samples remains fixed at $n = 10$. This is due to the fact that $u_A(N_i/t)$ increases by about $5.4$ times (while the environmental background uncertainty $u_A(N_{\text{env}}/t)$ remains constant), whereas the transmittance ($\tau = 10^{-A_{\text{tot}}/10}$) increases by about $30$ times when the attenuation is reduced by $15\,\text{dB}$, thus reducing (according to Eq.~\eqref{eq:spad_deriv_N}) the contribution of $N$ to the total uncertainty of the efficiency (as also visible in Table~\ref{tab:spad_budget}).
+Table~\ref{tab:spad_eff} shows that, going from $53$ to $38\,\text{dB}$, $u_A(\eta)$ decreases from $0.0041$ to $0.0005$, even though the number of samples remains fixed at $n = 10$. This is due to the fact that $u_A(N_i/t)$ increases by about $5.4$ times (while the environmental background uncertainty $u_A(N_{\text{env}}/t)$ remains constant), whereas the transmittance ($\tau = 10^{-A_{\text{tot}}/10}$) increases by about $30$ times when the attenuation is reduced by $15\,\text{dB}$, thus reducing (according to Eq.~\eqref{eq:spad_deriv_N}) the contribution of $N$ to the total uncertainty of the efficiency (as also visible in Table~\ref{tab:spad_budget}).
 At high $N$, therefore, the dominant uncertainty is the Type-B one—in particular, as seen in Table~\ref{tab:spad_budget}, the contributions due to $\tau$ and $C$.
 This represents a limitation of the substitution method, since it inherits the uncertainties of the reference detector ($C$) and of the attenuation chain ($\tau$).
+
+\textbf{Reduced chi-squared parameter $\chi^2_{\text{red}}$:} Finally, it is important to explain the meaning of the two lines of code in Listing~\ref{lst:spad_odr}: \texttt{chi2\_red = results.res\_var} and \texttt{cov\_beta = results.cov\_beta * chi2\_red if chi2\_red > 1 else results.cov\_beta}. Expressing uncertainties in standard notation ($k = 1$, i.e., $1\sigma$) means that, for a Gaussian distribution, a measurement has a $68.3\%$ probability of falling within its Type-A uncertainty bar. If the only point-to-point fluctuations were those described by the Type-A uncertainties, one would therefore expect about $4$ out of $6$ points ($6 \times 0.68 \approx 4$) to have their $u_A$ error bar intersecting the regression line, while about $2$ would lie just outside. 
+As can be seen in Figure~\ref{fig:Final_plot}, however, only the Type-A error bar of one point ($53\,\text{dB}$) intersects the line, a second point ($38\,\text{dB}$) lies just outside, while the intermediate points are much farther away. The parameter that quantifies this discrepancy is precisely the reduced chi-squared $\chi^2_{\text{red}}$. Given $\chi^2 = S_{\min}$, namely the sum of the squared distances of the points from the line normalized by $u_A$, dividing $\chi^2$ by the degrees of freedom---that is, the number of points minus the $2$ parameters fixed by the line ($m$ and $q$), hence $6 - 2 = 4$---one would expect a value around $1$, since if each residual (the distance of a point from the line) is on average of the order of $1\sigma$, its squared normalized contribution is approximately $(1\sigma/\sigma)^2 = 1$. 
+In our case, instead, $\chi^2_{\text{red}}$ is approximately $22.8$. We therefore deduced that an additional Type-A uncertainty component associated with the VOA is present. Since this contribution is not included in $u_A$, it leads to an underestimation of the fit uncertainties; for this reason, a conservative approach was adopted in the code: whenever $\chi^2_{\text{red}} > 1$, the fit covariance matrix (\texttt{results.cov\_beta}, which contains the squared uncertainties) is multiplied by $\chi^2_{\text{red}}$, which is equivalent to scaling the Type-A uncertainties of the fit parameters by a factor $\sqrt{\chi^2_{\text{red}}} \approx 4.8$, so as to account for the actual dispersion of the points around the line.
 
 \subsection{Physical Validity}
 \label{subsec:spad_validity}
 
-The zero-flux efficiency obtained, $\eta_0 = (16.7 \pm 0.7)\%$, is consistent with the typical range for a SPAD operating at $1550\,\text{nm}$, which usually falls between $10\%$ and $30\%$. Indeed, this efficiency range avoids an excessive number of dark counts (caused by thermal noise) that would otherwise occur at higher efficiencies.
+The zero-flux efficiency obtained, $\eta_0 = (16.7 \pm 0.7)\%$, is consistent with the typical range for a SPAD operating at $1550\,\text{nm}$, which usually falls between $10\%$ and $30\%$. Indeed, this efficiency range avoids an excessive number of dark counts (caused by thermal noise) that would occur at higher efficiencies.
 
 
 \section{Conclusions}
