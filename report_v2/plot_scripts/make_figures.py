@@ -120,7 +120,7 @@ def backflash():
     th, ch, _ = bc.load_internal_reflection_check()
     i1 = np.argmax(ch[:870])
     i2 = 870 + np.argmax(ch[870:])
-    fig, ax = new_figure(0.65, 2.6)
+    fig, ax = new_figure(0.65, 1.9)
     step(ax, th, ch, "black")
     ax.set_yscale("log", nonpositive="mask")
     ax.set_ylim(0.5, ch.max() * 30)
@@ -192,7 +192,7 @@ def backflash():
     mean, u_a, chi2 = bpl.fit_constant(p, u)
     u_b = mean * np.hypot(bc.U_ETA_CH / bc.ETA_CH, bc.U_ETA_OTDR / bc.ETA_OTDR)
     u_tot = np.hypot(u_a, u_b)
-    fig, ax = new_figure(0.65, 2.8)
+    fig, ax = new_figure(0.65, 2.35)
     ax.axhspan(100 * (mean - u_tot), 100 * (mean + u_tot), color=ON, alpha=0.13, lw=0,
                label=r"$\pm u_{\mathrm{tot}}$")
     ax.axhspan(100 * (mean - u_a), 100 * (mean + u_a), color=ON, alpha=0.33, lw=0,

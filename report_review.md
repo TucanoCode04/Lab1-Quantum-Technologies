@@ -5,7 +5,7 @@ One part per experiment, plus one for the form of the whole report. The points a
 | Part | IDs | High | Medium | Low |
 |---|---|---|---|---|
 | 1. BB84 and Chapter 1 | BB | 4 | 20 | 28 |
-| 2. Backflash | BF | 3 | 12 | 16 |
+| 2. Backflash | BF | 1 | 2 | 0 |
 | 3. SPAD and Appendix | SP | 7 | 18 | 22 |
 | 4. Spectroscopy | CS | 4 | 17 | 16 (+6 already approved by the professor) |
 | 5. Form of the whole report | FO | 3 | 19 | 16 |
@@ -44,7 +44,6 @@ One part per experiment, plus one for the form of the whole report. The points a
 | SP-07 | The efficiency does not decrease regularly with the count rate: the 44 dB point is the highest. |
 | BB-02, BB-03 | No uncertainty on 40.4%, 0% and 38.1%, and no calculation behind "statistically consistent". The values are given in the points. |
 | CS-02, CS-03, CS-05 | I_sat is for pi-polarized light, not isotropic; the dips do not "align accurately" (offset of about 23 MHz); the calibration uncertainty seems counted twice. |
-| BF-01 (Davide) | The +-0.034 does not include the choice of the window: moving its start by one bin changes P_L by about +7% or -6%. Decide if the text should say it. |
 | SP-02 | The 2% uncertainty on tau is only 0.09 dB, too small for a chain made of nominal values. |
 | BB-04 | Bob's random results are unbalanced towards 0 (11 ones out of 44), and all 8 errors are 1 -> 0. The report does not mention it. |
 | BB-06, BB-07 | Chapter 2 has no figure, and does not give the physical reason of the security (no-cloning, non-orthogonal states). |
@@ -283,33 +282,11 @@ Line numbers refer to `BackFlash/backflash.tex` unless another file is named.
 
 - The chapter is clear and the arithmetic is right: I recomputed the numbers from the raw histograms and get P_L = (1.130 +- 0.034)e-2, chi2/dof = 1.01.
 - The formula agrees with slide 27.
-- The +- 0.034 does not include the use of a 1550 nm efficiency for broadband light, and the text does not say it (BF-02).
 - The origin of eta_OTDR = 0.196 +- 0.004, which gives half of the uncertainty, is never stated (BF-03).
 
 ## Findings
 
 ### High
-
-**BF-01. (Davide) The quoted uncertainty leaves out the largest systematic effects**: PDF 20 (p. 19), PDF 22 (p. 21), `backflash.tex:210-231, 266-267`
-- Now: "P_L = (1.130 +- 0.034)e-2"; "The uncertainty is dominated equally by counting statistics and by the reference-detector efficiency."
-- Problem: this is true only for the two components that were included. Moving the first bin of the window changes the result by more than the total uncertainty (sum of 12 files, unweighted, so the reference is 1.136e-2):
-
-  | Window (bins) | N_bf | P_L (e-2) | Change |
-  |---|---|---|---|
-  | 921-933 | 2397 | 1.221 | +7.4% |
-  | **922-933 (used)** | **2231** | **1.136** | - |
-  | 923-933 | 2095 | 1.067 | -6.1% |
-  | 922-930 | 2168 | 1.104 | -2.8% |
-  | 922-940 | 2237 | 1.139 | +0.3% |
-
-  The end of the window does not matter, the start does. The excess under the reflection could raise the value to 2.4e-2 (Section 3.7.1).
-- Fix, after Eq. (3.7): "The quoted uncertainty includes only counting statistics, eta_CH and eta_OTDR. Moving the first bin of the window by +-1 bin changes P_L by about +7% / -6%, and the backflash hidden under the reflection is not included (Section 3.7.1)." In the Conclusions write "The quoted uncertainty is dominated...".
-
-**BF-02. The 1550 nm efficiency is used for broadband light, and this is not discussed**: PDF 15 (p. 14), PDF 21 (p. 20), `backflash.tex:36-37, 257`
-- Now: P_L is "what an eavesdropper with an ideal detector (eta = 100%) at Bob's input could collect, which is the worst case for security".
-- Problem: eta_OTDR and eta_CH are single numbers, but the efficiency of the reference SPAD and the transmission of the circulator depend on wavelength. Light that the circulator or the SPAD does not pass or detect well is under-counted.
-  - So 1.13e-2 is an equivalent value that assumes the 1550 nm efficiencies for all the light. An ideal Eve could collect more. "Worst case" also conflicts with "lower bound" (line 239).
-- Fix: change line 37 to "...the number of backflash photons that leave the DUT per detection, assuming for the whole backflash spectrum the efficiencies valid at 1550 nm", and drop "which is the worst case for security", or keep it only for the assumption eta = 100%. The size of the effect cannot be computed from our data.
 
 **BF-03. eta_OTDR = 0.196 +- 0.004 has no source**: Table 3.1
 - The text now says that the reference SPAD is not the detector of Chapter 4. The source of the value is still missing: it was probably given by the professor, but this must be confirmed.
@@ -322,86 +299,9 @@ Line numbers refer to `BackFlash/backflash.tex` unless another file is named.
 - Problem: DUT OFF has 17 counts in bin 922 (sum of 12) and the background is 4.9 +- 2.2. The 12 extra counts become about 18 if scaled to the DUT-ON reflection (x 8027/5508), i.e. 0.5-0.8% of N_bf.
 - Fix: "...is almost back to the background level; the residual reflected light is below 1% of N_bf."
 
-**BF-09. The check of the 120.6 ns window compares different acquisitions**: PDF 17 (p. 16), `backflash.tex:62`
-- Now: "acquiring the same 10 s ... the totals were 138 783 and 5 130, against 113 773 and 1 355".
-- Problem: it was a separate acquisition, not "the same 10 s", and 113 773 / 1 355 are means of the 12 later files. The gap 138 783 - 135 500 = 3 283 is about 9 times sqrt(N) = 373, so it is not statistical. The same notebook page gives the 120.6 ns totals of that check: about 118 311 (DUT) and 1 324 (reference). With these, 118 311 + 21 800 = 140 100, only 1% from 138 783.
-- Fix: replace "the same 10 s" with "a separate 10 s run" and use the notebook values. The DUT number on the 100 ps row is not fully readable: check it. Also write "dark counts (and afterpulses)".
-
-**BF-10. eta_CH: Type A in Section 3.3, Type B in Section 3.6**: PDF 17 and 20 (p. 16, 19), `backflash.tex:124, 217`
-- Problem: u(eta_CH) comes from repeated readings (s/sqrt(5)), so by the GUM it is Type A. In Section 3.6 it is called Type B because it is common to all acquisitions. "Common to all" and "Type B" are different ideas.
-- Fix: rename step 3 "Common (systematic) contributions" and write "eta_CH (evaluated as Type A in Section 3.3) and eta_OTDR (Type B) are common to all acquisitions...". The number does not change.
-
-**BF-11. The uncertainty of eta_CH includes only the reading scatter**: PDF 17 (p. 16), `backflash.tex:105, 124-129`
-- Problem: the path was inserted once (five readings before, five after), so connector repeatability is not included. Neither are the wavelength of the "second laser", the linearity of the PM60, nor the polarisation dependence of the circulator. For scale: 0.1 dB of connector loss is 2.3%, five times the quoted 0.46%.
-- Also, the readings are not real pairs, so the single ratios have no meaning. The result does not change: ratio of the means = 0.7339, u = 0.0029.
-- Fix: give the wavelength of the second laser and add "The uncertainty includes only the repeatability of the readings, not that of the fiber connections."
-
-**BF-12. mu "at the DUT" ignores the filter and circulator losses**: PDF 17 (p. 16), `backflash.tex:65-68`
-- Problem: 5.97 nW was measured before the VOA and only the 57 dB are subtracted, so 0.093 is the value at the VOA output, an upper limit at the DUT.
-- Fix: "The mean photon number per pulse after the VOA is ... ; at the DUT it is slightly lower because of the insertion loss of the filter and circulator." Change Table 3.1 too.
-
-**BF-13. "fully explained by counting statistics" is too strong**: PDF 20 (p. 19), `backflash.tex:228`
-- Problem: chi2/dof = 1.01 with 11 degrees of freedom shows consistency, not proof. Acquisitions 5-7 are all high and 8-11 all low.
-- Fix: "is consistent with counting statistics".
-
-**BF-14. The dark counts should not be in N_DUT, by our own method**: PDF 21 (p. 20), `backflash.tex:246-247`
-- Now: both options are given without saying which is more consistent.
-- Problem: a dark-count avalanche happens at a random time, so its backflash falls in the flat background and is subtracted. N_bf therefore contains only photon-triggered avalanches. Slide 27 says "valid detections". The effect, 2.6%, is similar to the total uncertainty (3.0%).
-- Fix: keep the headline value, but add this reason and "the peak-only value, 1.16e-2, is the more consistent one", or list the 2.6% as a systematic effect.
-
 **BF-15. Figure 3.4 shows the backflash too, but nobody says it**: PDF 19 (p. 18), `backflash.tex:150, 157-162`
 - Problem: a second peak at 92.5 ns is clearly visible after the 91.9 ns peak (591 counts in bin 925). It is the backflash, because the DUT was on when connected. The reader sees an unexplained peak.
 - Fix: label it in the figure and add to the caption "The smaller peak at 92.5 ns is the backflash (Section 3.4.3)."
-
-**BF-16. The 81.9 ns peak: the condition is not explained**: PDF 18 (p. 17), `backflash.tex:98, 150`
-- Problem: the lab log says this reflection appears with the DUT disconnected (fiber end in air), and the 91.9 ns one with the DUT connected. That is why Figure 3.3 has no peak at 81.9 ns. The report only says "input connector of the DUT", so the reader wonders where it went.
-- Fix: "...at 81.9 ns (open fiber end at the DUT input, with the DUT disconnected) and at 91.9 ns (DUT connected). The first is absent in the other measurements, where the DUT is always connected."
-
-**BF-17. Same symbol for two quantities; symbols not defined**: PDF 18 (p. 17), `backflash.tex:146, 150-153`
-- Delta t is the bin width in 3.4.1 and the delay between reflections in 3.4.2. In Eq. (3.4) n is not defined and 1.468 has no source; it must be the *group* index. In Eq. (3.2) P, A, h, c and lambda are not defined.
-- Fix: call the bin width t_bin; add "n = 1.468 is the group index of the fiber at 1550 nm" (Corning gives 1.4682 for SMF-28 Ultra).
-
-**BF-18. The temporal profile of the backflash is not reported**: PDF 19 (p. 18), `backflash.tex:164-166`
-- Problem: slide 26 is about the temporal profile, and the report itself says the profile identifies the detector (line 253), but gives no width.
-- Fix: add "The backflash peak has a FWHM of about 0.5 ns, against about 0.2 ns for the reflection" (my values: 0.53 and 0.23 ns, not corrected for the detector jitter, about 150 ps on slide 25).
-
-**BF-23. "Backflash hidden under the reflection" does not give a conclusion**: PDF 20-21 (p. 19-20), `backflash.tex:239-244`
-- Problem: the paragraph gives 2.4e-2, then the drift, then 44 +- 26 counts, but never turns the last number into P_L. The final sentence on the reflectivity is not connected to the rest.
-- Fix: add "Using the first DUT-OFF acquisition as reference, the excess would raise P_L to about 1.40e-2" ((2231 + 12 x 44) / 2231 x 1.13e-2).
-
-### Low
-
-**BF-24. "within 2%"**: PDF 18 (p. 17), line 145. 0.415 is the DUT-ON value; OFF is 0.407 and isolator 0.424, so OFF and isolator differ by 4%. Write "0.415 (ON), 0.407 (OFF) and 0.42 +- 0.02 (isolator), compatible with each other".
-
-**BF-25. "≈ 7%"**: PDF 20 (p. 19), line 214. The 12 values go from 7.1% to 7.9%. Write "7-8%".
-
-**BF-26. "≈410 in the last ones"**: PDF 21 (p. 20), line 241. The last three are 414, 429, 403 (mean 415). Write "≈415".
-
-**BF-27. 91.8 ns or 91.9 ns**: lines 149-155, 169. The same reflection is at 91.8 ns in one place and 91.9 ns in another. Both are right (one bin of difference between two acquisitions), but say so, or write "91.8-91.9 ns".
-
-**BF-28. "It comes from the same place as the chip reflection"**: PDF 19 (p. 18), line 166. Timing alone does not prove this: 0.7 ns could also be about 7 cm of fiber. The proof is that the peak disappears with the DUT off. Write "Since it appears only when the DUT is biased, it is the light emitted by the avalanche."
-
-**BF-29. "blocks all the light"**: PDF 17 (p. 16), line 96. An isolator attenuates. Write "strongly attenuates the light travelling back".
-
-**BF-30. "one backflash photon every 88 avalanches" and "one click every 88 pulses"**: lines 203, 232. The equal numbers are a coincidence (1/0.0113 = 88.5 and 1e7/113 773 = 87.9), but they look like a mistake. Use "about 1.1 backflash photons every 100 avalanches" at line 232.
-
-**BF-31. "the probability that..." and "the number of..."**: lines 31, 37. P_L has two definitions. They are equal only when P_L << 1. Add "(for P_L << 1)".
-
-**BF-32. Three names for one detector**: lines 21, 36, 51. "Reference SPAD", "Output" and the subscript "OTDR". Use "reference SPAD" in the text, delete "(``Output'')" (it is only a folder name), and say once that OTDR in the subscript means the reference SPAD.
-
-**BF-35. DUT meaning**: line 21 has "Detector Under Test", `SPAD/spad.tex:56` has "Device Under Test". Choose one.
-
-**BF-36. Subscripts**: lines 83, 146, 185-190. $t_{acq}$, $n_{win}$, $n_{bg}$, $N_{raw}$, $N_{bg}$ are italic, while $N_{\mathrm{bf}}$, $N_{\mathrm{DUT}}$ are upright. Use `\mathrm{}` everywhere; also $u_{tot}$ in the caption at line 224.
-
-**BF-40. Figure 3.6 caption does not explain the error bars**: line 198. Add "error bars: sqrt(ON + OFF)".
-
-**BF-41. Acquisition time of Figure 3.4 missing**: lines 98, 157-162. The background is 10.9 counts per bin, so with 0.0415 counts/s per bin it lasted about 260 s, not 10 s. Give the time if known, or "about 4 minutes".
-
-**BF-43. Figure 3.1 quality**: PDF 15 (p. 14), line 16. A tilted screenshot with a grey background and dashed borders of the slide. Crop it or redraw it. The size (0.6) is fine.
-
-**BF-47. Conclusions repeat the isolator result**: lines 264, 268. "removed by an isolator" and "with the isolator the backflash peak disappears". Delete the second.
-
-**BF-48. Analysis code not included or mentioned**: Chapter 4 has its script and raw data in the appendix, Chapter 3 has nothing. Add the scripts to the appendix or one sentence on how the analysis was done (Python).
 
 ## Checked and correct
 
@@ -419,11 +319,10 @@ Line numbers refer to `BackFlash/backflash.tex` unless another file is named.
 ## Questions for the group
 
 1. Who gave eta_OTDR = 0.196 +- 0.004? At which wavelength, and is it k = 1?
-2. Which wavelength did the "second laser" for eta_CH have, and was the path measured in the direction DUT to reference?
+2. For eta_CH, was the path measured in the direction DUT to reference?
 3. Efficiency, bias, dead time and temperature settings of the two SPADs? The notebook says "DUT 80% efficiency", but the data give about 12% (0.0111 clicks per pulse / 0.093 photons). It is good that the report does not quote 80%.
 4. Was anything touched between the DUT-ON and DUT-OFF series, and how long after switching off did the OFF series start?
-5. How long was the acquisition of Figure 3.4, and was the DUT on all the time?
-6. Can you read the DUT total on the "100 ps" row of the notebook (118 31?)?
+5. Was the DUT on all the time during the acquisition of Figure 3.4?
 
 **Hypothesis, to discuss (not for the report as it is):** the ratio backflash/reflection is 0.29 in the Figure 3.4 file and 0.28 in the 12 DUT-ON files. Two separate acquisitions with the DUT on agree, while the reflection drifts only in the OFF series. This suggests that the reflection changes after the DUT is switched off. Our data do not show the cause.
 
@@ -942,7 +841,7 @@ Sentence counts come from a small script on the `.tex` files (equations counted 
 
 **FO-28. Other repetitions**
 - `bb84.tex:549` and `560` (same sequences kept "to allow a direct comparison"); `811-812` and `831-832` (QBER above 25%); `816-817`, `829`, `834` (consistent with incompatible bases, zero-error criterion).
-- PBS defined at `bb84.tex:108, 116, 127`; HWP at `108, 147, 150`; OTP at `8` and `199`; SPAD in `main.tex`, `backflash.tex:10`, `spad.tex:6`, `10`, `111`; DUT as "Detector Under Test" (`backflash.tex:21`) and "Device Under Test" (`spad.tex:56`), and Fig. 4.2 says "Detector Under Test".
+- PBS defined at `bb84.tex:108, 116, 127`; HWP at `108, 147, 150`; OTP at `8` and `199`; SPAD in `main.tex`, `backflash.tex:10`, `spad.tex:6`, `10`, `111`; DUT is "Device Under Test" in the text, but Fig. 4.2 says "Detector Under Test".
 - `spad.tex:166` and `198` give the same acquisition details; `spectro.tex:314-315` repeats the section title in brackets.
 
 **FO-29. Acronyms never defined or used before their definition**
@@ -987,7 +886,6 @@ Sentence counts come from a small script on the `.tex` files (equations counted 
 
 **FO-36. Statements without citation**
 - `spad.tex:439` "usually falls between 10% and 30%"; `209` "the manual specifies 3.4%"; `111-118` specifications (10 µs, 34 ps, 100 ps).
-- `backflash.tex:153` refractive index 1.468.
 - `spectro.tex:43` D1 wavelength; `79` linewidth; `145` I_sat (cited only later); `185` "laser datasheet"; `416` line centroid (cited only in the caption of Table 5.2).
 
 **FO-37. Appendix only for one experiment**: PDF p. 50-55
@@ -1012,7 +910,7 @@ Sentence counts come from a small script on the `.tex` files (equations counted 
 
 **FO-47. Count rate has five units**: counts/s and kcounts/s (`backflash.tex:146,203,247`), cps and kcps (`spad.tex:111-175`), Hz (Table 4.2, Fig. 4.4, `420`), click/s (Eq. 4.3). Fix: s^-1 or counts/s everywhere; Hz only for periodic signals.
 
-**FO-48. Italic text subscripts**: `backflash.tex:83,146` t_acq; `185-190` n_win, n_bg, N_raw, N_bg; `224` u_tot; `spad.tex:308` χ_red (upright at 432-434); `spectro.tex:286` V_PP. Fix: `\mathrm{}`. D1 is upright at `spectro.tex:43,53,145` and italic from 405 on: choose one.
+**FO-48. Italic text subscripts**: `spad.tex:308` χ_red (upright at 432-434); `spectro.tex:286` V_PP. Fix: `\mathrm{}`. D1 is upright at `spectro.tex:43,53,145` and italic from 405 on: choose one.
 
 **FO-49. "Type A" or "Type-A"**: Type A in Chapter 3 and in Tables 4.3-4.4 and Fig. 4.4; "Type-A" in the text of Chapter 4 and in the appendix; "type B" at `spad.tex:112`. Fix: "Type A", "Type B" (as in the slides), hyphen only before a noun or never.
 
