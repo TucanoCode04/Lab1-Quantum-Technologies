@@ -7,7 +7,7 @@ One part per experiment, plus one for the form of the whole report. The points a
 | 1. BB84 and Chapter 1 | BB | 4 | 20 | 28 |
 | 2. Backflash | BF | 1 | 2 | 0 |
 | 3. SPAD and Appendix | SP | 7 | 18 | 22 |
-| 4. Spectroscopy | CS | 4 | 17 | 16 (+6 already approved by the professor) |
+| 4. Spectroscopy | CS | 2 | 10 | 12 (+4 already approved by the professor) |
 | 5. Form of the whole report | FO | 3 | 19 | 16 |
 
 **Where to edit:** only in the folder `report`, not in `report_v2`. Davide copies the changes into `report_v2`.
@@ -31,7 +31,6 @@ One part per experiment, plus one for the form of the whole report. The points a
 | BB-14 | Three extra rounds with Eve are in `Dati BB84.txt` but not in the report. Were they measured? With them the result is 8/24 = 33%, not 8/21 = 38%. |
 | BB-14 | The same file has notes about changing a bit to obtain 25% ("Truccati"). The report uses the values marked "Veri". Please confirm this, explain the note, and decide if it should stay in the repository. |
 | BF-03 | Who gave eta_OTDR = 0.196 +- 0.004? Probably the professor, to confirm. |
-| CS-01 | Cite Steck revision 1.6 (the numbers you used), or update the numbers to revision 2.3.4? The first is easier. |
 | FO-03 | Where does Fig. 5.1 (cesium levels) come from? |
 
 ## B. Most important points still to fix
@@ -43,11 +42,11 @@ One part per experiment, plus one for the form of the whole report. The points a
 | SP-05, SP-06 | Dead time is called negligible at 38 dB, but the fit gives a loss of about 13% there. The 58% probability does not explain this loss. |
 | SP-07 | The efficiency does not decrease regularly with the count rate: the 44 dB point is the highest. |
 | BB-02, BB-03 | No uncertainty on 40.4%, 0% and 38.1%, and no calculation behind "statistically consistent". The values are given in the points. |
-| CS-02, CS-03, CS-05 | I_sat is for pi-polarized light, not isotropic; the dips do not "align accurately" (offset of about 23 MHz); the calibration uncertainty seems counted twice. |
+| CS-52 | The first half of Chapter 5 in `report` went back to the version of 16 December: the later corrections must be put back. |
 | SP-02 | The 2% uncertainty on tau is only 0.09 dB, too small for a chain made of nominal values. |
 | BB-04 | Bob's random results are unbalanced towards 0 (11 ones out of 44), and all 8 errors are 1 -> 0. The report does not mention it. |
 | BB-06, BB-07 | Chapter 2 has no figure, and does not give the physical reason of the security (no-cloning, non-orthogonal states). |
-| CS-06, CS-07 | The quoted uncertainties are only statistical, and the +-1 °C of the cell is not propagated to n_th. |
+| CS-03, CS-06, CS-12 | Three new sentences of Chapter 5 say more than the data show (cause of the offset, cause of the Lamb-dip width, uncertainties called only statistical). |
 
 ## C. Figures
 
@@ -570,45 +569,29 @@ Page numbers are the **printed** ones (33-48). The PDF page is one more (34-49),
 
 ## Summary
 - The chapter is solid: I re-ran the script on the raw data and all the tables reproduce (differences of at most 1 in the last digit). The density formula and the line strengths are correct.
-- Points to correct: values attributed to Steck "Revision 2.3.4" come from revision 1.6 (CS-01); I_sat is for pi-polarized light, not isotropic (CS-02); the measured dips are 22-24 MHz away from the references at 23 °C, while the text says they "align accurately" (CS-03).
+- The first half of the chapter in `report` went back to an old version (CS-52).
 - The quoted uncertainties are only statistical, and far too small compared with the visible systematic effects.
-- The remarks on the approach approved by the professor are in a separate section (CS-46 to CS-51).
+- The remarks on the approach approved by the professor are in a separate section (CS-46 to CS-50).
 
 ## Findings
 
 ### High
 
-**CS-01. Constants are not those of the cited Steck revision**: p. 40, 42, 45; `tex:449, 508, 602`; `references.bib:6`
-- Now: Gamma/2pi = 4.5612 MHz [7]; splitting (1.167680 ± 0.000078) GHz; [7] = "Revision 2.3.4, 8 August 2025".
-- Problem: I opened both versions. Revision 2.3.4 gives **4.575(12) MHz** and **1167.680(30) MHz**. The report's numbers, 4.5612(57) MHz and 1167.680(78) MHz, are in **revision 1.6 (14 October 2003)**, the one cited by the course handout. Fig. 5.1 is also the old figure (it shows "(78)").
-- Fix, option A (simple, no number changes): in the .bib write `note = {Revision 1.6, 14 October 2003}`, `year = {2003}`, URL `https://steck.us/alkalidata/cesiumnumbers.1.6.pdf`. Option B: keep 2.3.4, use 4.575 and 0.000030, and redo the densities. The effect is small: n scales as 1/Gamma, so n changes by 4.5612/4.575 - 1 = -0.3%.
+**CS-52. The first half of the chapter in `report` went back to an old version**: `report/spectroscopy/spectroscopy_full.tex`, from the title to the end of the data acquisition section
+- In the last commit (24 December) this part is identical to the version of 16 December. Giacomo's changes of 17 December (about 113 lines) and four small ones of 22 December (labels and a section reference) are missing: chapter title ("Introduction" instead of "Cesium Vapor Spectroscopy"), setup picture (commented out), saturation intensity, refractive index in the laser tuning.
+- Fix: put back this part from the commit before (`33e6b2a^`) and keep the new analysis part. `report_v2` already has the right version, so nothing is lost there.
 
-**CS-02. I_sat is not for isotropic light**: p. 46; `tex:663`
-- Now: "I_sat ≈ 2.5 mW/cm2 for isotropic light on the 133Cs D1 line [7]".
-- Problem: Steck lists this D1 value as "Effective **Far-Detuned** ... (D1 line, **pi-polarized** light)": 2.4981(22) in rev. 1.6 and 2.5055(65) in rev. 2.3.4. The only "isotropic" value is for the D2 line (F=4 to F'=5, about 2.71).
-- Fix: "I_sat ≈ 2.5 mW/cm2 for far-detuned, pi-polarized light on the 133Cs D1 line [7]".
-
-**CS-03. "Align accurately" is not true at the quoted precision**: p. 42-44; `tex:487, 495`, Table 5.4
-- Now: "The absorption dips align accurately with the expected transition positions, validating the per-pair calibration procedure".
-- Problem: at 23 °C, Table 5.4 minus Table 5.2 gives -23.8, -21.9, -23.3, -22.6 MHz, with quoted errors of 0.1 MHz. It is visible in Fig. 5.8. At the other temperatures (my re-run) the shift is -17 to -13 (29 °C), -10 to -7 (34 °C), -1 to +4 (39 °C) and -22 to -17 MHz (44 °C). It is almost the same for the four lines, so it is a common offset between the pump-on trace (used for the calibration) and the pump-off trace. It hardly affects widths or areas, but it must be stated.
-- Fix: "The fitted centers are shifted by a common offset of about -23 MHz (0.08 ms) from the reference values, much smaller than the Doppler width. The offset is nearly equal for the four lines, so it does not affect the widths and the areas."
-- Hypothesis, to discuss: laser drift between the two acquisitions.
-
-**CS-05. Calibration uncertainty counted twice in the text**: p. 44 and 47; `tex:544, 685`
-- Now: Table 5.4 says u(sigma_D) already includes u(m_p)/m_p; Eq. (5.33) adds u(m_p)/m_p again.
-- Check: for 4→3 at 23 °C, using u(sigma) of Table 5.4 in Eq. (5.33) gives more than 2 x 358.4 x 0.07/167.39 = 0.30 °C; Table 5.8 has 0.28. The script uses the fit error only, so the **table is right and the text is inconsistent**.
-- Fix: after Eq. (5.33) add "where u(sigma_D,i) is here the fit contribution only", or remove the m_p term and use the total uncertainty of Table 5.4.
+**CS-03. Cause of the -23 MHz offset**: Section 5.5.4
+- The offset is now stated. The new text in `report` adds "likely due to a small laser frequency drift between the pump-on and pump-off acquisitions": this is a hypothesis, the data do not show the cause. It was not copied into `report_v2`.
+- The offset changes with the dataset: about -14 (29 °C), -8 (34 °C), +2 (39 °C) and -19 MHz (44 °C).
+- Fix: delete the cause and state only the offset: "The fitted Doppler centers are shifted by a common offset of about -23 MHz (0.08 ms) relative to the reference values, much smaller than the Doppler width."
 
 ### Medium
 
-**CS-06. Uncertainties are statistical only, and this is not said**: Tables 5.2-5.6 and 5.8
-- Now: for example m(F=4) = 268.99 ± 0.05 MHz/ms, T = 85.27 ± 0.28 °C.
-- Problem: in Table 5.3 m(F=4) goes from 265.99 to 271.85 (2.2%), about 100 times its error. The four temperatures at 23 °C differ by 60 °C with errors of 0.3-0.5 °C. The fits use about 10^4 points per window as if they were independent, but the noise is correlated (autocorrelation about 0.2 up to 100 points) and the fit residuals are systematic (up to 0.004 in ln T at 23 °C, 0.03 at 44 °C).
-- Fix: add once: "The quoted uncertainties are statistical (fit covariance) and do not include systematic effects; the spread among the four transitions is a more realistic estimate."
-
-**CS-07. Uncertainty of the cell temperature not propagated to n_th**: p. 45-47; `tex:621`, Table 5.7
-- From Eq. (5.29), n_th(24 °C)/n_th(23 °C) = 1.107. So the ±1 °C of Eq. (5.16) means about **±11% on n_th**. The report gives n_th with 4 digits and no error.
-- Fix: write n_th(23 °C) = (3.8 ± 0.4) x 10^10 cm^-3 and mention it in the caption of Table 5.7.
+**CS-06. The sentence on the uncertainties is not exact**: Section 5.6.3
+- Now in `report`: "all quoted single-line uncertainties in Tables ... are statistical (derived from the fit covariance)", and "The statistical uncertainty on each individual estimate" for n_i.
+- Problem: the errors on kappa_peak and n_i also contain u(L) = 0.08 cm, which is about 1.1% and is their largest part. It is not statistical and does not come from the fit.
+- Fix: "The quoted single-line uncertainties include only the fit covariance, the calibration factor and, for kappa_peak and n_i, the cell length. They do not include systematic effects such as residual baseline curvature, scan non-linearity within a doublet, or lineshape distortions; the sample standard deviation (std) across the four transitions provides a more realistic estimate of the overall uncertainty."
 
 **CS-08. How the heated cell temperature was measured is missing**: p. 38; `tex:347`
 - Missing: which thermometer, where it touched the cell, uncertainty at 29-44 °C, waiting time. The vapor pressure depends on the temperature of the cesium reservoir, so the reader needs this.
@@ -628,12 +611,9 @@ Page numbers are the **printed** ones (33-48). The PDF page is one more (34-49),
 - The reader cannot know how many mA are scanned. From the baseline (0.722 V at 250 ms, 0.544 V at 295 ms) and P proportional to I - I_th, the scan is about 23 mA peak-to-peak around 136 mA, i.e. about 2 mA/V.
 - Fix: give the modulation coefficient or the current excursion. See Question 1.
 
-**CS-12. The Lamb-dip width is never reported**: p. 40-41; `tex:416`
-- gamma_t is fitted but not given. At 23 °C it is 0.096-0.123 ms, i.e. HWHM = 29-35 MHz, or FWHM about 58-71 MHz, against 4.6 MHz natural. The handout discusses exactly this (saturation, tilted beams).
-- Fix: add a gamma column to Table 5.2 and one sentence of comparison.
-
-**CS-13. Unsupported sentence on laser linewidth and collisions**: p. 42; `tex:508`
-- Now: "the diode laser linewidth and collisional broadening are expected to be even smaller." No citation or value. Fix: cite the laser datasheet or delete.
+**CS-12. Cause of the Lamb-dip width**: Section 5.5.3
+- The width is now reported. The new text in `report` says it is "due to pump-induced power broadening and the small crossing angle between the pump and probe beams". The handout gives both as possible causes, but we did not measure them, and Section 5.4.1 says the beams go "along the same line" (see CS-21).
+- Fix: "which can be due to power broadening by the pump and to a small angle between the two beams". It was not copied into `report_v2`.
 
 **CS-14. Theory for S_ge and c_F^2 has no citation**: p. 34-35, 39, 45; `tex:105, 409, 602`
 - Eq. (5.7), the c_F^2 values and the reduced matrix element have no source. Fix: cite Siddons et al. (already in `qt_references.bib` as `siddons2008`, never cited), which defines C_F^2, the factor 2(2I+1) and the matrix element. For Eq. (5.6) cite [9].
@@ -641,42 +621,21 @@ Page numbers are the **printed** ones (33-48). The PDF page is one more (34-49),
 **CS-16. Doppler width used before being defined**: p. 34; `tex:78`
 - "This width is much larger..." but sigma_D has no formula or number there. Fix: after Eq. (5.5) add "with sigma_D = omega_ge sqrt(k_B T/(M c^2)), about 2pi x 152 MHz at 23 °C".
 
-**CS-17. Crossover resonances not mentioned**: p. 34, 39
-- A reader who knows saturated absorption expects them. Here they would lie halfway between F'=3 and F'=4, 584 MHz (3.8 sigma_D) from each line, where the Doppler factor is exp(-7.4) = 6 x 10^-4, so they are not visible.
-- Fix: one sentence in Section 5.5.3 saying this.
-
 **CS-18. The laser type is missing and the cavity model is generic**: p. 36; `tex:212-226`
 - The course slides (Laser & optics, p. 33) say the laser is a Thorlabs **DBR** diode at 895 nm. The report never says it, and Eq. (5.11) describes a simple Fabry-Perot cavity. In a DBR the grating also selects the mode.
 - Fix: name the laser and write that Eq. (5.11) is a simplified picture. Section 5.4.2 has no citation at all (tuning, refractive index, Joule heating): cite the slides or a textbook.
-
-**CS-19. Spikes in the data not mentioned**: p. 39-41, 43, Figs. 5.4-5.8
-- Narrow spikes are visible near 255.3 ms (sub-Doppler) and 258.6 ms (Doppler) and were kept in the fits. Fix: say so, or mask them.
-
-**CS-20. Quadratic baseline not justified**: p. 38; `tex:373`
-- "accurately captures the slight curvature" has no evidence. The handout asks to inspect the residuals of a linear fit first. My test: degree 1, 2 or 3 changes sigma_D by less than 0.3 MHz at 23 °C (at most 0.5 MHz in all datasets).
-- Fix: add "Using a first- or third-order polynomial changes sigma_D by less than 0.5 MHz".
 
 **CS-21. Beam splitter not identified as polarizing; angle between beams**: p. 35; `tex:122, 158`, Fig. 5.2
 - The first element is called "a beam splitter". A half-wave plate attenuates only with a **polarizing** beam splitter (the handout confirms it is a PBS). The figure says "BEAM SPLITTER" twice.
 - The text says the pump goes "along the same line as the probe", but Fig. 5.2 shows an angle. The handout notes that a tilt broadens the dip. Fix: "polarizing beam splitter (PBS)" everywhere, and "nearly along the same line, with a small angle".
 
-**CS-22. Two very different I_sat in the same sentence**: p. 46; `tex:663`
-- Foot's formula gives (pi/3)hc/(lambda^3 tau) = 0.83 mW/cm2, then the text gives 2.5 mW/cm2, without comment. The factor 3 comes from the effective dipole for pi-polarized light. Fix: give the number 0.83 and say that 2.5 is used.
-
-**CS-23. "Within uncertainties ... across the entire temperature range" is slightly false**: p. 46; `tex:670`
-- (n - alpha n_th)/std = +0.4, **+1.1**, +0.5, -0.5, **-1.0**. Fix: "agree within about one standard deviation".
-
 ### Low
 
-**CS-24. Factor range**: p. 44, `tex:567`. "5.5-5.9" should be **5.5-6.0**: kappa_peak(4→3) grows by 25.00/4.20 = 5.95.
+**CS-26. Same symbol, different meanings**. A: thermistor coefficient, area, and script A; T: temperature and transmittance; I: intensity, current, nuclear spin; L: cell length and orbital momentum; sigma: cross-section and width; sigma_D: angular in Eqs. (5.5)-(5.6) but linear from Section 5.6. Easiest fixes: transmittance → \mathcal{T}, linear width → sigma_nu.
 
-**CS-26. Same symbol, different meanings**. A: thermistor coefficient, area, and script A; T: temperature and transmittance; I: intensity, current, nuclear spin; L: cell length and orbital momentum; alpha: detector responsivity and density scaling; sigma: cross-section and width; sigma_D: angular in Eqs. (5.5)-(5.6) but linear from Section 5.6. Easiest fixes: transmittance → \mathcal{T}, responsivity → \mathcal{R}, linear width → sigma_nu.
+**CS-27. Same quantity, different symbols**. I_sat and I_s (Eq. 5.32); frequency f and nu; m_p is a scan rate but reads as the proton mass (use r_p).
 
-**CS-27. Same quantity, different symbols**. Density n and N (Eq. 5.32); I_sat and I_s (Eq. 5.32); frequency f and nu; m_p is a scan rate but reads as the proton mass (use r_p).
-
-**CS-28. Beer-Lambert written twice**: Eqs. (5.1)-(5.3) and (5.18)-(5.19), and called "Beer-Lambert" (p. 33) and "Lambert-Beer" (p. 38). Refer back to Eq. (5.2) and use one name. Eq. (5.10) is also just Eq. (5.9) inverted: keep one.
-
-**CS-29. D1 notation**: upright D$_1$ on p. 33-35, italic $D_1$ from p. 39. Use D$_1$ everywhere.
+**CS-28. Same equation twice**: Eq. (5.10) is just Eq. (5.9) inverted: keep one.
 
 **CS-30. "Lamb dip" is never introduced**: add it in Section 5.3 next to "hole burning".
 
@@ -686,8 +645,6 @@ Page numbers are the **printed** ones (33-48). The PDF page is one more (34-49),
 
 **CS-33. Unclear sentence**: p. 34, `tex:96`, "exploiting the higher precision ..., a more reliable Gaussian fit ... is performed". What improves is the frequency axis. Fix: "The sub-Doppler resonances are used to calibrate the frequency axis; each Doppler-broadened peak is then fitted with a Gaussian to extract...".
 
-**CS-34. Unit names**: p. 45, `tex:615`, "Pascals ... Kelvin" → "pascal ... kelvin" (p. 36 already has "kelvin"). Say that the logarithms take P in Pa and T in K.
-
 **CS-35. "std" in formulas**: define it once as the sample standard deviation of the four values (N-1, as in the script) and use the symbol s.
 
 **CS-36. A_i,omega = 2pi x 10^9 A_i**: p. 45, `tex:596`. The 10^9 is a unit conversion. Write 2pi A_i, with A_i in Hz.
@@ -696,9 +653,7 @@ Page numbers are the **printed** ones (33-48). The PDF page is one more (34-49),
 
 **CS-38. Repeated information**: temperatures listed on p. 38 twice (`tex:349, 356`); L = 7.50 cm given in Eq. (5.16), `tex:385` and `tex:603`; so u(L) appears three times. Refer to Eq. (5.16).
 
-**CS-39. Tone**: "increases dramatically" (Introduction) → "by a factor of about 7"; "Faithful exponential temperature scaling" → "Exponential temperature scaling"; "clean, model-independent" see CS-51.
-
-**CS-40. Missing acquisition settings**: p. 37-38. The handout asks for sampling and averaging. From the CSV header: SDS1204X-E oscilloscope, 1 us sampling interval, 70000 points. Add them.
+**CS-39. Tone**: "increases dramatically" (Introduction) → "by a factor of about 7".
 
 ### Physics points already approved by the professor (for information)
 You do not need to change these. They are useful for an oral question.
@@ -709,11 +664,7 @@ You do not need to change these. They are useful for an oral question.
 
 **CS-48. Non-linear scan inside each pair.** The line 4→3 gives 85 °C and 4→4 gives 25 °C, with the same laser and atoms. A scan rate that increases within the pair does exactly this. A cubic curve through the four Lamb dips gives local rates of 262 and 275 MHz/ms instead of 269 for both; then T = 68, 39, 52, 51 °C: the spread falls from 25 to 12 °C, with the same mean (about 52 °C). It is only an estimate (4 points, 4 parameters). Your own `temperature_notes.md` (Cause 2) already says this, but the report does not mention it. The sentence "Restricting each linear calibration to its own doublet maximizes the accuracy" (`tex:468`) is therefore strong.
 
-**CS-49. Optical pumping and the spread of the densities.** The decay probability to the dark state is 1/4 (4→3), 7/12 (4→4), 3/4 (3→3), 5/12 (3→4). Taken alone it does **not** explain the pattern: 3→3 has the largest value but a high density. Multiplied by the excitation strength S_FF' (7/12, 5/12, 1/4, 3/4) it gives 0.146, 0.243, 0.188, 0.313: the two F'=3 lines are the least pumped and have the highest n, as measured. More precise text: "Because the optical-pumping rate, i.e. the product of the excitation strength and the probability of decaying into the dark ground state, is smaller for the two transitions to F'=3...".
-
 **CS-50. "Nearly constant" ratio.** The ratio falls from 0.157 (29 °C) to 0.113 (44 °C), i.e. -28%, and the Arrhenius slope is -3273 K against -3767 K (13% smaller), so "run parallel" is approximate. The error of alpha (0.009) treats the spread among lines as random, but it has the same pattern at every temperature.
-
-**CS-51. Reasons against the Voigt profile.** The stated reason (I changes along the cell) is acceptable, but a Gaussian fit is not "model-independent". Safer: "simple estimates". For information, a Voigt fit with shared widths on the F=3 pair at 23 °C gives sigma = 156.9 MHz (42 °C) and about the same quality as the Gaussian fit; the 151 MHz (19 °C) in your notes comes from the other dataset, `CSV24_NEW`.
 
 ## Checked and correct
 - nu_0, lambda = 894.59 nm, I = 7/2, M = 2.2069 x 10^-25 kg, and the four reference detunings.
@@ -733,7 +684,6 @@ You do not need to change these. They are useful for an oral question.
 4. Where was the thermometer on the heated cell, and how long did you wait at each step?
 5. Did you realign or change anything between the pump-on and pump-off traces (offset of CS-03)?
 6. Which laser model was it (DBR, 895 nm)?
-7. Do you prefer to cite Steck rev. 1.6 (no number changes) or to update the constants to rev. 2.3.4?
 
 ---
 
